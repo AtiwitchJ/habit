@@ -29,10 +29,11 @@
 | **Sprint 16** | **Zero-Friction Ambient System Integration & Live Activities** | `docs/zero-friction-ambient-widgets-live-activity-re-spec.md` | P0 | Platform 📋 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 17** | **Identity-Based Behavioral Onboarding & Journey Staging** | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Frontend 🎨 / Product 👔 | **Sprint Backlog Approved** |
 | **Sprint 18** | **Habit Skill Trees & Prerequisite DAG Architecture** (Keystone Habit Cascades & Synergistic Set Buffs) | `docs/habit-skill-trees-prerequisite-dag-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 19** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Entropy, Bandit Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / QA 🧪 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17 & Sprint 18 Fast-Track)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18 & Sprint 19 Fast-Track)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -43,3 +44,6 @@
 3. **Sprint 18 (Habit Skill Tree & Prerequisite DAG Engine):**
    * Core Domain: Kahn's Algorithm for DAG cycle detection (`validateDAGTopology`), Composite Mastery scoring, Synergy Buff calculation.
    * UI: Interactive 2.5D Constellation Canvas (`/trees`) with Bezier connectors, pan/zoom, and node unlock animations.
+4. **Sprint 19 (Predictive Relapse Prevention & Circuit Breaker):**
+   * Core Domain: Check-in Timestamp Temporal Entropy ($H_{\text{norm}}$), Latency Procrastination Drift ($\Delta \bar{t}$), Bayesian Relapse Hazard Predictor ($P_{\text{relapse}}$), and 3-Tier Minimum Viable Action (MVA) auto-scaler.
+   * UI: Circuit Breaker Shield Modal (`CircuitBreakerShieldModal.tsx`), Socratic CBT Friction Triage, and Amber Alert glow on `Today.tsx`.
