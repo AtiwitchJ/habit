@@ -1,0 +1,41 @@
+# 🗺️ Habit Tracker: Master Sprint Roadmap & Engineering Cadence
+
+> **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
+> **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
+> **Last Synchronized:** 2026-11-26 03:20 (BKK / GMT+07:00)  
+> **QA Status:** 113/113 Unit Tests Passing (100%), Production Vite Build Clean  
+
+---
+
+## 📊 Sprint Master Matrix
+
+| Sprint | Epic / Feature Domain | Blueprint Reference | Priority | Primary Owners | Status |
+| :--- | :--- | :--- | :---: | :--- | :---: |
+| **Sprint 1** | **Habit Strength Engine** (Exponential Smoothing & Slip Resilience) | `docs/habit-strength-re-spec.md` | P0 | Backend ⚙️ / QA 🧪 | **Completed & Merged** |
+| **Sprint 2** | **Gamification Rewards & Boss Battles** (XP/Coin Ledger & Boss Engine) | `docs/gamification-re-spec.md` | P0 | Gamification 🎮 / Frontend 🎨 | **Completed & Merged** |
+| **Sprint 3** | **Habit Stacking & Implementation Intentions** (Anchor-Trigger Chaining) | `docs/habit-stacking-re-spec.md` | P1 | Frontend 🎨 / Backend ⚙️ | **Ready for Execution** |
+| **Sprint 4** | **Interactive Analytics & Cohort Heatmap** (Completion Density & Velocity) | `docs/interactive-analytics-heatmap-re-spec.md` | P1 | Frontend 🎨 / QA 🧪 | **Ready for Execution** |
+| **Sprint 5** | **Negative Habits & Urge Surfing** (Harm Reduction & Craving Timers) | `docs/negative-habits-urge-surfing-re-spec.md` | P1 | Gamification 🎮 / Frontend 🎨 | **Backlog Staged** |
+| **Sprint 6** | **Routine Flow Player & Time-Blocking** (Distraction-Free Focus Shell) | `docs/routine-flow-player-re-spec.md` | P1 | Frontend 🎨 / Platform 📋 | **Backlog Staged** |
+| **Sprint 7** | **Local-First Sync Engine (HLC & Conflict-Free Merging)** | `docs/local-first-sync-hlc-crdt-re-spec.md` | P0 | Backend ⚙️ / QA 🧪 | **Backlog Staged** |
+| **Sprint 8** | **Social Accountability & Asymmetric Co-op Guilds** | `docs/social-accountability-coop-re-spec.md` | P2 | Gamification 🎮 / Backend ⚙ | **Backlog Staged** |
+| **Sprint 9** | **Smart Contextual Triggers & Ambient Geofencing** | `docs/smart-contextual-triggers-re-spec.md` | P2 | Platform 📋 / Frontend 🎨 | **Backlog Staged** |
+| **Sprint 10** | **Passive Wearable Health Sync (HealthKit / Health Connect)** | `docs/passive-wearable-health-sync-re-spec.md` | P1 | Platform 📋 / Backend ⚙️ | **Backlog Staged** |
+| **Sprint 11** | **Commitment Contracts & Proof Verification (Anti-Cheating Stakes)** | `docs/commitment-contracts-proof-verification-re-spec.md` | P2 | Backend ⚙️ / Gamification 🎮 | **Backlog Staged** |
+| **Sprint 12** | **Circadian Chronobiology & Energy-Aligned Scheduling** | `docs/circadian-chronobiology-energy-scheduling-re-spec.md` | P2 | Frontend 🎨 / Platform 📋 | **Backlog Staged** |
+| **Sprint 13** | **Dopamine Reroute & Screen Time Friction Interventions** | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | P1 | Platform 📋 / Gamification 🎮 | **Backlog Staged** |
+| **Sprint 14** | **CBT Socratic Micro-Negotiation & 3-Tier Elastic Scaling** | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | P0 | Backend ⚙️ / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 15** | **Multi-Sensory Juiciness & Procedural Soundscapes** | `docs/multisensory-juiciness-microinteractions-haptics-re-spec.md` | P1 | Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 16** | **Zero-Friction Ambient System Integration & Live Activities** | `docs/zero-friction-ambient-widgets-live-activity-re-spec.md` | P0 | Platform 📋 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 17** | **Identity-Based Behavioral Onboarding & Journey Staging** | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Frontend 🎨 / Product 👔 | **Sprint Backlog Approved** |
+
+---
+
+## 🎯 Immediate Tactical Execution Focus (Sprint 3 & Sprint 17 Fast-Track)
+
+1. **Sprint 3 (Habit Stacking Engine):**
+   * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
+   * UI: Interactive visual link connectors on `Today.tsx`.
+2. **Sprint 17 (Identity Onboarding & 1-Habit Staging Rule):**
+   * Data Model: Identity voting ledger (`identity_id`, `vote_weight`, `habit_id`).
+   * UI: First-run diagnostic quiz with cognitive resistance scoring and Epistolary ritual letter.
