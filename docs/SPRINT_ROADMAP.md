@@ -43,6 +43,7 @@
 | **Sprint 30** | **High-Stakes Commitment Contracts, Anti-Charity Escrow & Multi-Modal Proof Verification Engine** (The "Iron Will Escrow, Akrasia Shield & Referee Witness Consensus Protocol" — Beeminder, stickK & Forfeit Benchmarks) | `docs/commitment-contracts-proof-verification-re-spec.md` | Critical / P0 | Core Domain 📦 / Backend ⚙️ | **Sprint Backlog Approved** |
 | **Sprint 31** | **Autonomous Habit Familiar, Archetypal Anima Resonance & Zero-Guilt Expedition Sanctuary** (The "Emotional Pet Care, Vitality Loop & Biome Expedition Protocol" — Finch, Voidpet & Amaru Benchmarks) | `docs/habit-familiar-anima-resonance-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 32** | **Harm Reduction, Urge-Surfing Crisis Intervention & Non-Linear Relapse Resilience Engine** (The "Craving Wave Surfer, Abstinence Violation Shield & Harm Deceleration Protocol" — I Am Sober, Streaks Negative Habits, Quit That! & Grounded Benchmarks) | `docs/negative-habits-urge-surfing-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 33** | **Active Guided Routine Flow Engine, Dynamic Pacing, Overrun Absorption & Zero-Touch Audio-Visual Player** (The "Behavioral Momentum Conductor, Elastic Routine Compressor & Ambient Audio-Visual Pacer Protocol" — Routinery, Fabulous & Tiimo Benchmarks) | `docs/routine-flow-player-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Approved** |
 
 ---
 
@@ -99,4 +100,7 @@
 17. **Sprint 32 (Harm Reduction, Urge-Surfing Crisis Intervention & Non-Linear Relapse Resilience Engine):**
     * Core Domain: Non-Linear Clean Index calculation ($R_{\text{clean}} = 100 \times (1 - \frac{\text{slips} \times \omega}{\text{days}})^\gamma$), 10-Minute Craving Attenuation Wave Model ($C(t) = C_0 \cdot e^{-k t}$), Courage XP reward calculus, Radical Honesty Shield (+45 Truth XP with zero-guilt HALT cognitive triage), Tangible Reclaimed Capital ledger (cents saved, hours spared, toxic units averted), Stepped Titration Quota schedule, and WHO/CDC neuroplastic & physiological recovery milestones.
     * UI: `UrgeSurferModal.tsx` (Interactive somatic 4-7-8 / Box breathing pacer, 10-minute wave timer, HALT state triage, somatic grounding guide), `HarmReductionCard.tsx` (Non-linear Clean Index ring, sobriety milestone progress, reclaimed capital telemetry, emergency urge surfer trigger).
+18. **Sprint 33 (Active Guided Routine Flow Engine, Dynamic Overrun Absorber & Zero-Touch Ritual Audio Conductor):**
+    * Core Domain: Elastic Routine Compressor (Minimum Viable Dose - MVD) scaling, clock-derived absolute epoch pacing, Overrun Absorption Calculus, Procedural Web Audio API Chime Synthesizer, 1-tap Express Mode, and Flow Multiplier rewards (+30% XP + 25 Anima Prana).
+    * UI: `RoutinePlayerModal.tsx` (Fullscreen distraction-free circular SVG progress ring, dynamic pacing pills, 1-tap overrun absorption) and `RoutineLauncherCard.tsx` on `Today.tsx`.
 

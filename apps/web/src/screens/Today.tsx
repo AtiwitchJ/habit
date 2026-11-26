@@ -30,6 +30,7 @@ import { Calendar } from '../components/Calendar.tsx';
 import { Tasks } from '../components/Tasks.tsx';
 import { PlayerHud } from '../components/PlayerHud.tsx';
 import { AnimaSanctuaryCanvas } from '../components/AnimaSanctuaryCanvas.tsx';
+import { RoutineLauncherCard } from '../components/RoutineLauncherCard.tsx';
 import { repo } from '../repo-local.ts';
 
 const FAMILIAR_KEY = 'habit_anima_familiar_v1';
@@ -169,6 +170,32 @@ export function Today({
       setRewardMessage('✨ ได้รับการตรัสรู้และพลังแห่งสัจจะ!');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const handleRoutineSessionComplete = async (
+    checkins: Array<{ habitId: string; date: string; value: number }>,
+    awardedXP: number
+  ) => {
+    try {
+      for (const c of checkins) {
+        const habit = habits.find((h) => h.id === c.habitId);
+        if (habit) {
+          await checkInWithReward(repo, habit, date, today, new Date(), 'Routine Flow Complete', c.value);
+        }
+      }
+      setFamiliar((prev) => {
+        const next = {
+          ...prev,
+          prana: Math.min(prev.maxPrana, prev.prana + 25),
+        };
+        saveStoredFamiliar(next);
+        return next;
+      });
+      setRewardMessage(`⚡ พิธีกรรมเสร็จสมบูรณ์! ได้รับ +${awardedXP} Flow XP และบันทึกเช็กอิน ${checkins.length} นิสัยเรียบร้อย!`);
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 
@@ -499,6 +526,13 @@ export function Today({
               </button>
             </div>
           </div>
+
+          {/* Active Guided Routine Launcher */}
+          {!viewArchived && offset === 0 && (
+            <div style={{ marginBottom: '16px' }}>
+              <RoutineLauncherCard onSessionComplete={handleRoutineSessionComplete} />
+            </div>
+          )}
 
           {/* Diurnal Time-of-Day Segment Filter Tabs */}
           {!viewArchived && (
