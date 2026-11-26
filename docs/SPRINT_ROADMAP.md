@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 18:00 (BKK / GMT+07:00)  
-> **QA Status:** 148/148 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 19:00 (BKK / GMT+07:00)  
+> **QA Status:** 158/158 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -37,10 +37,11 @@
 | **Sprint 24** | **Contextual Multi-Armed Bandit Dynamic Nudging & Receptivity Optimizer** (LinUCB Exploration, DSTO Send-Time Optimization & Strategic Silence Anti-Habituation) | `docs/bandit-nudging-send-time-optimization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 25** | **Neurodivergent Executive Function & Dopamine Ramp Architecture** (Wall of Awful Dissolution, 3-Tier Activation Ladder, Visual Time-Blindness Pacer & RSD-Immune Recovery) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 26** | **Variable Ratio Reinforcement & Phoenix Streak Transmutation Architecture** (Epistemic Mystery Caches, Critical Flow Surges, PRD Drops & Post-Fracture Rebound) | `docs/variable-ratio-reinforcement-phoenix-streak-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 27** | **Cooperative Syndicate Raids, Asynchronous Body Doubling & Shielded Social Synergy Architecture** (The "Guardian Guild, Boss Quest Engine & Toxic-Guilt Shield Protocol" — Habitica, Finch & Focusmate Benchmarks) | `docs/cooperative-syndicate-raids-social-synergy-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25 & Sprint 26)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26 & Sprint 27)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -75,3 +76,6 @@
 11. **Sprint 26 (Variable Ratio Reinforcement & Phoenix Streak Transmutation Engine):**
     * Core Domain: Pseudo-Random Distribution (PRD) variable loot solver ($P(N) = C \cdot N$), 4-tier Epistemic Mystery Caches (Spark of Clarity to Celestial Relics), Critical Flow Surge probability engine ($1.5\times - 2.5\times$ XP/Gold), Phoenix Shards transmutation ($\text{Shards} = f(\ln S, \sqrt{S}, \text{Automaticity})$), permanent Monument of Persistence generator, and 72-hour Phoenix Rising Rebound Buff (+25% XP, 1-day Grace Buffer).
     * UI: `MysteryLootModal.tsx` (Pentatonic chime & particle burst), `CriticalSurgeBanner.tsx` (Gold flow glow), `PhoenixTransmutationModal.tsx` ("From Embers We Rise" ritual), and `/monuments` (The Hall of Persistence gallery).
+12. **Sprint 27 (Cooperative Syndicate Raids & Shielded Social Synergy Architecture):**
+    * Core Domain: 4 Hero Archetypes (`vanguard`, `sage`, `guardian`, `ranger`), Kinetic Raid Damage with logarithmic streak scaling ($1 + \log_{10}(S + 1) \times 0.25$), Guardian Aegis Shield transmutation (40% raw power redirected to shield with $1.3\times$ amplification), Toxic-Guilt Glitch Energy neutralizer, Autonomous Compassionate Sanctuary mode (0 glitch penalty on illness/burnout), Asynchronous Body Doubling (60-minute Aura Echoes with 1-tap Micro-Sparks +5/+10 shield), and Gini-fair tiered raid loot distribution (MVP, Vanguard, Stalwart with anti-free-rider gate).
+    * UI: `SyndicateRaidArena.tsx` (Boss battle arena with real-time SVG health bar and Aegis shield bubble), `AuraCoPresenceBar.tsx` (Floating ambient body-doubling strip with 1-tap micro-sparks 🔥/🛡️/💧/⚡), and `CompassionateSanctuaryToggle.tsx` (Zero-guilt rest & recovery shield modal).
