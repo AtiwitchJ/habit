@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 22:00 (BKK / GMT+07:00)  
-> **QA Status:** 202/202 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 23:00 (BKK / GMT+07:00)  
+> **QA Status:** 209/209 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -42,10 +42,11 @@
 | **Sprint 29** | **Biophilic Focus Arboretum & Arboreal Commitment Engine** (Flora Sanctuary, Living Canopy Loss-Aversion, Shannon Biodiversity & Biochar Soil Transmutation) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
 | **Sprint 30** | **High-Stakes Commitment Contracts, Anti-Charity Escrow & Multi-Modal Proof Verification Engine** (The "Iron Will Escrow, Akrasia Shield & Referee Witness Consensus Protocol" — Beeminder, stickK & Forfeit Benchmarks) | `docs/commitment-contracts-proof-verification-re-spec.md` | Critical / P0 | Core Domain 📦 / Backend ⚙️ | **Sprint Backlog Approved** |
 | **Sprint 31** | **Autonomous Habit Familiar, Archetypal Anima Resonance & Zero-Guilt Expedition Sanctuary** (The "Emotional Pet Care, Vitality Loop & Biome Expedition Protocol" — Finch, Voidpet & Amaru Benchmarks) | `docs/habit-familiar-anima-resonance-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 32** | **Harm Reduction, Urge-Surfing Crisis Intervention & Non-Linear Relapse Resilience Engine** (The "Craving Wave Surfer, Abstinence Violation Shield & Harm Deceleration Protocol" — I Am Sober, Streaks Negative Habits, Quit That! & Grounded Benchmarks) | `docs/negative-habits-urge-surfing-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29 & Sprint 30)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31 & Sprint 32)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -95,4 +96,7 @@
 16. **Sprint 31 (Autonomous Habit Familiar, Archetypal Anima Resonance & Zero-Guilt Expedition Sanctuary):**
     * Core Domain: Archetypal Elemental Resonance ($R_{\text{elem}} \in \{\text{ignis, aqua, terra, zephyr, aether}\}$), Dynamic Prana Energy Calculus ($E_{\text{prana}} = \operatorname{round}(B_{\text{base}} \times M_{\text{diff}} \times M_{\text{circadian}} \times M_{\text{novelty}})$), 4-tier evolutionary stage morphology (Hatchling to Elder Paragon), 4D Personality Trait Growth Vector ($\mathbf{P} \in [0, 100]^4$), 4-6h Dynamic Biome Expeditions with habit/Pomodoro acceleration, tactile anti-compulsion petting loop (max 5/day), Circadian sleep wave synchronization, and Anti-Shame Hibernation with restorative Homecoming Embrace (+30 Prana, zero penalties).
     * UI: `AnimaSanctuaryCanvas.tsx` (Dynamic breathing canvas with elemental aura tints), `ExpeditionBiomeModal.tsx` (Starlight biome carousel & countdown), and `EpiphanyDialogueCard.tsx` (Cognitive reflection choice forks & Anima Diary journal entry).
+17. **Sprint 32 (Harm Reduction, Urge-Surfing Crisis Intervention & Non-Linear Relapse Resilience Engine):**
+    * Core Domain: Non-Linear Clean Index calculation ($R_{\text{clean}} = 100 \times (1 - \frac{\text{slips} \times \omega}{\text{days}})^\gamma$), 10-Minute Craving Attenuation Wave Model ($C(t) = C_0 \cdot e^{-k t}$), Courage XP reward calculus, Radical Honesty Shield (+45 Truth XP with zero-guilt HALT cognitive triage), Tangible Reclaimed Capital ledger (cents saved, hours spared, toxic units averted), Stepped Titration Quota schedule, and WHO/CDC neuroplastic & physiological recovery milestones.
+    * UI: `UrgeSurferModal.tsx` (Interactive somatic 4-7-8 / Box breathing pacer, 10-minute wave timer, HALT state triage, somatic grounding guide), `HarmReductionCard.tsx` (Non-linear Clean Index ring, sobriety milestone progress, reclaimed capital telemetry, emergency urge surfer trigger).
 
