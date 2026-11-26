@@ -2,7 +2,7 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 05:10 (BKK / GMT+07:00)  
+> **Last Synchronized:** 2026-11-26 07:05 (BKK / GMT+07:00)  
 > **QA Status:** 113/113 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
@@ -30,10 +30,11 @@
 | **Sprint 17** | **Identity-Based Behavioral Onboarding & Journey Staging** | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Frontend 🎨 / Product 👔 | **Sprint Backlog Approved** |
 | **Sprint 18** | **Habit Skill Trees & Prerequisite DAG Architecture** (Keystone Habit Cascades & Synergistic Set Buffs) | `docs/habit-skill-trees-prerequisite-dag-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 19** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Entropy, Bandit Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / QA 🧪 | **Sprint Backlog Approved** |
+| **Sprint 20** | **Habit Graduation & Automaticity Plateau Engine** (SRBAI Psychometrics, Mastery Offboarding & Vault of Enshrined Traits) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18 & Sprint 19 Fast-Track)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19 & Sprint 20)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -47,3 +48,6 @@
 4. **Sprint 19 (Predictive Relapse Prevention & Circuit Breaker):**
    * Core Domain: Check-in Timestamp Temporal Entropy ($H_{\text{norm}}$), Latency Procrastination Drift ($\Delta \bar{t}$), Bayesian Relapse Hazard Predictor ($P_{\text{relapse}}$), and 3-Tier Minimum Viable Action (MVA) auto-scaler.
    * UI: Circuit Breaker Shield Modal (`CircuitBreakerShieldModal.tsx`), Socratic CBT Friction Triage, and Amber Alert glow on `Today.tsx`.
+5. **Sprint 20 (Habit Graduation & Automaticity Plateau Engine):**
+   * Core Domain: Self-Report Behavioral Automaticity Index (SRBAI) weighted evaluator, Lally asymptotic curve fitting, and $D_{\min}(C_h)$ complexity gates.
+   * UI: `GraduationCeremonyModal.tsx` (Ascension to Subconscious Mastery ritual with Canvas Confetti), `/vault` (The Vault of Mastery), and 30-day ambient Sentinel pulse card.
