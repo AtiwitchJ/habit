@@ -2,7 +2,7 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 08:25 (BKK / GMT+07:00)  
+> **Last Synchronized:** 2026-11-26 09:10 (BKK / GMT+07:00)  
 > **QA Status:** 113/113 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
@@ -32,10 +32,11 @@
 | **Sprint 19** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Entropy, Bandit Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / QA 🧪 | **Sprint Backlog Approved** |
 | **Sprint 20** | **Habit Graduation & Automaticity Plateau Engine** (SRBAI Psychometrics, Mastery Offboarding & Vault of Enshrined Traits) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 21** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (Habit Ecology Engine, Phi/Pearson Math & Domino Cascade Risk) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 22** | **Adaptive Progressive Overload & Periodization Engine** (Flow State Calibration, 3:1 Mesocycle Waves, 1-Tap RPE & Circuit Breaker) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20 & Sprint 21)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21 & Sprint 22)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -55,3 +56,6 @@
 6. **Sprint 21 (Cross-Habit Correlation & Habit Ecology Engine):**
    * Core Domain: Contingency tables, Phi coefficient ($\phi$), Pearson ($r$), Time-Lagged Cross-Correlation ($\tau \in [-3, +3]$), Benjamini-Hochberg FDR filtering, Keystone Impact Score (KIS), and Domino Risk Ratio ($\text{RR}$).
    * UI: Interactive Correlation Heatmap (`/analytics/ecology`), Keystone Radar Cards, and Domino Collapse warning banners on `Today.tsx`.
+7. **Sprint 22 (Adaptive Progressive Overload & Periodization Engine):**
+   * Core Domain: Latent capability estimation ($\theta$), Item Response Theory 2PL probability function, quantum step quantization (`quantizeTarget`), 3:1 Mesocycle wave scheduler (`computeMesocycleTarget`), and acute fatigue circuit breaker.
+   * UI: `FlowTargetBadge.tsx` on `HabitCard.tsx`, 1-tap `PostCheckinFlowPrompt.tsx` (😴/🎯/🥵), and `PeriodizationWaveChart.tsx` in analytics.
