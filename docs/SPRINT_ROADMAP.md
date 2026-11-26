@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 20:00 (BKK / GMT+07:00)  
-> **QA Status:** 172/172 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 21:00 (BKK / GMT+07:00)  
+> **QA Status:** 182/182 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -39,10 +39,11 @@
 | **Sprint 26** | **Variable Ratio Reinforcement & Phoenix Streak Transmutation Architecture** (Epistemic Mystery Caches, Critical Flow Surges, PRD Drops & Post-Fracture Rebound) | `docs/variable-ratio-reinforcement-phoenix-streak-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
 | **Sprint 27** | **Cooperative Syndicate Raids, Asynchronous Body Doubling & Shielded Social Synergy Architecture** (The "Guardian Guild, Boss Quest Engine & Toxic-Guilt Shield Protocol" — Habitica, Finch & Focusmate Benchmarks) | `docs/cooperative-syndicate-raids-social-synergy-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 28** | **Circadian Chronobiology, Sleep Debt Energy Modeling & Biological Friction-Matched Dynamic Habit Routing** (Borbély Two-Process Wave Engine, Sleep Debt Deficit Ratio & Zeitgeber Anchors) | `docs/circadian-chronobiology-energy-scheduling-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 | **Sprint Backlog Approved** |
+| **Sprint 29** | **Biophilic Focus Arboretum & Arboreal Commitment Engine** (Flora Sanctuary, Living Canopy Loss-Aversion, Shannon Biodiversity & Biochar Soil Transmutation) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27 & Sprint 28)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28 & Sprint 29)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -83,3 +84,6 @@
 13. **Sprint 28 (Circadian Chronobiology & Energy-Aligned Scheduling):**
     * Core Domain: NOAA Astronomical Solar Equation solver, Borbély Two-Process Diurnal Alertness Wave ($A(t) = C(t) - S(t)$), 14-day exponential rolling sleep debt ledger ($D_{14}$), 5 diurnal habit energy zones (`sleep_inertia`, `morning_peak`, `afternoon_dip`, `evening_peak`, `wind_down`), dynamic friction alignment evaluator, and +25% Circadian Flow Bonus XP.
     * UI: `CircadianWaveDashboard.tsx` (SVG diurnal wave with color-coded alertness zones and current time cursor), `EnergyZoneBadge.tsx` on `HabitCard.tsx`, and `SleepDebtAlertModal.tsx` (Minimum Effective Dose auto-scaling when debt >= 5h).
+14. **Sprint 29 (Biophilic Focus Arboretum & Arboreal Commitment Engine):**
+    * Core Domain: 6-species Arboreal Taxonomy, 4 growth stage progression functions, 90s compassionate grace buffer evaluator, Canopy Health Score ($H_{\text{canopy}}$), Shannon-Wiener Biodiversity Index ($H'$), Biochar Soil Transmutation (+25% speed buff), real-world tree sponsorship ($CO_2$ sequestration ledger), and Mycorrhizal Glade co-planting root network.
+    * UI: `ArborealGardenCanvas.tsx` (2.5D Isometric tree grid), `FocusTreeStageModal.tsx` (Dynamic SVG growth morph with grace countdown), and `BiocharCompostBanner.tsx` (restorative soil transmutation).
