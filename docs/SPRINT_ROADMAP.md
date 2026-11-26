@@ -3,7 +3,7 @@
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
 > **Last Synchronized:** 2026-11-26 21:00 (BKK / GMT+07:00)  
-> **QA Status:** 182/182 Unit Tests Passing (100%), Production Vite Build Clean  
+> **QA Status:** 190/190 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -40,10 +40,11 @@
 | **Sprint 27** | **Cooperative Syndicate Raids, Asynchronous Body Doubling & Shielded Social Synergy Architecture** (The "Guardian Guild, Boss Quest Engine & Toxic-Guilt Shield Protocol" — Habitica, Finch & Focusmate Benchmarks) | `docs/cooperative-syndicate-raids-social-synergy-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 28** | **Circadian Chronobiology, Sleep Debt Energy Modeling & Biological Friction-Matched Dynamic Habit Routing** (Borbély Two-Process Wave Engine, Sleep Debt Deficit Ratio & Zeitgeber Anchors) | `docs/circadian-chronobiology-energy-scheduling-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 | **Sprint Backlog Approved** |
 | **Sprint 29** | **Biophilic Focus Arboretum & Arboreal Commitment Engine** (Flora Sanctuary, Living Canopy Loss-Aversion, Shannon Biodiversity & Biochar Soil Transmutation) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 30** | **High-Stakes Commitment Contracts, Anti-Charity Escrow & Multi-Modal Proof Verification Engine** (The "Iron Will Escrow, Akrasia Shield & Referee Witness Consensus Protocol" — Beeminder, stickK & Forfeit Benchmarks) | `docs/commitment-contracts-proof-verification-re-spec.md` | Critical / P0 | Core Domain 📦 / Backend ⚙️ | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28 & Sprint 29)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29 & Sprint 30)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -87,3 +88,6 @@
 14. **Sprint 29 (Biophilic Focus Arboretum & Arboreal Commitment Engine):**
     * Core Domain: 6-species Arboreal Taxonomy, 4 growth stage progression functions, 90s compassionate grace buffer evaluator, Canopy Health Score ($H_{\text{canopy}}$), Shannon-Wiener Biodiversity Index ($H'$), Biochar Soil Transmutation (+25% speed buff), real-world tree sponsorship ($CO_2$ sequestration ledger), and Mycorrhizal Glade co-planting root network.
     * UI: `ArborealGardenCanvas.tsx` (2.5D Isometric tree grid), `FocusTreeStageModal.tsx` (Dynamic SVG growth morph with grace countdown), and `BiocharCompostBanner.tsx` (restorative soil transmutation).
+15. **Sprint 30 (High-Stakes Commitment Contracts & Multi-Modal Proof Verification Engine):**
+    * Core Domain: Escalating Beeminder ladder ($base \times [1, 2, 6, 18, 54]$), 64-bit dHash perceptual hashing with Hamming distance collision check ($\le 8$), clock drift freshness verification ($\le 300\text{s}$), multi-tier outcome resolution (AI confidence $\ge 0.85$, referee witness veto/approval), stateless signed witness token generation & verification, Prospect Theory loss aversion modeling ($V(x) = -\lambda \cdot x^\alpha$), and screen moiré/bezel reflection anti-spoof risk analysis.
+    * UI: `CameraProofCapture.tsx` (Live camera hardware lock, WebRTC capture, real-time client-side dHash), `RefereeWitnessModal.tsx` (Instant stateless magic link review), and `EscrowPactBanner.tsx` (Loss aversion anti-charity pledge card on `Today.tsx`).
