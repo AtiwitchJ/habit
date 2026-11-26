@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 21:00 (BKK / GMT+07:00)  
-> **QA Status:** 190/190 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 22:00 (BKK / GMT+07:00)  
+> **QA Status:** 202/202 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -41,6 +41,7 @@
 | **Sprint 28** | **Circadian Chronobiology, Sleep Debt Energy Modeling & Biological Friction-Matched Dynamic Habit Routing** (Borbély Two-Process Wave Engine, Sleep Debt Deficit Ratio & Zeitgeber Anchors) | `docs/circadian-chronobiology-energy-scheduling-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 | **Sprint Backlog Approved** |
 | **Sprint 29** | **Biophilic Focus Arboretum & Arboreal Commitment Engine** (Flora Sanctuary, Living Canopy Loss-Aversion, Shannon Biodiversity & Biochar Soil Transmutation) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
 | **Sprint 30** | **High-Stakes Commitment Contracts, Anti-Charity Escrow & Multi-Modal Proof Verification Engine** (The "Iron Will Escrow, Akrasia Shield & Referee Witness Consensus Protocol" — Beeminder, stickK & Forfeit Benchmarks) | `docs/commitment-contracts-proof-verification-re-spec.md` | Critical / P0 | Core Domain 📦 / Backend ⚙️ | **Sprint Backlog Approved** |
+| **Sprint 31** | **Autonomous Habit Familiar, Archetypal Anima Resonance & Zero-Guilt Expedition Sanctuary** (The "Emotional Pet Care, Vitality Loop & Biome Expedition Protocol" — Finch, Voidpet & Amaru Benchmarks) | `docs/habit-familiar-anima-resonance-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
@@ -91,3 +92,7 @@
 15. **Sprint 30 (High-Stakes Commitment Contracts & Multi-Modal Proof Verification Engine):**
     * Core Domain: Escalating Beeminder ladder ($base \times [1, 2, 6, 18, 54]$), 64-bit dHash perceptual hashing with Hamming distance collision check ($\le 8$), clock drift freshness verification ($\le 300\text{s}$), multi-tier outcome resolution (AI confidence $\ge 0.85$, referee witness veto/approval), stateless signed witness token generation & verification, Prospect Theory loss aversion modeling ($V(x) = -\lambda \cdot x^\alpha$), and screen moiré/bezel reflection anti-spoof risk analysis.
     * UI: `CameraProofCapture.tsx` (Live camera hardware lock, WebRTC capture, real-time client-side dHash), `RefereeWitnessModal.tsx` (Instant stateless magic link review), and `EscrowPactBanner.tsx` (Loss aversion anti-charity pledge card on `Today.tsx`).
+16. **Sprint 31 (Autonomous Habit Familiar, Archetypal Anima Resonance & Zero-Guilt Expedition Sanctuary):**
+    * Core Domain: Archetypal Elemental Resonance ($R_{\text{elem}} \in \{\text{ignis, aqua, terra, zephyr, aether}\}$), Dynamic Prana Energy Calculus ($E_{\text{prana}} = \operatorname{round}(B_{\text{base}} \times M_{\text{diff}} \times M_{\text{circadian}} \times M_{\text{novelty}})$), 4-tier evolutionary stage morphology (Hatchling to Elder Paragon), 4D Personality Trait Growth Vector ($\mathbf{P} \in [0, 100]^4$), 4-6h Dynamic Biome Expeditions with habit/Pomodoro acceleration, tactile anti-compulsion petting loop (max 5/day), Circadian sleep wave synchronization, and Anti-Shame Hibernation with restorative Homecoming Embrace (+30 Prana, zero penalties).
+    * UI: `AnimaSanctuaryCanvas.tsx` (Dynamic breathing canvas with elemental aura tints), `ExpeditionBiomeModal.tsx` (Starlight biome carousel & countdown), and `EpiphanyDialogueCard.tsx` (Cognitive reflection choice forks & Anima Diary journal entry).
+
