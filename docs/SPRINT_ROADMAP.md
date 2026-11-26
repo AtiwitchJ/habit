@@ -3,7 +3,7 @@
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
 > **Last Synchronized:** 2026-11-26 18:00 (BKK / GMT+07:00)  
-> **QA Status:** 137/137 Unit Tests Passing (100%), Production Vite Build Clean  
+> **QA Status:** 148/148 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -36,10 +36,11 @@
 | **Sprint 23** | **Context Discontinuity & Dynamic Friction Budgeting** (Chameleon Protocol, Life-Shift Substitution & Streak Shield) | `docs/context-discontinuity-chameleon-friction-budget-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 24** | **Contextual Multi-Armed Bandit Dynamic Nudging & Receptivity Optimizer** (LinUCB Exploration, DSTO Send-Time Optimization & Strategic Silence Anti-Habituation) | `docs/bandit-nudging-send-time-optimization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 25** | **Neurodivergent Executive Function & Dopamine Ramp Architecture** (Wall of Awful Dissolution, 3-Tier Activation Ladder, Visual Time-Blindness Pacer & RSD-Immune Recovery) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 26** | **Variable Ratio Reinforcement & Phoenix Streak Transmutation Architecture** (Epistemic Mystery Caches, Critical Flow Surges, PRD Drops & Post-Fracture Rebound) | `docs/variable-ratio-reinforcement-phoenix-streak-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24 & Sprint 25)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25 & Sprint 26)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -71,3 +72,6 @@
 10. **Sprint 25 (Neurodivergent Executive Function & Dopamine Ramp Engine):**
     * Core Domain: Activation Barrier $E_{\text{init}}$, Available Dopamine $E_{\text{avail}}$, Paralysis Risk Sigmoid, 3-Tier Activation Ladder (Sub-60s Gateway Action), Synchronic Visual Time-Blindness Pacer geometry ($\theta(t)$), Premack's Principle Temptation Bundling (Virtual Body Doubling & Lo-Fi Gamma), and RSD-Immune Restorative Re-Entry (92% Retention Credit, zero broken lines).
     * UI: `ActivationLadderModal.tsx` ("Unfreeze Me" 1-tap trigger on `Today.tsx`), `VisualPacerDial.tsx` (Tiimo-style radial wedge with non-threatening colors), and `RsdRecoveryBanner.tsx` ("Rest is Maintenance").
+11. **Sprint 26 (Variable Ratio Reinforcement & Phoenix Streak Transmutation Engine):**
+    * Core Domain: Pseudo-Random Distribution (PRD) variable loot solver ($P(N) = C \cdot N$), 4-tier Epistemic Mystery Caches (Spark of Clarity to Celestial Relics), Critical Flow Surge probability engine ($1.5\times - 2.5\times$ XP/Gold), Phoenix Shards transmutation ($\text{Shards} = f(\ln S, \sqrt{S}, \text{Automaticity})$), permanent Monument of Persistence generator, and 72-hour Phoenix Rising Rebound Buff (+25% XP, 1-day Grace Buffer).
+    * UI: `MysteryLootModal.tsx` (Pentatonic chime & particle burst), `CriticalSurgeBanner.tsx` (Gold flow glow), `PhoenixTransmutationModal.tsx` ("From Embers We Rise" ritual), and `/monuments` (The Hall of Persistence gallery).
