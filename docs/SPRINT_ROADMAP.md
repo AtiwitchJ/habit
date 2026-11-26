@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 15:00 (BKK / GMT+07:00)  
-> **QA Status:** 119/119 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 16:00 (BKK / GMT+07:00)  
+> **QA Status:** 128/128 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -34,10 +34,11 @@
 | **Sprint 21** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (Habit Ecology Engine, Phi/Pearson Math & Domino Cascade Risk) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 22** | **Adaptive Progressive Overload & Periodization Engine** (Flow State Calibration, 3:1 Mesocycle Waves, 1-Tap RPE & Circuit Breaker) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 23** | **Context Discontinuity & Dynamic Friction Budgeting** (Chameleon Protocol, Life-Shift Substitution & Streak Shield) | `docs/context-discontinuity-chameleon-friction-budget-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 24** | **Contextual Multi-Armed Bandit Dynamic Nudging & Receptivity Optimizer** (LinUCB Exploration, DSTO Send-Time Optimization & Strategic Silence Anti-Habituation) | `docs/bandit-nudging-send-time-optimization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22 & Sprint 23)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23 & Sprint 24)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -63,3 +64,6 @@
 8. **Sprint 23 (Context Discontinuity & Chameleon Protocol Engine):**
    * Core Domain: Dynamic friction vectors ($\mathbf{F}_h = \langle F_{\text{exec}}, F_{\text{phys}}, F_{\text{inhib}}, F_{\text{spatial}} \rangle$), contextual life shift modes (`low_battery`, `sick_bay`, `nomad_travel`), daily executive capacity budgeting ($\Phi_{\text{budget}}$), contextual substitution, and streak preservation shield logs.
    * UI: `ContextModeSwitchModal.tsx`, Chameleon Substitution Cards on `Today.tsx`, and Restorative Mode banner with streak-shield badges.
+9. **Sprint 24 (Contextual Bandit Dynamic Nudging & Receptivity Optimizer):**
+   * Core Domain: 7D Context Vector $\mathbf{x}$, LinUCB Ridge Regression matrix online solver ($\mathbf{A}_a, \mathbf{b}_a$), Upper Confidence Bound arm scoring across 5 psychological frames, Dynamic Send-Time Optimization (DSTO) kernel mode detector, exponential sensory fatigue ledger ($\Phi_t$), and 48-hour Strategic Silence circuit breaker.
+   * UI: `SmartNudgeBanner.tsx`, `StrategicSilenceIndicator.tsx`, `SendTimeHeatmap.tsx`, and Service Worker local notification dispatcher.
