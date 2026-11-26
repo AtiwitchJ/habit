@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 09:10 (BKK / GMT+07:00)  
-> **QA Status:** 113/113 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 15:00 (BKK / GMT+07:00)  
+> **QA Status:** 119/119 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -33,10 +33,11 @@
 | **Sprint 20** | **Habit Graduation & Automaticity Plateau Engine** (SRBAI Psychometrics, Mastery Offboarding & Vault of Enshrined Traits) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 21** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (Habit Ecology Engine, Phi/Pearson Math & Domino Cascade Risk) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 22** | **Adaptive Progressive Overload & Periodization Engine** (Flow State Calibration, 3:1 Mesocycle Waves, 1-Tap RPE & Circuit Breaker) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 23** | **Context Discontinuity & Dynamic Friction Budgeting** (Chameleon Protocol, Life-Shift Substitution & Streak Shield) | `docs/context-discontinuity-chameleon-friction-budget-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21 & Sprint 22)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22 & Sprint 23)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -59,3 +60,6 @@
 7. **Sprint 22 (Adaptive Progressive Overload & Periodization Engine):**
    * Core Domain: Latent capability estimation ($\theta$), Item Response Theory 2PL probability function, quantum step quantization (`quantizeTarget`), 3:1 Mesocycle wave scheduler (`computeMesocycleTarget`), and acute fatigue circuit breaker.
    * UI: `FlowTargetBadge.tsx` on `HabitCard.tsx`, 1-tap `PostCheckinFlowPrompt.tsx` (😴/🎯/🥵), and `PeriodizationWaveChart.tsx` in analytics.
+8. **Sprint 23 (Context Discontinuity & Chameleon Protocol Engine):**
+   * Core Domain: Dynamic friction vectors ($\mathbf{F}_h = \langle F_{\text{exec}}, F_{\text{phys}}, F_{\text{inhib}}, F_{\text{spatial}} \rangle$), contextual life shift modes (`low_battery`, `sick_bay`, `nomad_travel`), daily executive capacity budgeting ($\Phi_{\text{budget}}$), contextual substitution, and streak preservation shield logs.
+   * UI: `ContextModeSwitchModal.tsx`, Chameleon Substitution Cards on `Today.tsx`, and Restorative Mode banner with streak-shield badges.
