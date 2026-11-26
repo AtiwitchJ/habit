@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-26 16:00 (BKK / GMT+07:00)  
-> **QA Status:** 128/128 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-26 17:00 (BKK / GMT+07:00)  
+> **QA Status:** 137/137 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -35,10 +35,11 @@
 | **Sprint 22** | **Adaptive Progressive Overload & Periodization Engine** (Flow State Calibration, 3:1 Mesocycle Waves, 1-Tap RPE & Circuit Breaker) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 23** | **Context Discontinuity & Dynamic Friction Budgeting** (Chameleon Protocol, Life-Shift Substitution & Streak Shield) | `docs/context-discontinuity-chameleon-friction-budget-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 | **Sprint 24** | **Contextual Multi-Armed Bandit Dynamic Nudging & Receptivity Optimizer** (LinUCB Exploration, DSTO Send-Time Optimization & Strategic Silence Anti-Habituation) | `docs/bandit-nudging-send-time-optimization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
+| **Sprint 25** | **Neurodivergent Executive Function & Dopamine Ramp Architecture** (Wall of Awful Dissolution, 3-Tier Activation Ladder, Visual Time-Blindness Pacer & RSD-Immune Recovery) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23 & Sprint 24)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24 & Sprint 25)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -67,3 +68,6 @@
 9. **Sprint 24 (Contextual Bandit Dynamic Nudging & Receptivity Optimizer):**
    * Core Domain: 7D Context Vector $\mathbf{x}$, LinUCB Ridge Regression matrix online solver ($\mathbf{A}_a, \mathbf{b}_a$), Upper Confidence Bound arm scoring across 5 psychological frames, Dynamic Send-Time Optimization (DSTO) kernel mode detector, exponential sensory fatigue ledger ($\Phi_t$), and 48-hour Strategic Silence circuit breaker.
    * UI: `SmartNudgeBanner.tsx`, `StrategicSilenceIndicator.tsx`, `SendTimeHeatmap.tsx`, and Service Worker local notification dispatcher.
+10. **Sprint 25 (Neurodivergent Executive Function & Dopamine Ramp Engine):**
+    * Core Domain: Activation Barrier $E_{\text{init}}$, Available Dopamine $E_{\text{avail}}$, Paralysis Risk Sigmoid, 3-Tier Activation Ladder (Sub-60s Gateway Action), Synchronic Visual Time-Blindness Pacer geometry ($\theta(t)$), Premack's Principle Temptation Bundling (Virtual Body Doubling & Lo-Fi Gamma), and RSD-Immune Restorative Re-Entry (92% Retention Credit, zero broken lines).
+    * UI: `ActivationLadderModal.tsx` ("Unfreeze Me" 1-tap trigger on `Today.tsx`), `VisualPacerDial.tsx` (Tiimo-style radial wedge with non-threatening colors), and `RsdRecoveryBanner.tsx` ("Rest is Maintenance").
