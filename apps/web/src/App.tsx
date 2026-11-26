@@ -12,10 +12,10 @@ import { startReminders } from './reminders.ts';
 import { browserTimeZone, loadRolloverMinutes, saveRolloverMinutes } from './settings.ts';
 import { startSync, type SyncStatus } from './sync-runner.ts';
 
-function greeting(hour: number): string {
-  if (hour < 12) return 'Good morning! Small steps add up.';
-  if (hour < 18) return 'Good afternoon! How is it going?';
-  return 'Good evening! Still time for a habit.';
+function greeting(hour: number): { text: string; icon: string } {
+  if (hour < 12) return { text: 'อรุณสวัสดิ์! ก้าวเล็กๆ ที่สม่ำเสมอสร้างผลลัพธ์ที่ยิ่งใหญ่', icon: '🌅' };
+  if (hour < 18) return { text: 'สวัสดีตอนบ่าย! วันนี้เป็นอย่างไรบ้าง ลุยต่ออีกนิดนะ', icon: '☀️' };
+  return { text: 'สวัสดีตอนค่ำ! ยังมีเวลาทบทวนและสะสางนิสัยของวันนี้', icon: '🌙' };
 }
 
 export function App() {
@@ -64,9 +64,14 @@ export function App() {
   return (
     <main>
       <div className="topbar">
-        <h1>Habits</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '1.6rem' }}>✨</span>
+          <h1 style={{ background: 'linear-gradient(135deg, var(--text) 0%, var(--muted) 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            Habits
+          </h1>
+        </div>
         <label>
-          Day starts at
+          เริ่มวันใหม่
           <select
             value={String(rolloverMinutes / 60)}
             onChange={(e) => {
@@ -83,7 +88,15 @@ export function App() {
           </select>
         </label>
       </div>
-      <p className="greeting">{greeting(new Date().getHours())}</p>
+      {(() => {
+        const greet = greeting(new Date().getHours());
+        return (
+          <p className="greeting" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span>{greet.icon}</span>
+            <span>{greet.text}</span>
+          </p>
+        );
+      })()}
       {(!pb || !needsLogin) && (
         <p className="banner">
           Reminders work while this app is open. Set a reminder time when editing a habit.{' '}

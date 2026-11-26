@@ -15,6 +15,13 @@ import { heatmapLevels } from '@habit/core/heatmap';
 import { addDays, startOfIsoWeek, type LogicalDate } from '@habit/core/logical-date';
 import type { HabitRecord, LogRecord } from '@habit/core/repo';
 import { applyXp, createDefaultPlayerProfile } from '@habit/core/gamification';
+import {
+  createInitialFamiliar,
+  petFamiliar,
+  dispatchExpedition,
+  resolveExpeditionChoice,
+  type AnimaFamiliar,
+} from '@habit/core/animaSanctuary';
 import { summarize } from '@habit/core/summary';
 import { HabitDetailModal } from '../components/HabitDetailModal.tsx';
 import { HabitRow } from '../components/HabitRow.tsx';
@@ -22,7 +29,48 @@ import { Heatmap } from '../components/Heatmap.tsx';
 import { Calendar } from '../components/Calendar.tsx';
 import { Tasks } from '../components/Tasks.tsx';
 import { PlayerHud } from '../components/PlayerHud.tsx';
+import { AnimaSanctuaryCanvas } from '../components/AnimaSanctuaryCanvas.tsx';
 import { repo } from '../repo-local.ts';
+
+const FAMILIAR_KEY = 'habit_anima_familiar_v1';
+
+function loadStoredFamiliar(): AnimaFamiliar {
+  try {
+    const raw = localStorage.getItem(FAMILIAR_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch {}
+  return createInitialFamiliar('local-player', 'ไครอส (Kairos)');
+}
+
+function saveStoredFamiliar(familiar: AnimaFamiliar) {
+  try {
+    localStorage.setItem(FAMILIAR_KEY, JSON.stringify(familiar));
+  } catch {}
+}
+
+type DiurnalSlot = 'all' | 'morning' | 'afternoon' | 'evening' | 'supplements';
+
+function getHabitSlot(habit: HabitRecord): 'morning' | 'afternoon' | 'evening' | 'anytime' {
+  if (habit.reminderTime) {
+    const hour = parseInt(habit.reminderTime.split(':')[0], 10);
+    if (!isNaN(hour)) {
+      if (hour < 12) return 'morning';
+      if (hour < 18) return 'afternoon';
+      return 'evening';
+    }
+  }
+  const name = habit.name.toLowerCase();
+  if (name.includes('เช้า') || name.includes('morning') || name.includes('ตื่น') || name.includes('กาแฟ') || name.includes('วิ่ง')) {
+    return 'morning';
+  }
+  if (name.includes('บ่าย') || name.includes('afternoon') || name.includes('เที่ยง') || name.includes('งาน')) {
+    return 'afternoon';
+  }
+  if (name.includes('ค่ำ') || name.includes('เย็น') || name.includes('evening') || name.includes('นอน') || name.includes('สมาธิ')) {
+    return 'evening';
+  }
+  return 'anytime';
+}
 
 export function Today({
   today,
@@ -42,9 +90,12 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
+  const [familiar, setFamiliar] = useState<AnimaFamiliar>(loadStoredFamiliar);
+
   const running = useRef(false);
   const date = addDays(today, -offset);
 
@@ -61,7 +112,6 @@ export function Today({
     void reload();
   }, [reload]);
 
-  // Remote changes merged by sync land in the repo; refresh when they do.
   useEffect(() => repo.subscribe(() => void reload()), [reload]);
 
   const run = async (action: () => Promise<void>) => {
@@ -80,7 +130,46 @@ export function Today({
 
   const rewardedCheckIn = async (habit: HabitRecord, note?: string, amount?: number) => {
     const reward = await checkInWithReward(repo, habit, date, today, new Date(), note, amount);
-    setRewardMessage(reward ? `Earned ${reward.xp} XP and ${reward.gold} Gold` : '');
+    if (reward) {
+      setRewardMessage(`✨ ได้รับ ${reward.xp} XP และ 🪙 ${reward.gold} Gold!`);
+      setFamiliar((prev) => {
+        const next = {
+          ...prev,
+          prana: Math.min(prev.maxPrana, prev.prana + 15),
+        };
+        saveStoredFamiliar(next);
+        return next;
+      });
+    }
+  };
+
+  const handlePet = () => {
+    const res = petFamiliar(familiar);
+    setFamiliar(res.updatedFamiliar);
+    saveStoredFamiliar(res.updatedFamiliar);
+    setRewardMessage(res.result.message);
+  };
+
+  const handleDispatchExpedition = () => {
+    const res = dispatchExpedition(familiar, 'enchanted_grove');
+    if (res.success && res.familiar) {
+      setFamiliar(res.familiar);
+      saveStoredFamiliar(res.familiar);
+      setRewardMessage('🚀 สหายของคุณเริ่มออกสำรวจ Enchanted Grove แล้ว!');
+    } else {
+      setError(res.error ?? 'ไม่สามารถเริ่มสำรวจได้');
+    }
+  };
+
+  const handleResolveEpiphany = () => {
+    try {
+      const res = resolveExpeditionChoice(familiar, 'A');
+      setFamiliar(res.updatedFamiliar);
+      saveStoredFamiliar(res.updatedFamiliar);
+      setRewardMessage('✨ ได้รับการตรัสรู้และพลังแห่งสัจจะ!');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
   };
 
   const totalXp = rewards.reduce((sum, reward) => sum + reward.xp, 0);
@@ -90,6 +179,7 @@ export function Today({
   const activeHabits = useMemo(() => habits.filter((h) => !h.archivedAt), [habits]);
   const archivedHabits = useMemo(() => habits.filter((h) => !!h.archivedAt), [habits]);
   const displayedHabits = viewArchived ? archivedHabits : activeHabits;
+
   const journal = habits.flatMap((habit) => (logs[habit.id] ?? [])
     .filter((log) => !log.deletedAt && log.note?.trim() && (!journalHabit || habit.id === journalHabit))
     .map((log) => ({ habit, log })))
@@ -99,9 +189,32 @@ export function Today({
     () => displayedHabits.map((habit) => ({ habit, summary: summarize(habit, logs[habit.id] ?? [], date, today) })),
     [displayedHabits, logs, date, today],
   );
+
   const supplementRows = viewArchived ? [] : rows.filter((row) => row.habit.group === 'supplements');
   const dueRows = rows.filter((row) => (viewArchived || row.habit.group !== 'supplements') && row.summary.due);
   const otherRows = rows.filter((row) => (viewArchived || row.habit.group !== 'supplements') && !row.summary.due);
+
+  // Diurnal slot counts
+  const morningCount = dueRows.filter((r) => getHabitSlot(r.habit) === 'morning' || getHabitSlot(r.habit) === 'anytime').length;
+  const afternoonCount = dueRows.filter((r) => getHabitSlot(r.habit) === 'afternoon' || getHabitSlot(r.habit) === 'anytime').length;
+  const eveningCount = dueRows.filter((r) => getHabitSlot(r.habit) === 'evening' || getHabitSlot(r.habit) === 'anytime').length;
+
+  // Filtered rows for current view
+  const filteredDueRows = useMemo(() => {
+    if (viewArchived) return dueRows;
+    if (diurnalFilter === 'all') return dueRows;
+    if (diurnalFilter === 'supplements') return [];
+    return dueRows.filter((row) => {
+      const slot = getHabitSlot(row.habit);
+      return slot === diurnalFilter || slot === 'anytime';
+    });
+  }, [dueRows, diurnalFilter, viewArchived]);
+
+  // Overall momentum
+  const totalDueCount = dueRows.length + supplementRows.length;
+  const completedDueCount = dueRows.filter((r) => r.summary.done).length + supplementRows.filter((r) => r.summary.done).length;
+  const completionPct = totalDueCount > 0 ? Math.round((completedDueCount / totalDueCount) * 100) : 0;
+
   const selected = habits.find((habit) => habit.id === selectedId) ?? displayedHabits[0];
   const cells = selected
     ? heatmapLevels(
@@ -140,28 +253,127 @@ export function Today({
   return (
     <>
       <PlayerHud player={player} />
-      <p role="status" aria-live="polite">{rewardMessage}</p>
-      <nav className="view-toggle" aria-label="Habit views">
-        <button type="button" className={view === 'habits' ? 'active' : ''} aria-pressed={view === 'habits'} onClick={() => setView('habits')}>Habits</button>
-        <button type="button" className={view === 'journal' ? 'active' : ''} aria-pressed={view === 'journal'} onClick={() => setView('journal')}>Journal</button>
-        <button type="button" className={view === 'calendar' ? 'active' : ''} aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Calendar</button>
-        <button type="button" className={view === 'tasks' ? 'active' : ''} aria-pressed={view === 'tasks'} onClick={() => setView('tasks')}>Tasks</button>
+
+      {rewardMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            margin: '12px 0',
+            padding: '10px 16px',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, var(--accent) 0%, #059669 100%)',
+            color: '#fff',
+            fontWeight: 700,
+            fontSize: '0.9rem',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 4px 16px var(--accent-glow)',
+            animation: 'springPop 0.3s ease',
+          }}
+        >
+          <span>{rewardMessage}</span>
+          <button
+            type="button"
+            onClick={() => setRewardMessage('')}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#fff',
+              padding: '0 4px',
+              fontSize: '1rem',
+              cursor: 'pointer',
+              boxShadow: 'none',
+            }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* Main Tab Navigation */}
+      <nav className="view-toggle" aria-label="Habit views" style={{ marginTop: '14px', marginBottom: '14px' }}>
+        <button
+          type="button"
+          className={view === 'habits' ? 'active' : ''}
+          aria-pressed={view === 'habits'}
+          onClick={() => setView('habits')}
+        >
+          ⚡ นิสัย (Habits)
+        </button>
+        <button
+          type="button"
+          className={view === 'sanctuary' ? 'active' : ''}
+          aria-pressed={view === 'sanctuary'}
+          onClick={() => setView('sanctuary')}
+        >
+          🐾 สหายศักดิ์สิทธิ์ (Anima)
+        </button>
+        <button
+          type="button"
+          className={view === 'journal' ? 'active' : ''}
+          aria-pressed={view === 'journal'}
+          onClick={() => setView('journal')}
+        >
+          📝 บันทึก (Journal)
+        </button>
+        <button
+          type="button"
+          className={view === 'calendar' ? 'active' : ''}
+          aria-pressed={view === 'calendar'}
+          onClick={() => setView('calendar')}
+        >
+          📅 ปฏิทิน
+        </button>
+        <button
+          type="button"
+          className={view === 'tasks' ? 'active' : ''}
+          aria-pressed={view === 'tasks'}
+          onClick={() => setView('tasks')}
+        >
+          📋 งาน (Tasks)
+        </button>
       </nav>
-      {view === 'tasks' ? <Tasks today={today} /> : view === 'calendar' ? <Calendar today={today} habits={habits} logs={logs} /> : view === 'journal' ? (
+
+      {view === 'sanctuary' ? (
+        <AnimaSanctuaryCanvas
+          familiar={familiar}
+          onPet={handlePet}
+          onDispatchExpedition={handleDispatchExpedition}
+          onResolveEpiphany={handleResolveEpiphany}
+        />
+      ) : view === 'tasks' ? (
+        <Tasks today={today} />
+      ) : view === 'calendar' ? (
+        <Calendar today={today} habits={habits} logs={logs} />
+      ) : view === 'journal' ? (
         <section className="card">
           <h2>Journal</h2>
-          <label>Habit{' '}
+          <label>
+            Habit{' '}
             <select value={journalHabit} onChange={(e) => setJournalHabit(e.target.value)}>
               <option value="">All habits</option>
-              {habits.map((habit) => <option key={habit.id} value={habit.id}>{habit.name}{habit.archivedAt ? ' (Archived)' : ''}</option>)}
+              {habits.map((habit) => (
+                <option key={habit.id} value={habit.id}>
+                  {habit.name}
+                  {habit.archivedAt ? ' (Archived)' : ''}
+                </option>
+              ))}
             </select>
           </label>
-          {journal.length === 0 ? <p>No notes yet. Add a note in a habit's details when checking in.</p> : (
+          {journal.length === 0 ? (
+            <p>No notes yet. Add a note in a habit's details when checking in.</p>
+          ) : (
             <ul className="history-list">
               {journal.map(({ habit, log }) => (
                 <li key={log.id} className="history-item">
-                  <strong>{habit.icon} {habit.name}</strong>{' · '}
-                  <time dateTime={log.logicalDate}>{log.logicalDate}</time>{' · '}
+                  <strong>
+                    {habit.icon} {habit.name}
+                  </strong>
+                  {' · '}
+                  <time dateTime={log.logicalDate}>{log.logicalDate}</time>
+                  {' · '}
                   <span>{log.kind === 'complete' ? 'Check-in' : log.kind === 'skip' ? 'Skipped' : 'Frozen'}</span>
                   <p>{log.note}</p>
                 </li>
@@ -169,125 +381,299 @@ export function Today({
             </ul>
           )}
         </section>
-      ) : (<>
-      <div className="datebar">
-        <button aria-label="Previous day" disabled={offset >= RETRO_DAYS} onClick={() => setOffset(offset + 1)}>
-          ‹
-        </button>
-        <strong>{offset === 0 ? `Today · ${date}` : date}</strong>
-        <button aria-label="Next day" disabled={offset === 0} onClick={() => setOffset(offset - 1)}>
-          ›
-        </button>
-        <button className="primary" onClick={onAdd}>
-          + Add habit
-        </button>
-      </div>
-
-      {archivedHabits.length > 0 && (
-        <div className="view-toggle">
-          <button
-            type="button"
-            className={!viewArchived ? 'active' : ''}
-            onClick={() => setViewArchived(false)}
-          >
-            Active habits ({activeHabits.length})
-          </button>
-          <button
-            type="button"
-            className={viewArchived ? 'active' : ''}
-            onClick={() => setViewArchived(true)}
-          >
-            Archived ({archivedHabits.length})
-          </button>
-        </div>
-      )}
-
-      {error && <p className="error">{error}</p>}
-
-      {loaded && displayedHabits.length === 0 ? (
-        <div className="card empty">
-          <p>{viewArchived ? 'No archived habits.' : 'Nothing to track yet.'}</p>
-          {!viewArchived && (
-            <button className="primary" onClick={onAdd}>
-              Add your first habit
-            </button>
-          )}
-        </div>
       ) : (
         <>
-          {supplementRows.length > 0 && (
-            <details className="card">
-              <summary>อาหารเสริม · {supplementRows.filter((row) => row.summary.due && row.summary.done).length}/{supplementRows.filter((row) => row.summary.due).length} วันนี้</summary>
-              <ul className="rows">{supplementRows.map(renderRow)}</ul>
-            </details>
+          {/* Date Selector Bar */}
+          <div className="datebar">
+            <button aria-label="Previous day" disabled={offset >= RETRO_DAYS} onClick={() => setOffset(offset + 1)}>
+              ‹
+            </button>
+            <strong>{offset === 0 ? `วันนี้ · ${date}` : date}</strong>
+            <button aria-label="Next day" disabled={offset === 0} onClick={() => setOffset(offset - 1)}>
+              ›
+            </button>
+            <button className="primary" onClick={onAdd}>
+              + เพิ่มนิสัย
+            </button>
+          </div>
+
+          {/* Modern Momentum Progress Card */}
+          <div className="momentum-card">
+            <div className="momentum-ring-wrap">
+              <svg viewBox="0 0 84 84">
+                <circle
+                  cx="42"
+                  cy="42"
+                  r="34"
+                  fill="transparent"
+                  stroke="var(--border)"
+                  strokeWidth="8"
+                />
+                <circle
+                  cx="42"
+                  cy="42"
+                  r="34"
+                  fill="transparent"
+                  stroke="var(--accent)"
+                  strokeWidth="8"
+                  strokeDasharray="213.6"
+                  strokeDashoffset={213.6 - (completionPct / 100) * 213.6}
+                  strokeLinecap="round"
+                  style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
+                />
+              </svg>
+              <span className="pct-text">{completionPct}%</span>
+            </div>
+
+            <div className="momentum-info">
+              <div className="momentum-title">
+                {completionPct === 100
+                  ? '🎉 ครบถ้วนทุกเป้าหมาย!'
+                  : completionPct >= 50
+                  ? '🔥 โมเมนตัมกำลังพุ่งแรง!'
+                  : completionPct > 0
+                  ? '🌱 เริ่มต้นวันได้อย่างยอดเยี่ยม'
+                  : '☀️ พร้อมพิชิตเป้าหมายวันนี้หรือยัง?'}
+              </div>
+              <div className="momentum-desc">
+                ทำสำเร็จไปแล้ว {completedDueCount} จาก {totalDueCount} นิสัย
+              </div>
+              <div className="momentum-badges">
+                <span className="momentum-badge">
+                  {completedDueCount === totalDueCount && totalDueCount > 0 ? '✨ สมบูรณ์แบบ 100%' : `🎯 เหลืออีก ${totalDueCount - completedDueCount} ข้อ`}
+                </span>
+                <span className="momentum-badge" style={{ background: 'var(--sun-soft)', color: 'var(--warn-text)' }}>
+                  🔮 ปราณสหาย +{completedDueCount * 15}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Compact Anima Companion Preview */}
+          <div
+            className="card"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 18px',
+              marginTop: '0',
+              marginBottom: '16px',
+              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(56, 189, 248, 0.06) 100%)',
+              borderColor: 'rgba(16, 185, 129, 0.25)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <span style={{ fontSize: '2.2rem', filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.15))' }}>
+                {familiar.stage === 'hatchling' ? '🐣' : familiar.stage === 'fledgling' ? '🕊️' : '🦅'}
+              </span>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <strong style={{ fontSize: '0.98rem' }}>{familiar.name}</strong>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--muted)', fontWeight: 700 }}>
+                    Lv. {familiar.level} • {familiar.dominantAspect}
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '2px' }}>
+                  🔮 พลังปราณ: <strong style={{ color: 'var(--accent)' }}>{familiar.prana}/{familiar.maxPrana}</strong> •{' '}
+                  {familiar.state === 'idle' ? '💖 สดใสพร้อมเคียงข้าง' : '🗺️ กำลังออกสำรวจ'}
+                </div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={handlePet}
+                style={{ padding: '6px 14px', fontSize: '0.82rem' }}
+                title="ลูบหัวเพื่อมอบความอบอุ่นและฟื้นฟูปราณ"
+              >
+                💖 ลูบหัว
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('sanctuary')}
+                className="primary"
+                style={{ padding: '6px 14px', fontSize: '0.82rem' }}
+              >
+                Sanctuary ➔
+              </button>
+            </div>
+          </div>
+
+          {/* Diurnal Time-of-Day Segment Filter Tabs */}
+          {!viewArchived && (
+            <div className="diurnal-tabs" role="tablist" aria-label="กรองช่วงเวลาของวัน">
+              <button
+                type="button"
+                className={`diurnal-tab ${diurnalFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setDiurnalFilter('all')}
+              >
+                🌟 ทั้งหมด ({dueRows.length})
+              </button>
+              <button
+                type="button"
+                className={`diurnal-tab ${diurnalFilter === 'morning' ? 'active' : ''}`}
+                onClick={() => setDiurnalFilter('morning')}
+              >
+                🌅 ตอนเช้า ({morningCount})
+              </button>
+              <button
+                type="button"
+                className={`diurnal-tab ${diurnalFilter === 'afternoon' ? 'active' : ''}`}
+                onClick={() => setDiurnalFilter('afternoon')}
+              >
+                ☀️ ตอนบ่าย ({afternoonCount})
+              </button>
+              <button
+                type="button"
+                className={`diurnal-tab ${diurnalFilter === 'evening' ? 'active' : ''}`}
+                onClick={() => setDiurnalFilter('evening')}
+              >
+                🌙 ตอนค่ำ ({eveningCount})
+              </button>
+              {supplementRows.length > 0 && (
+                <button
+                  type="button"
+                  className={`diurnal-tab ${diurnalFilter === 'supplements' ? 'active' : ''}`}
+                  onClick={() => setDiurnalFilter('supplements')}
+                >
+                  💊 อาหารเสริม ({supplementRows.length})
+                </button>
+              )}
+            </div>
           )}
-          {dueRows.length > 0 && dueRows.every((row) => row.summary.done) && supplementRows.every((row) => row.summary.done) && (
-            <p className="all-done">All done for today. Nice work!</p>
+
+          {archivedHabits.length > 0 && (
+            <div className="view-toggle">
+              <button
+                type="button"
+                className={!viewArchived ? 'active' : ''}
+                onClick={() => setViewArchived(false)}
+              >
+                Active habits ({activeHabits.length})
+              </button>
+              <button
+                type="button"
+                className={viewArchived ? 'active' : ''}
+                onClick={() => setViewArchived(true)}
+              >
+                Archived ({archivedHabits.length})
+              </button>
+            </div>
           )}
-          <ul className="rows">{dueRows.map(renderRow)}</ul>
-          {otherRows.length > 0 && (
-            <details>
-              <summary>Not today ({otherRows.length})</summary>
-              <ul className="rows">{otherRows.map(renderRow)}</ul>
-            </details>
+
+          {error && <p className="error">{error}</p>}
+
+          {loaded && displayedHabits.length === 0 ? (
+            <div className="card empty">
+              <p>{viewArchived ? 'No archived habits.' : 'ยังไม่มีนิสัยที่คุณติดตาม'}</p>
+              {!viewArchived && (
+                <button className="primary" onClick={onAdd}>
+                  + เพิ่มนิสัยข้อแรกของคุณ
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              {/* Supplements Section if filtered or viewing all */}
+              {(diurnalFilter === 'all' || diurnalFilter === 'supplements') && supplementRows.length > 0 && (
+                <details className="card" open={diurnalFilter === 'supplements'}>
+                  <summary style={{ fontSize: '0.95rem', fontWeight: 700 }}>
+                    💊 อาหารเสริมและวิตามิน · {supplementRows.filter((row) => row.summary.due && row.summary.done).length}/
+                    {supplementRows.filter((row) => row.summary.due).length} วันนี้
+                  </summary>
+                  <ul className="rows" style={{ marginTop: '12px' }}>{supplementRows.map(renderRow)}</ul>
+                </details>
+              )}
+
+              {/* All Done celebration banner */}
+              {dueRows.length > 0 &&
+                dueRows.every((row) => row.summary.done) &&
+                supplementRows.every((row) => row.summary.done) && (
+                  <p className="all-done">🎉 ยอดเยี่ยมมาก! คุณทำนิสัยของวันนี้ครบถ้วนทุกข้อแล้ว</p>
+                )}
+
+              {/* Habit Rows */}
+              {diurnalFilter !== 'supplements' && (
+                <ul className="rows">{filteredDueRows.map(renderRow)}</ul>
+              )}
+
+              {/* Other/Not today section */}
+              {diurnalFilter === 'all' && otherRows.length > 0 && (
+                <details style={{ marginTop: '20px' }}>
+                  <summary style={{ color: 'var(--muted)', fontWeight: 600 }}>
+                    ไม่ใช่วันนี้ ({otherRows.length})
+                  </summary>
+                  <ul className="rows" style={{ marginTop: '10px' }}>{otherRows.map(renderRow)}</ul>
+                </details>
+              )}
+            </>
+          )}
+
+          {/* Selected Habit Heatmap */}
+          {selected && !detailHabit && (
+            <section className="card" style={{ marginTop: '24px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                <h2 style={{ margin: 0, fontSize: '1.1rem' }}>
+                  {selected.icon} {selected.name}
+                </h2>
+                <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>
+                  สถิติความสม่ำเสมอ (Heatmap)
+                </span>
+              </div>
+              <Heatmap cells={cells} hue={selected.color} />
+            </section>
+          )}
+
+          {/* Habit Detail Modal */}
+          {detailHabit && (
+            <HabitDetailModal
+              habit={detailHabit}
+              logs={logs[detailHabit.id] ?? []}
+              today={today}
+              selectedDate={date}
+              onClose={() => setDetailHabit(null)}
+              onEdit={(h) => {
+                setDetailHabit(null);
+                onEdit?.(h);
+              }}
+              onToggle={(note) =>
+                run(() => {
+                  const summary = summarize(detailHabit, logs[detailHabit.id] ?? [], date, today);
+                  if (detailHabit.quit) {
+                    return summary.done
+                      ? relapse(repo, detailHabit, date, today, note)
+                      : clearRelapse(repo, detailHabit, date);
+                  }
+                  return summary.done
+                    ? clearDay(repo, detailHabit, date)
+                    : rewardedCheckIn(detailHabit, note);
+                })
+              }
+              onPlus={(note) => run(() => rewardedCheckIn(detailHabit, note))}
+              onTimerLog={(minutes) => run(() => rewardedCheckIn(detailHabit, undefined, minutes))}
+              onMinus={() => run(() => undoCheckIn(repo, detailHabit, date))}
+              onSkip={(note) => run(() => skipDay(repo, detailHabit, date, today, note))}
+              onFreeze={(note) => run(() => freezeDay(repo, detailHabit, date, today, note))}
+              onClearExcused={() => run(() => removeExcusedDay(repo, detailHabit, date))}
+              onArchive={() =>
+                run(async () => {
+                  await repo.updateHabit(detailHabit.id, {
+                    archivedAt: detailHabit.archivedAt ? null : new Date().toISOString(),
+                  });
+                  setDetailHabit(null);
+                })
+              }
+              onDelete={() =>
+                run(async () => {
+                  await repo.removeHabit(detailHabit.id);
+                  setDetailHabit(null);
+                })
+              }
+            />
           )}
         </>
       )}
-
-      {selected && !detailHabit && (
-        <section className="card">
-          <h2>
-            {selected.icon} {selected.name}
-          </h2>
-          <Heatmap cells={cells} hue={selected.color} />
-        </section>
-      )}
-
-      {detailHabit && (
-        <HabitDetailModal
-          habit={detailHabit}
-          logs={logs[detailHabit.id] ?? []}
-          today={today}
-          selectedDate={date}
-          onClose={() => setDetailHabit(null)}
-          onEdit={(h) => {
-            setDetailHabit(null);
-            onEdit?.(h);
-          }}
-          onToggle={(note) =>
-            run(() => {
-              const summary = summarize(detailHabit, logs[detailHabit.id] ?? [], date, today);
-              if (detailHabit.quit) {
-                return summary.done ? relapse(repo, detailHabit, date, today, note) : clearRelapse(repo, detailHabit, date);
-              }
-              return summary.done
-                ? clearDay(repo, detailHabit, date)
-                : rewardedCheckIn(detailHabit, note);
-            })
-          }
-          onPlus={(note) => run(() => rewardedCheckIn(detailHabit, note))}
-          onTimerLog={(minutes) => run(() => rewardedCheckIn(detailHabit, undefined, minutes))}
-          onMinus={() => run(() => undoCheckIn(repo, detailHabit, date))}
-          onSkip={(note) => run(() => skipDay(repo, detailHabit, date, today, note))}
-          onFreeze={(note) => run(() => freezeDay(repo, detailHabit, date, today, note))}
-          onClearExcused={() => run(() => removeExcusedDay(repo, detailHabit, date))}
-          onArchive={() =>
-            run(async () => {
-              await repo.updateHabit(detailHabit.id, {
-                archivedAt: detailHabit.archivedAt ? null : new Date().toISOString(),
-              });
-              setDetailHabit(null);
-            })
-          }
-          onDelete={() =>
-            run(async () => {
-              await repo.removeHabit(detailHabit.id);
-              setDetailHabit(null);
-            })
-          }
-        />
-      )}
-      </>)}
     </>
   );
 }
