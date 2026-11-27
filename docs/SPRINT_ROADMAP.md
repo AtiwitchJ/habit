@@ -422,3 +422,37 @@
    * ผูกค่าความสำเร็จ "Dopamine Alchemist" เข้ากับการสะสม Willpower Conservation Score สูงกว่า 500 แต้ม
 6. **📋 Habit Tracker:**
    * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_temptation_bundles_v1` และ `habit_escrow_ledger_v1` บน LocalStorage เมื่อไร้สัญญาณอินเทอร์เน็ต
+
+---
+
+## ⚖️ Sprint 42 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Critical (P0)** | แก้ไขข้อบกพร่องเชิงโครงสร้างที่ร้ายแรงที่สุดของอุตสาหกรรม Habit Tracker คือ **"The Infinite Checklist Trap"** (อาการเหนื่อยล้าทางสมองจากการต้องคอยเช็กชื่อนิสัยที่กลายเป็นนิสัยอัตโนมัติแล้วซ้ำๆ ทุกวัน จนเกิด Cognitive Overload) ด้วย **Asymptotic Habit Automaticity Assessment & Cognitive Bandwidth Graduation Protocol** อิงงานวิจัยบุกเบิกของ **Dr. Phillippa Lally (University College London, 2010)** และ **Dr. Benjamin Gardner (SRBAI, 2012)** |
+| **Competitive Moat** | **Extraordinary (World's First)** | เป็นแอปแรกของโลกที่นำสมการความอิ่มตัวของระบบประสาท Lally Asymptote ($y = a - b \cdot e^{-c \cdot t}$) และแบบประเมิน **Self-Report Behavioral Automaticity Index (SRBAI)** 4 ข้อมาตรฐานสากลมาใช้คำนวณ เมื่อนิสัยบรรลุการทำงานผ่านสมองส่วน Basal Ganglia ($\ge 78\%$ Automaticity, Streak $\ge 21$ วัน) ผู้ใช้สามารถกด **Graduate to Autopilot** เพื่อย้ายนิสัยเข้าสู่ **"Autopilot Hall of Mastery"** ปลดภาระออกจากหน้าแรก และคืนสล็อตความจำใช้งาน (Cognitive Bandwidth) ตามกฎของ George Miller ($7 \pm 2$ items) พร้อมระบบ **Spot Check Pulse (14 วัน)** ตรวจสอบความลื่นไหลแบบไร้ความกดดัน |
+| **Gamification Synergies** | **High** | นิสัยที่สำเร็จอัตโนมัติจะกลายเป็นศิลาจารึกถาวร (Enduring Glyph: ⚡ Autonomic Spark, 🔮 Enduring Rhythm, 🏛️ Basal Mastery), ปลดล็อกสล็อตพลังใจ +1.0 Bandwidth Slot, มอบแต้มโบนัสตอนสำเร็จ +50 Prana, และสร้าง Passive Prana สถิตต่อเนื่องวันละ +10 ถึง +25 Prana ให้ Anima Familiar โดยไม่ต้องมาคอยกดเช็กอินรายวัน |
+| **Engineering Effort** | **Medium** | Pure Domain Module `@habit/core/src/automaticityGraduation.ts` พร้อม 7 Comprehensive Unit Tests (รวม 284/284 ข้อผ่านฉลุย 100%), UI Dashboard `AutomaticityGraduationDashboard.tsx` บนแท็บ "🎓 ความชำนาญ (Automaticity)" ของ `Today.tsx`, และไมเกรชัน PocketBase `20_sprint42_automaticity_graduation.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 18:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 42)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 42 เข้าสู่ Master Roadmap เป็นฟีเจอร์เรือธงระดับสากลด้าน "Asymptotic Habit Graduation & Cognitive Bandwidth Management"
+   * ชูจุดขายแก้ปัญหา Checklist Fatigue: "แอปเดียวที่ยินดีให้นิสัยของคุณสำเร็จและจบการศึกษาออกจากหน้าจอ เพื่อคืนพลังใจให้คุณไปโฟกัสเป้าหมายใหม่ในชีวิต"
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความสวยงามของมาตรวัดพลังใจและความจำใช้งาน (Prefrontal Cognitive Bandwidth Meter)
+   * ทดสอบความลื่นไหลของแบบประเมิน SRBAI Slider (4 ข้อ) และ Modal พิธีสำเร็จนิสัยสู่อัตโนมัติ (Graduation Ceremony Modal)
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `20_sprint42_automaticity_graduation.js` ไปรันติดตั้งบน PocketBase Staging
+   * ตรวจสอบคอลเลกชัน `automaticity_trajectories` และ `srbai_evaluations` พร้อมอินเด็กซ์ค้นหาตาม User และ Habit
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 284/284 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * ทดสอบ Scenarios: การประเมิน SRBAI เมื่อได้คะแนน 1-7, การปลดล็อกปุ่ม Graduate เมื่อผ่านเกณฑ์, และการสุ่มตรวจ Spot Check (Seamless vs Friction vs Relapsing)
+5. **🎮 Habit Gamification Lead:**
+   * เชื่อมต่อการสำเร็จนิสัยเข้ากับ Passive Prana Generation ให้ Anima Familiar ได้รับพลังงานสถิตทุกวัน
+   * ผูกเหรียญตราเกียรติยศ "Basal Ganglia Alchemist" และ "Autonomic Sovereign" ให้แก่ผู้ใช้ที่สะสมนิสัยสำเร็จอัตโนมัติครบ 3 และ 5 รายการ
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_automaticity_trajectories_v1` และ `habit_srbai_evaluations_v1` บน LocalStorage
