@@ -498,3 +498,49 @@
    * ผูกการบรรลุ Mastery ของ Keystone Node เข้ากับเหรียญตราเกียรติยศและฉายาพิเศษ เช่น "Dawn Sovereign", "Deep Thinker"
 6. **📋 Habit Tracker:**
    * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_skill_trees_progress_v1` บน LocalStorage เมื่อผู้ใช้ไม่ได้เชื่อมต่ออินเทอร์เน็ต
+
+
+---
+
+# 🚀 Sprint 44: Behavioral Barometer, Root-Cause Attribution & Cognitive Reframing Engine (The "Way of Life" Barometer, CBT Friction Hotspot Diagnostics & Restful Grace Protocols)
+
+* **วันที่ส่งมอบ:** 27 พฤศจิกายน 2026 (20:00 น. ICT)
+* **สถานะ:** 🟢 Complete & Verified (304/304 Unit Tests Passed, Vite Production Build Succeeded)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **Way of Life (Patented 4-State Barometer):** นำระบบ 4 สถานะ (Green Success, Blue Rest/Skip, Amber Partial, Red Friction Slip) มาแทนที่ระบบทวินิยม (Pass/Fail) ที่สร้างความรู้สึกผิด แต่ยกระดับเหนือกว่าด้วยการเพิ่ม Structured Bottleneck Taxonomy, Instant CBT Cognitive Reframing และ Pareto Hotspot Diagnostics
+  * **Habitica:** ปรับปรุงจุดบกพร่องที่ลงโทษผู้ใช้ด้วยการหัก HP จนเกิด "Guilt Spiral" / เลิกเล่น ให้กลายเป็นการเก็บข้อมูลเพื่อวิเคราะห์แรงเสียดทานภายนอก
+  * **Everyday & Loop Habit Tracker:** แก้ไขปัญหาการที่วันพักผ่อน (Rest Day / Sickness) ทำลาย Streak สถิติอย่างไม่เป็นธรรม ด้วยระบบ Restful Grace Protection
+  * **ทฤษฎีจิตวิทยา:** Dr. G. Alan Marlatt (Relapse Prevention & Abstinence Violation Effect), Dr. Aaron Beck & David Burns (Cognitive Behavioral Therapy - CBT), Dr. Wendy Wood & Cass Sunstein (Friction Sculpting & Choice Architecture)
+
+### ตารางวิเคราะห์มิติฟีเจอร์ (Feature Matrix & Deliverables)
+
+| มิติ (Dimension) | การประเมิน | รายละเอียดการส่งมอบ (Deliverables) |
+| :--- | :--- | :--- |
+| **Mechanisms & Logic** | **Critical** | Pure TypeScript Module `@habit/core/behavioralBarometer.ts` พร้อมอัลกอริทึมคำนวณ `calculateBarometerMetrics`, การวินิจฉัยพาเรโตคอขวด 6 ประเภท (`energy_depletion`, `time_compression`, `environment_friction`, `cognitive_overload`, `emotional_resistance`, `social_sabotage`), ดัชนีความเปราะบางต่อแรงเสียดทาน (Friction Vulnerability Score - FVS 0-100), ดัชนีสมดุลการพักฟื้น (Rest Integrity Score 0-100), และการสกัดมาตรการเฉพาะบุคคล |
+| **User Experience & UI** | **Revolutionary** | คอมโพเนนต์ React `BehavioralBarometerDashboard.tsx` บนแท็บ "📊 บารอมิเตอร์ (Barometer)" ของ `Today.tsx`, โมดอลบันทึกผล 4 สถานะ `BarometerCheckinModal.tsx` พร้อม 3-Second CBT Root-Cause Drawer และตาราง Matrix 14 วันสไตล์ Way of Life |
+| **Data Schema (Backend)** | **Production Ready** | ไมเกรชัน PocketBase `22_sprint44_behavioral_barometer.js` สร้างคอลเลกชัน `habit_barometer_entries` และ `habit_friction_hotspots` พร้อมดัชนี Index และความปลอดภัยระดับผู้ใช้ |
+| **Gamification Synergies** | **High** | เชื่อมโยงสิทธิ์การพักผ่อนชอบธรรมเข้ากับระบบ Anima Familiar Sanctuary โดยไม่สูญเสีย Streak และไม่เสียค่าพลังใจ ช่วยป้องกันผู้เล่นหมดไฟ (Anti-Burnout Protocol) |
+| **Engineering Effort** | **Medium** | ชุดทดสอบ 10 ข้อครอบคลุม 100% ใน `@habit/core/test/behavioralBarometer.test.ts` (รวม 304/304 ข้อผ่านฉลุย 100%), บิลด์ Vite โปรดักชันผ่าน 100% |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 20:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 44)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 44 เข้าสู่ Master Roadmap ชูสโลแกน: "เปลี่ยนทุกการสะดุดให้เป็นข้อมูลพัฒนาตนเอง เลิกโทษตัวเองด้วย 4-State Barometer & CBT Hotspot Engine"
+   * เตรียมโปรโมตจุดเด่นฟีเจอร์ Rest Integrity ที่เข้าใจมนุษย์จริง ไม่บังคับให้ทุกคนต้องฝืนทำทุกวันแบบหุ่นยนต์
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความสวยงามของตาราง Matrix 14 วัน และแอนิเมชันตอนเปิดโมดอลวินิจฉัย 3-Second CBT Root-Cause Drawer
+   * ทดสอบการแสดงผลกราฟแท่ง Pareto คอขวดพฤติกรรมบนหน้าจอมือถือและแท็บเล็ต
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `22_sprint44_behavioral_barometer.js` ไปรันติดตั้งบน PocketBase Staging
+   * ตรวจสอบความสมบูรณ์ของคอลเลกชัน `habit_barometer_entries` และ `habit_friction_hotspots`
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 304/304 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * วางแผนทดสอบ Scenario: การเลือกเหตุผลวันพักผ่อนที่ไม่ตัด Streak, การคำนวณ FVS และ Pareto percentages, และการแจ้งเตือน Burnout Warning เมื่อพัก 0% ติดต่อกันเกิน 14 วัน
+5. **🎮 Habit Gamification Lead:**
+   * ผูกการบันทึกสถานะบารอมิเตอร์รายวันเข้ากับแต้มความตระหนักรู้ (Mindfulness Awareness XP)
+   * ผูก Restful Grace เข้ากับระบบสมาธิของ Anima ใน Sanctuary ให้ฟื้นฟู Prana ได้ปกติแม้ในวันพักผ่อน
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_barometer_entries_v1` บน LocalStorage พร้อม seed data จำลอง

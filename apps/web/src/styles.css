@@ -1287,3 +1287,26 @@ details summary { cursor: pointer; color: var(--muted); font-weight: 700; margin
   border: 1px solid #ef4444 !important;
   color: #fca5a5;
 }
+
+/* ==========================================================================
+   Sprint 44: 4-State Behavioral Barometer & Root-Cause CBT Engine Styles
+   ========================================================================== */
+
+.modal-barometer {
+  animation: fadeInScale 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.barometer-dashboard {
+  animation: fadeIn 0.25s ease-out;
+}
