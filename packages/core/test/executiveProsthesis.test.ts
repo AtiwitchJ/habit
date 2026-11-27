@@ -8,6 +8,7 @@ import {
   computeVisualPacerStep,
   pairDopamineAnchor,
   calculateRsdImmuneReentry,
+  getPrebuiltActivationLadders,
   DEFAULT_DOPAMINE_ANCHORS,
   type ExecutiveStateInput,
 } from '../src/executiveProsthesis.ts';
@@ -188,3 +189,34 @@ test('calculateRsdImmuneReentry: protects retention and provides zero-shame vali
   assert.equal(day7.strengthRetentionFactor, 0.82);
   assert.match(day7.empatheticMessage, /guilt-free/);
 });
+
+test('getPrebuiltActivationLadders: returns high-leverage 3-tier scaffolds with gateway micro-steps', () => {
+  const ladders = getPrebuiltActivationLadders();
+  assert.equal(ladders.length >= 5, true);
+
+  for (const ladder of ladders) {
+    assert.equal(ladder.rungs.length, 3);
+    const [rung1, rung2, rung3] = ladder.rungs;
+
+    // Rung 1 must be zero-friction gateway
+    assert.equal(rung1.isGateway, true);
+    assert.ok(rung1.frictionScore <= 1.2);
+    assert.ok(rung1.estimatedSeconds <= 60);
+
+    // Rung 2 must be momentum launchpad
+    assert.equal(rung2.isGateway, false);
+    assert.ok(rung2.estimatedSeconds <= 180);
+
+    // Rung 3 must be standard target
+    assert.ok(rung3.estimatedSeconds > rung2.estimatedSeconds);
+  }
+
+  // Advance first rung of coding ladder
+  const codingLadder = ladders[0];
+  const advanced = advanceLadderRung(codingLadder, 1);
+  assert.equal(advanced.updatedLadder.currentRung, 2);
+  assert.deepEqual(advanced.updatedLadder.completedRungs, [1]);
+  assert.equal(advanced.isFinished, false);
+  assert.equal(advanced.unlockedDopamineSpark, true);
+});
+

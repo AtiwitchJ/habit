@@ -443,3 +443,54 @@ export function calculateRsdImmuneReentry(
     suggestedAction,
   };
 }
+
+/**
+ * Prebuilt Activation Ladders for Common High-Friction Habits:
+ * Provides scientifically tailored 3-tier rungs for neurodivergent individuals
+ * to bypass task paralysis and effortlessly trigger the Zeigarnik effect.
+ */
+export function getPrebuiltActivationLadders(): ActivationLadder[] {
+  return [
+    constructActivationLadder(
+      'habit-deep-coding',
+      'เขียนโค้ด & พัฒนาระบบ (Deep Work 45m)',
+      'โฟกัสสมาธิเขียนโค้ดหรือศึกษา Technical Docs 45 นาที',
+      2700,
+      4.2,
+      'เปิด VS Code / Terminal แล้วพิมพ์แค่ 1 คำสั่ง หรือเปิดโปรเจกต์ทิ้งไว้ (30 วินาที)',
+    ),
+    constructActivationLadder(
+      'habit-strength-workout',
+      'ออกกำลังกาย & เวทเทรนนิ่ง (30m)',
+      'บริหารกล้ามเนื้อและคาร์ดิโอครบเซ็ต 30 นาที',
+      1800,
+      4.5,
+      'สวมรองเท้ากีฬา หรือหยิบดัมเบลมาวางข้างโต๊ะ 1 ชิ้น (30 วินาที)',
+    ),
+    constructActivationLadder(
+      'habit-reading-synthesis',
+      'อ่านหนังสือสาระ & พัฒนาตนเอง (20m)',
+      'อ่านหนังสือต่อเนื่อง 20 นาทีพร้อมจดสรุป 1 ประเด็น',
+      1200,
+      3.5,
+      'หยิบหนังสือมาเปิดหน้าที่คั่นไว้ แล้วอ่านประโยคแรกเพียง 1 ประโยค (30 วินาที)',
+    ),
+    constructActivationLadder(
+      'habit-mindful-breathing',
+      'ฝึกสมาธิ & กำหนดลมหายใจ (15m)',
+      'นั่งสมาธิและบริกรรมกำหนดลมหายใจเข้าออก 15 นาที',
+      900,
+      3.2,
+      'นั่งลงบนเก้าอี้ หลับตาแล้วสูดลมหายใจเข้าลึกๆ 3 ครั้ง (30 วินาที)',
+    ),
+    constructActivationLadder(
+      'habit-desk-declutter',
+      'จัดระเบียบโต๊ะทำงาน & ขจัดสิ่งรบกวน (15m)',
+      'เก็บของเข้าที่และเช็ดทำความสะอาดพื้นผิวโต๊ะ 15 นาที',
+      900,
+      3.8,
+      'หยิบขยะ แก้วน้ำ หรือกระดาษที่ไม่ได้ใช้ 1 ชิ้นไปทิ้งลงถัง (20 วินาที)',
+    ),
+  ];
+}
+

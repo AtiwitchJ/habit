@@ -49,6 +49,7 @@ import { JourneyDashboard } from '../components/JourneyDashboard.tsx';
 import { DuoAccountabilityHub } from '../components/DuoAccountabilityHub.tsx';
 import { PassiveTelemetryHub } from '../components/PassiveTelemetryHub.tsx';
 import { ChronoTimelineHub } from '../components/ChronoTimelineHub.tsx';
+import { ExecutiveProsthesisHub } from '../components/ExecutiveProsthesisHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -110,7 +111,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -510,6 +511,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'prosthesis' ? 'active' : ''}
+          aria-pressed={view === 'prosthesis'}
+          onClick={() => setView('prosthesis')}
+        >
+          🪄 ก้าวข้ามกำแพง (Prosthesis)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -721,6 +730,22 @@ export function Today({
             const h = habits.find((item) => item.id === habitId);
             if (h) {
               run(() => rewardedCheckIn(h, `Chrono-Boxed ${durationMin}m`, 1));
+            }
+          }}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+        />
+      ) : view === 'prosthesis' ? (
+        <ExecutiveProsthesisHub
+          onCheckinHabit={(habitId, rungName) => {
+            const h = habits.find((item) => item.id === habitId) || habits[0];
+            if (h) {
+              run(() => rewardedCheckIn(h, `Gateway Step: ${rungName}`, 1));
             }
           }}
           onAwardPrana={(amount) => {
