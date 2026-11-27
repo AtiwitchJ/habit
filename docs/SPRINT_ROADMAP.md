@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 13:00 (BKK / GMT+07:00)  
-> **QA Status:** 249/249 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 14:15 (BKK / GMT+07:00)  
+> **QA Status:** 256/256 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -48,10 +48,11 @@
 | **Sprint 35** | **Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine** (The "Hebbian Synaptic Learning, DAG Behavioral Cascade & 2-Minute Bridge Protocol" — James Clear Atomic Habits, BJ Fogg Tiny Habits, Streaks & Fabulous Benchmarks) | `docs/habit-stacking-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 36** | **Interactive Continuous Everyday Board, Weekday Vulnerability Diagnostics & Historical Streak Ledger Engine** (The "Visual Momentum Heatmap, Multi-Habit Matrix & Behavioral Vulnerability Engine" — Everyday, Loop Habit Tracker & Way of Life Benchmarks) | `docs/interactive-analytics-heatmap-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
 | **Sprint 37** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (The "Habit Ecology & Keystone Domino Engine" — Exist.io, Gyroscope Pro, Whoop/Oura Tag Impact vs Loop Habit Tracker, Streaks, Everyday, Habitica) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
+| **Sprint 38** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Shannon Entropy, Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36 & Sprint 37)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37 & Sprint 38)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -116,6 +117,9 @@
 21. **Sprint 37 (Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix):**
     * Core Domain: 2x2 Contingency Tables, Phi coefficient ($\phi_{xy}$), Pearson product-moment ($r_{xy}$), Student's $t$ p-value approximation, Time-Lagged Cross-Correlation ($\tau \in [-3, +3]$), Benjamini-Hochberg False Discovery Rate ($Q = 0.10$), Keystone Impact Score (KIS) graph centrality, and Relative Risk Ratio ($RR$).
     * UI: `HabitEcologyMatrix.tsx` on `Today.tsx`, Interactive Heatmap with diverging emerald-slate-crimson color scale, Alpha Keystone Spotlight Banner (+20% XP multiplier), Domino Collapse Warning cards with 1-tap Circuit Breaker MVA arming, and detailed pairwise inspection modal.
+22. **Sprint 38 (Predictive Relapse Prevention & Compassionate Circuit Breaker):**
+    * Core Domain: Normalized Check-in Temporal Shannon Entropy ($H_{\text{norm}}$), Latency Procrastination Drift Velocity ($\Delta \bar{t}$), Bayesian Logistic Relapse Hazard Index ($P_{\text{relapse}} = \sigma(\beta_0 + \beta_1 H_{\text{norm}} + \beta_2 \Delta \bar{t} + \dots)$), 3-Tier Minimum Viable Action (MVA 15% target auto-scaler), Socratic Slip Debriefing Engine with Marlatt's Abstinence Violation Effect (AVE) neutralizer, and Compassionate Rest Day Shielding.
+    * UI: Circuit Breaker Dashboard (`CircuitBreakerDashboard.tsx`), Socratic Slip Debriefing & MVA Trigger Modal (`RelapseCircuitBreakerModal.tsx`) integrated directly into `Today.tsx`, with live risk warning cards and 1-tap MVA fallback.
 
 ---
 
