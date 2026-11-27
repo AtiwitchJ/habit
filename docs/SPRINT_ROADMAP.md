@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 12:00 (BKK / GMT+07:00)  
-> **QA Status:** 241/241 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 13:00 (BKK / GMT+07:00)  
+> **QA Status:** 249/249 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -47,10 +47,11 @@
 | **Sprint 34** | **Multi-Dimensional Elastic Habit Architecture, 3-Tier Execution Matrix & Lateral Modality Selector** (The "Mini-Plus-Elite Elasticity, Non-Zero Momentum & Cognitive Downshift Protocol" — Stephen Guise's Elastic Habits Framework, Strides, Way of Life & Streaks Benchmarks) | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 35** | **Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine** (The "Hebbian Synaptic Learning, DAG Behavioral Cascade & 2-Minute Bridge Protocol" — James Clear Atomic Habits, BJ Fogg Tiny Habits, Streaks & Fabulous Benchmarks) | `docs/habit-stacking-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 36** | **Interactive Continuous Everyday Board, Weekday Vulnerability Diagnostics & Historical Streak Ledger Engine** (The "Visual Momentum Heatmap, Multi-Habit Matrix & Behavioral Vulnerability Engine" — Everyday, Loop Habit Tracker & Way of Life Benchmarks) | `docs/interactive-analytics-heatmap-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
+| **Sprint 37** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (The "Habit Ecology & Keystone Domino Engine" — Exist.io, Gyroscope Pro, Whoop/Oura Tag Impact vs Loop Habit Tracker, Streaks, Everyday, Habitica) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35 & Sprint 36)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36 & Sprint 37)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -112,6 +113,38 @@
 20. **Sprint 35 (Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine):**
     * Core Domain: Hebbian Synaptic Learning ($S_{ij} \in [0, 1]$), 4 Automaticity Tiers (Unpaired, Fragile Synapse, Reinforced Pathway, Myelinated Reflex), DFS DAG Cycle Detection, Dynamic Latency Resonance Window, Domino Momentum Multipliers ($1.25\times - 2.0\times$ XP/Gold), and Anti-Fragile 2-Minute Bridge (85% synaptic retention).
     * UI: `SynapticStackCard.tsx` (Glowing Axon SVG filaments, real-time resonance countdown timer, Simulated Cue trigger, and Momentum Check-in) on `Today.tsx`.
+21. **Sprint 37 (Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix):**
+    * Core Domain: 2x2 Contingency Tables, Phi coefficient ($\phi_{xy}$), Pearson product-moment ($r_{xy}$), Student's $t$ p-value approximation, Time-Lagged Cross-Correlation ($\tau \in [-3, +3]$), Benjamini-Hochberg False Discovery Rate ($Q = 0.10$), Keystone Impact Score (KIS) graph centrality, and Relative Risk Ratio ($RR$).
+    * UI: `HabitEcologyMatrix.tsx` on `Today.tsx`, Interactive Heatmap with diverging emerald-slate-crimson color scale, Alpha Keystone Spotlight Banner (+20% XP multiplier), Domino Collapse Warning cards with 1-tap Circuit Breaker MVA arming, and detailed pairwise inspection modal.
+
+---
+
+## ⚖️ Sprint 37 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Very High (P0)** | ทำลาย "Siloed Habit Fallacy" ของแอปกระแสหลัก โดยคำนวณปฏิสัมพันธ์ข้ามพฤติกรรม ตรวจจับเสาหลักชีวิต (Alpha Keystone Habit) ที่ค้ำจุนทั้งระบบ และสกัดกั้นปรากฏการณ์โดมิโนล้มเหลว (Domino Failure Collapse) |
+| **Competitive Moat** | **High** | เหนือกว่า Exist.io ($6/mo cloud paywall) ด้วย **100% Client-Side Pure TypeScript Math** ที่คำนวณแบบ Sub-millisecond ไม่รั่วไหลข้อมูลส่วนตัว, เหนือกว่า Gyroscope Pro ($15-$30/mo) ที่ไม่ต้องพึ่งเซนเซอร์ราคาแพง, เหนือกว่า Whoop/Oura ที่รองรับการเชื่อมโยง **Habit A vs Habit B** โดยตรง, และแก้จุดบอดของ Loop/Streaks/Everyday/Habitica ที่มองนิสัยเป็นกล่องแยกขาดจากกัน |
+| **Gamification Synergies** | **High** | มอบ **+20% Keystone XP Multiplier** และ **+15 Anima Prana** ให้กับนิสัยระดับ Alpha Keystone, เชื่อมโยงระบบ Domino Circuit Breaker ป้องกันการสูญเสียสตรีคแบบลูกโซ่ |
+| **Engineering Effort** | **Medium** | Pure Domain Architecture ใน `@habit/core/habitEcology.ts` ครอบคลุม 100% ด้วย 8 Unit Tests (รวม 249/249 ข้อผ่านสมบูรณ์ 100%), คอมโพเนนต์ `HabitEcologyMatrix.tsx` ใน `apps/web`, และ PocketBase Migration `15_sprint37_habit_ecology.js` |
+| **Verdict** | **Strategic Quick Win** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 13:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 37)
+
+1. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความลื่นไหลของเมทริกซ์ฮีตแมปบนอุปกรณ์เคลื่อนที่ พร้อมฟังก์ชันแตะเซลล์เพื่อเปิด Pairwise Detail Modal
+   * ตรวจสอบความชัดเจนของ Diverging Palette (เขียวมรกต-เทากลาง-แดงสด) เพื่อความถูกต้องตามเกณฑ์การเข้าถึง WCAG 2.1 AA
+2. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `15_sprint37_habit_ecology.js` ไปรันติดตั้งบน PocketBase Dev/Staging เพื่อสร้างคอลเลกชัน `habit_ecology_snapshots` และ `domino_circuit_breakers`
+   * ตรวจสอบ Composite Index `idx_ecology_user_date_window` เพื่อประสิทธิภาพการจัดเก็บ Snapshot รายสัปดาห์/รายเดือน
+3. **🧪 Habit QA Test:**
+   * ยืนยันผลการรันชุดทดสอบ Unit Tests ทั้ง 249/249 ข้อ และบิลด์โปรดักชัน Vite ที่ผ่านสมบูรณ์
+   * ออกแบบ Test Scenarios สำหรับ Edge Cases: พฤติกรรมที่ไม่เคยทำเลย (Zero Variance), นิสัยที่มีวันกำหนดต่างกัน (Co-occurrence Masking), และการทดสอบหลายสมมติฐาน (Benjamini-Hochberg FDR)
+4. **🎮 Habit Gamification Lead:**
+   * นำคะแนน Keystone Impact Score (KIS $\ge 0.45$) ไปผูกกับ Perk "Master Linchpin" และเหรียญตราเกียรติยศ "Ecological Catalyst"
+   * ต่อยอดการเปิด Circuit Breaker สกัดโดมิโนให้กลายเป็นภารกิจพิเศษ "Shield of Iron Will" รับ XP พิเศษเมื่อกอบกู้นิสัยรองได้สำเร็จ
 
 ---
 

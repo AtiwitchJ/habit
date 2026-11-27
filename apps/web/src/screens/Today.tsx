@@ -34,6 +34,7 @@ import { RoutineLauncherCard } from '../components/RoutineLauncherCard.tsx';
 import { ElasticHabitCard } from '../components/ElasticHabitCard.tsx';
 import { SynapticStackCard } from '../components/SynapticStackCard.tsx';
 import { EverydayBoard } from '../components/EverydayBoard.tsx';
+import { HabitEcologyMatrix } from '../components/HabitEcologyMatrix.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -95,7 +96,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -375,6 +376,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'ecology' ? 'active' : ''}
+          aria-pressed={view === 'ecology'}
+          onClick={() => setView('ecology')}
+        >
+          🕸️ นิเวศวิทยา (Ecology)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -409,6 +418,13 @@ export function Today({
 
       {view === 'everyday' ? (
         <EverydayBoard
+          habits={displayedHabits}
+          logs={logs}
+          today={today}
+          onSelectHabit={(h) => setDetailHabit(h)}
+        />
+      ) : view === 'ecology' ? (
+        <HabitEcologyMatrix
           habits={displayedHabits}
           logs={logs}
           today={today}
