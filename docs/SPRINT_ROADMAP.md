@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 11:00 (BKK / GMT+07:00)  
-> **QA Status:** 236/236 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 12:00 (BKK / GMT+07:00)  
+> **QA Status:** 241/241 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -46,10 +46,11 @@
 | **Sprint 33** | **Active Guided Routine Flow Engine, Dynamic Pacing, Overrun Absorption & Zero-Touch Audio-Visual Player** (The "Behavioral Momentum Conductor, Elastic Routine Compressor & Ambient Audio-Visual Pacer Protocol" — Routinery, Fabulous & Tiimo Benchmarks) | `docs/routine-flow-player-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 34** | **Multi-Dimensional Elastic Habit Architecture, 3-Tier Execution Matrix & Lateral Modality Selector** (The "Mini-Plus-Elite Elasticity, Non-Zero Momentum & Cognitive Downshift Protocol" — Stephen Guise's Elastic Habits Framework, Strides, Way of Life & Streaks Benchmarks) | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 35** | **Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine** (The "Hebbian Synaptic Learning, DAG Behavioral Cascade & 2-Minute Bridge Protocol" — James Clear Atomic Habits, BJ Fogg Tiny Habits, Streaks & Fabulous Benchmarks) | `docs/habit-stacking-re-spec.md` | Critical / P0 | Core Domain 📦 / Gamification 🎮 / Frontend 🎨 | **Delivered & Merged** |
+| **Sprint 36** | **Interactive Continuous Everyday Board, Weekday Vulnerability Diagnostics & Historical Streak Ledger Engine** (The "Visual Momentum Heatmap, Multi-Habit Matrix & Behavioral Vulnerability Engine" — Everyday, Loop Habit Tracker & Way of Life Benchmarks) | `docs/interactive-analytics-heatmap-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34 & Sprint 35)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35 & Sprint 36)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -111,6 +112,35 @@
 20. **Sprint 35 (Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine):**
     * Core Domain: Hebbian Synaptic Learning ($S_{ij} \in [0, 1]$), 4 Automaticity Tiers (Unpaired, Fragile Synapse, Reinforced Pathway, Myelinated Reflex), DFS DAG Cycle Detection, Dynamic Latency Resonance Window, Domino Momentum Multipliers ($1.25\times - 2.0\times$ XP/Gold), and Anti-Fragile 2-Minute Bridge (85% synaptic retention).
     * UI: `SynapticStackCard.tsx` (Glowing Axon SVG filaments, real-time resonance countdown timer, Simulated Cue trigger, and Momentum Check-in) on `Today.tsx`.
+
+---
+
+## ⚖️ Sprint 36 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Very High (P0)** | กำจัด "Streak Anxiety" และ "All-or-Nothing Despair" ด้วยการแสดงผล Visual Momentum แบบต่อเนื่องใน **Everyday Board** พร้อม **Ice Bridge (สะพานน้ำแข็ง)** สำหรับวันที่แช่แข็งหรือพักผ่อน และตรวจจับจุดบกพร่องพฤติกรรมผ่าน **Weekday Vulnerability Analysis** |
+| **Competitive Moat** | **High** | เหนือกว่า Everyday App ด้วย **5-Stage Streak Maturity Gradient** (ตั้งแต่ Pale Tint จนถึง Diamond/Jewel Glow ระดับอัตลักษณ์ถาวร), เหนือกว่า Loop Habit Tracker ด้วย **Automated Vulnerability Detection ($P(\text{Done} \mid \text{Day}) < 60\%$)** พร้อมคำแนะนำเชิงพฤติกรรม และเหนือกว่า Way of Life ด้วย **Daily Momentum Index** แบบครบวงจร |
+| **Gamification Synergies** | **High** | บันทึกสถิติ 🌟 Perfect Day (100% Adherence) เติมพลังบวก บูสต์ Streak Maturity สู่ระดับ Diamond 💎 (66+ วัน) เชื่อมโยงกับสิทธิ์ปลดล็อกฉายาเกียรติยศ และลดความกลัวสูญเสียสตรีคผ่านสะพานน้ำแข็ง |
+| **Engineering Effort** | **Medium** | Pure Domain Architecture ใน `@habit/core/interactiveAnalytics.ts` ครอบคลุมด้วย 5 Unit Tests (รวม 241/241 ข้อผ่าน 100%), คอมโพเนนต์ `EverydayBoard.tsx` บนแท็บหลักของ `Today.tsx`, การอัปเกรด `HabitDetailModal.tsx` แสดงกราฟแท่งแยกวัน และ PocketBase Migration `14_sprint36_analytics_snapshots.js` |
+| **Verdict** | **Strategic Quick Win** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 12:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 36)
+
+1. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความลื่นไหลของการเลื่อนตารางแบบแนวนอน (Horizontal Smooth Scroll) และความคมชัดของ Sticky Column ด้านซ้ายใน `EverydayBoard.tsx`
+   * ทดสอบการแสดงผลลายทางทแยงมุม 45° ของ Ice Bridge (`cell-freeze`) บนจอแสดงผล High-DPI
+2. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `14_sprint36_analytics_snapshots.js` ไปทดสอบบน PocketBase Dev/Staging เพื่อรองรับการทำ Snapshot แคชค่าน้ำหนักโมเมนตัมรายวัน
+   * ตรวจสอบ Composite Index `idx_analytics_snapshots_user_date` เพื่อประสิทธิภาพการดึงข้อมูลประวัติย้อนหลัง
+3. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 241/241 ข้อ และบิลด์โปรดักชัน Vite ที่ผ่านสมบูรณ์
+   * ออกแบบ Test Matrix สำหรับ Edge Cases: พฤติกรรมการแช่แข็งสลับกับวันทำสำเร็จต่อเนื่อง, นิสัยแบบเลิก (Quit habits), และการเปลี่ยนผ่านช่วงเวลา 14/28/42 วัน
+4. **🎮 Habit Gamification Lead:**
+   * นำสถิติ Perfect Day Streak (ความต่อเนื่องของวัน 100% Adherence) ไปผูกกับเหรียญตราเกียรติยศ "Consummate Architect"
+   * ต่อยอดระดับ Streak Maturity ระดับ 5 (Diamond 💎 66+ วัน) สู่การปลดล็อก Passive Buffs ใน Anima Sanctuary
 
 ---
 
