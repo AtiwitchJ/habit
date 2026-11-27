@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 19:15 (BKK / GMT+07:00)  
-> **QA Status:** 294/294 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 20:15 (BKK / GMT+07:00)  
+> **QA Status:** 304/304 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -54,10 +54,11 @@
 | **Sprint 41** | **Temptation Bundling & Hedonic Escrow Lockbox Engine** (Milkman Dopamine Binding, Hyperbolic Discounting & Half-Life Escrow Decay) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 42** | **Asymptotic Habit Automaticity Assessment & Cognitive Bandwidth Graduation Protocol** (Lally UCL Asymptote Curve, SRBAI & Autopilot Hall of Mastery) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 43** | **Habit Skill Trees, Prerequisite DAG Dependency Graphs & Synergistic Set Buffs** (RPG Constellation & Anti-Overwhelm Scaffolding) | `docs/habit-skill-trees-prerequisite-dag-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 44** | **Behavioral Barometer, Root-Cause Failure Attribution & Cognitive Reframing Engine** (4-State Barometer, CBT Friction Diagnostics & Restful Grace) | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42 & Sprint 43)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43 & Sprint 44)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -140,6 +141,9 @@
 27. **Sprint 43 (Habit Skill Trees & Prerequisite DAG Architecture):**
     * Core Domain: Kahn's Algorithm for DAG cycle detection (`validateDAGTopology`), Composite Mastery scoring ($0.30 \times \text{Streak} + 0.50 \times \text{Strength} + 0.20 \times \text{Consistency} \ge 75$), Keystone Node prerequisites, and Synergistic Set Buff multipliers (+8 to +20 Prana & XP boosts).
     * UI: Skill Tree Dashboard (`SkillTreeDashboard.tsx`) on `Today.tsx` tab "🌳 สกิลทรี (Skill Trees)", Interactive SVG Constellation Canvas, Bezier spline connectors, node commitment & unlock animations, and Mastery Inspector.
+28. **Sprint 44 (Behavioral Barometer, Root-Cause Failure Attribution & Cognitive Reframing Engine):**
+    * Core Domain: 4-State Behavioral Taxonomy (`done`, `missed`, `rest_day`, `partial`), Friction Vulnerability Score (FVS 0-100), Rest Integrity Score (RIS 0-100), 6 Pareto Bottleneck Dimensions (`energy_depletion`, `time_compression`, `environment_friction`, `cognitive_overload`, `emotional_resistance`, `social_sabotage`), Socratic CBT Cognitive Reframing, and Restful Grace Streak Preservation.
+    * UI: Behavioral Barometer Dashboard (`BehavioralBarometerDashboard.tsx`) on `Today.tsx` tab "📊 บารอมิเตอร์ (Barometer)", 14-day rolling visual matrix, 3-Second CBT Root-Cause Drawer modal (`BarometerCheckinModal.tsx`), and Pareto bottleneck diagnostics cards.
 
 ---
 
