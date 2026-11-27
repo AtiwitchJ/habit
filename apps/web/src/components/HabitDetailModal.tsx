@@ -5,6 +5,12 @@ import type { HabitRecord, LogRecord } from '@habit/core/repo';
 import { computeHabitStats, type HabitDetailStats } from '@habit/core/summary';
 import { streakUnit } from '@habit/core/streak';
 import { isTimeUnit } from '@habit/core/timer';
+import {
+  computeWeekdayVulnerability,
+  evaluateStreakLedger,
+  type WeekdayStat,
+  type StreakLedger,
+} from '@habit/core/interactiveAnalytics';
 import { Timer } from './Timer.tsx';
 import { Heatmap } from './Heatmap.tsx';
 
@@ -62,6 +68,35 @@ export function HabitDetailModal({
       ),
     [habit, logs, today],
   );
+
+  const activeLogsForAnalytics = useMemo(
+    () => logs.filter((l) => !l.deletedAt).map((l) => ({ logicalDate: l.logicalDate, kind: l.kind, value: l.value })),
+    [logs],
+  );
+
+  const weekdayStats: WeekdayStat[] = useMemo(
+    () =>
+      computeWeekdayVulnerability(
+        { startDate: habit.startDate, target: habit.target, schedule: habit.schedule, quit: habit.quit },
+        activeLogsForAnalytics,
+        addDays(today, -90),
+        today,
+      ),
+    [habit, activeLogsForAnalytics, today],
+  );
+
+  const streakLedger: StreakLedger = useMemo(
+    () =>
+      evaluateStreakLedger(
+        { startDate: habit.startDate, target: habit.target, schedule: habit.schedule, quit: habit.quit },
+        activeLogsForAnalytics,
+        today,
+        5,
+      ),
+    [habit, activeLogsForAnalytics, today],
+  );
+
+  const vulnerableDays = useMemo(() => weekdayStats.filter((w) => w.isVulnerable), [weekdayStats]);
 
   const dayLogs = useMemo(
     () => logs.filter((l) => !l.deletedAt && l.logicalDate === selectedDate),
@@ -255,6 +290,101 @@ export function HabitDetailModal({
         <div className="heatmap-section">
           <h4>Consistency (Last 26 Weeks)</h4>
           <Heatmap cells={cells} hue={habit.color ?? 'green'} />
+        </div>
+
+        {/* Weekday Vulnerability Diagnostics (Loop Habit Tracker Benchmark) */}
+        <div className="vulnerability-section" style={{ marginTop: '16px', padding: '12px', background: 'var(--surface-raised, rgba(255,255,255,0.03))', borderRadius: '10px', border: '1px solid var(--border)' }}>
+          <h4 style={{ margin: '0 0 8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.9rem' }}>
+            <span>📊 อัตราความสม่ำเสมอแยกตามวัน (Weekday Consistency)</span>
+            <small style={{ color: 'var(--muted)', fontWeight: 500 }}>ย้อนหลัง 90 วัน</small>
+          </h4>
+
+          {vulnerableDays.length > 0 && (
+            <div style={{ marginBottom: '10px', padding: '8px 12px', background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', color: '#fca5a5', fontSize: '0.8rem' }}>
+              {vulnerableDays.map((v) => (
+                <div key={v.weekday}>
+                  ⚠️ <strong>จุดเปราะบาง:</strong> วัน{v.nameTh} มีอัตราทำสำเร็จเพียง {v.successRate}% ({v.doneCount}/{v.dueCount} ครั้ง) — แนะนำตั้งเตือนพิเศษหรือลดเป้าเฉพาะวัน
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div style={{ display: 'grid', gap: '6px' }}>
+            {weekdayStats.map((stat) => {
+              const isVuln = stat.isVulnerable;
+              const barColor = isVuln ? '#ef4444' : stat.successRate >= 80 ? '#10b981' : stat.successRate >= 60 ? '#38bdf8' : '#f59e0b';
+              return (
+                <div key={stat.weekday} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.75rem' }}>
+                  <span style={{ width: '45px', fontWeight: 600, color: isVuln ? '#ef4444' : 'var(--text)' }}>
+                    {stat.nameTh}
+                  </span>
+                  <div style={{ flex: 1, height: '10px', background: 'rgba(255,255,255,0.08)', borderRadius: '5px', overflow: 'hidden' }}>
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${stat.dueCount > 0 ? stat.successRate : 0}%`,
+                        background: barColor,
+                        borderRadius: '5px',
+                        transition: 'width 0.3s ease',
+                      }}
+                    />
+                  </div>
+                  <span style={{ width: '65px', textAlign: 'right', color: 'var(--muted)', fontVariantNumeric: 'tabular-nums' }}>
+                    {stat.dueCount > 0 ? `${stat.successRate}% (${stat.doneCount}/${stat.dueCount})` : '—'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Top Historical Streaks Ledger */}
+        <div className="streak-ledger-section" style={{ marginTop: '14px', padding: '12px', background: 'var(--surface-raised, rgba(255,255,255,0.03))', borderRadius: '10px', border: '1px solid var(--border)' }}>
+          <h4 style={{ margin: '0 0 10px', fontSize: '0.9rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span>🏆 ทำเนียบสถิติสตรีคสูงสุด (Historical Streak Ledger)</span>
+            <small style={{ color: 'var(--muted)', fontWeight: 500 }}>
+              เฉลี่ย {streakLedger.averageStreak} วัน · ฟื้นฟูใน {streakLedger.reboundDaysAverage} วัน
+            </small>
+          </h4>
+
+          {streakLedger.topRuns.length === 0 ? (
+            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--muted)' }}>ยังไม่มีบันทึกสตรีค</p>
+          ) : (
+            <div style={{ display: 'grid', gap: '6px' }}>
+              {streakLedger.topRuns.map((run) => (
+                <div
+                  key={`${run.rank}-${run.startDate}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '6px 10px',
+                    borderRadius: '6px',
+                    background: run.isCurrent ? 'rgba(59, 130, 246, 0.12)' : 'rgba(255,255,255,0.03)',
+                    border: run.isCurrent ? '1px solid var(--accent)' : '1px solid transparent',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontWeight: 800, width: '24px' }}>
+                      {run.rank === 1 ? '🥇' : run.rank === 2 ? '🥈' : run.rank === 3 ? '🥉' : `#${run.rank}`}
+                    </span>
+                    <span style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                      {run.length} วัน
+                    </span>
+                    {run.isCurrent && (
+                      <span style={{ fontSize: '0.7rem', padding: '1px 6px', borderRadius: '4px', background: '#3b82f6', color: '#fff', fontWeight: 700 }}>
+                        ปัจจุบัน
+                      </span>
+                    )}
+                  </div>
+                  <span style={{ color: 'var(--muted)', fontSize: '0.75rem' }}>
+                    {run.startDate} ──► {run.endDate}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Recent History */}

@@ -33,6 +33,7 @@ import { AnimaSanctuaryCanvas } from '../components/AnimaSanctuaryCanvas.tsx';
 import { RoutineLauncherCard } from '../components/RoutineLauncherCard.tsx';
 import { ElasticHabitCard } from '../components/ElasticHabitCard.tsx';
 import { SynapticStackCard } from '../components/SynapticStackCard.tsx';
+import { EverydayBoard } from '../components/EverydayBoard.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -94,7 +95,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -366,6 +367,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'everyday' ? 'active' : ''}
+          aria-pressed={view === 'everyday'}
+          onClick={() => setView('everyday')}
+        >
+          ⛓️ กระดาน Everyday
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -398,7 +407,14 @@ export function Today({
         </button>
       </nav>
 
-      {view === 'sanctuary' ? (
+      {view === 'everyday' ? (
+        <EverydayBoard
+          habits={displayedHabits}
+          logs={logs}
+          today={today}
+          onSelectHabit={(h) => setDetailHabit(h)}
+        />
+      ) : view === 'sanctuary' ? (
         <AnimaSanctuaryCanvas
           familiar={familiar}
           onPet={handlePet}
