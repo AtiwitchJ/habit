@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 18:15 (BKK / GMT+07:00)  
-> **QA Status:** 284/284 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 19:15 (BKK / GMT+07:00)  
+> **QA Status:** 294/294 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -53,10 +53,11 @@
 | **Sprint 40** | **Mental Contrasting (WOOP) & Autonomous Neuro-Contingency Execution Engine** (Laplace Efficacy, Shannon Entropy Obstacle Diagnostics & If-Then Pacts) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
 | **Sprint 41** | **Temptation Bundling & Hedonic Escrow Lockbox Engine** (Milkman Dopamine Binding, Hyperbolic Discounting & Half-Life Escrow Decay) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 42** | **Asymptotic Habit Automaticity Assessment & Cognitive Bandwidth Graduation Protocol** (Lally UCL Asymptote Curve, SRBAI & Autopilot Hall of Mastery) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 43** | **Habit Skill Trees, Prerequisite DAG Dependency Graphs & Synergistic Set Buffs** (RPG Constellation & Anti-Overwhelm Scaffolding) | `docs/habit-skill-trees-prerequisite-dag-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41 & Sprint 42)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42 & Sprint 43)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -460,3 +461,37 @@
    * ผูกเหรียญตราเกียรติยศ "Basal Ganglia Alchemist" และ "Autonomic Sovereign" ให้แก่ผู้ใช้ที่สะสมนิสัยสำเร็จอัตโนมัติครบ 3 และ 5 รายการ
 6. **📋 Habit Tracker:**
    * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_automaticity_trajectories_v1` และ `habit_srbai_evaluations_v1` บน LocalStorage
+
+---
+
+## ⚖️ Sprint 43 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Critical (P0)** | ทำลาย "The Blank Canvas Paradox & Day-1 Overwhelm" (ผู้ใช้แห่สร้าง 10 นิสัยพร้อมกันจนหมดพลังใจล้มเลิกใน 72 ชม.) ด้วย **Habit Skill Trees & Prerequisite Directed Acyclic Graph (DAG)** อิงทฤษฎี **Keystone Habits (Charles Duhigg)** และ **Cognitive Load Theory (Sweller)** เพื่อสร้างบันไดทักษะทีละขั้นอย่างมั่นคง |
+| **Competitive Moat** | **Extraordinary (Category Defining)** | ถอดรหัสระบบ Talent Tree ระดับเกม AAA (Path of Exile, World of Warcraft), Duolingo Learning Paths, และ Khan Academy Knowledge Graphs เป็นแอปแรกในวงการที่มี **Kahn's Topological Sort Algorithm ($O(\|\mathcal{V}\| + \|\mathcal{E}\|)$)** ป้องกันการเกิด Deadlock Loop, คำนวณ **Composite Mastery Score** ($0.30 \times \text{Streak} + 0.50 \times \text{Strength} + 0.20 \times \text{Consistency} \ge 75$), และปลดล็อก **Synergistic Set Buffs** เพิ่มตัวคูณ XP/Gold และ Anima Prana อัตโนมัติ |
+| **Gamification Synergies** | **High** | เชื่อมโยงกับระบบ Anima Familiar Sanctuary มอบค่า Prana รายวันตาม Active Synergies (+8 ถึง +20 Prana), แจก XP/Prana เมื่อสำเร็จวิชาสู่ระดับ Mastery, และมอบ Passive Perks เช่น ลด Sleep Inertia, ป้องกัน Context Switching, หรือเพิ่มโอกาสเกิด Critical Flow Surge |
+| **Engineering Effort** | **Medium** | Pure Domain Module `@habit/core/skillTree.ts` ครอบคลุม 100% ด้วย 10 Comprehensive Unit Tests (รวม 294/294 ข้อผ่านฉลุย 100%), UI Dashboard `SkillTreeDashboard.tsx` บนแท็บ "🌳 สกิลทรี (Skill Trees)" ของ `Today.tsx` พร้อม Interactive SVG Constellation Canvas และ Bezier Curve Splines, ไมเกรชัน PocketBase `21_sprint43_skill_trees_dag.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 19:15 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 43)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 43 เข้าสู่ Master Roadmap ชูจุดขายเด่น "RPG Constellation & Anti-Overwhelm Skill Trees"
+   * นำกลุ่มดาวเริ่มต้น (Morning Vitality, Deep Monk Focus) ไปเป็นตัวเลือกแนะนำตอน Onboarding แทนหน้าว่างเปล่า
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความสวยงามของเส้นใยเชื่อมโยง Bezier Splines และเอฟเฟกต์เรืองแสง Particle Glow บนมือถือ
+   * ทดสอบ Micro-interactions ตอนกด "Commit" ปลดล็อกวิชา และ Modal Inspector แสดงเกจวัด Mastery
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `21_sprint43_skill_trees_dag.js` ไปรันติดตั้งบน PocketBase Staging
+   * ตรวจสอบคอลเลกชัน `skill_trees`, `tree_nodes`, `user_node_progress`, และ `synergy_buffs`
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 294/294 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * ทดสอบ Scenarios: การตรวจจับ Cyclic Dependency, การคำนวณ Mastery Score เมื่อเงื่อนไขไม่ครบ vs ครบ 75 คะแนน, และการคำนวณตัวคูณ Active Synergies
+5. **🎮 Habit Gamification Lead:**
+   * นำชุดเสริมฤทธิ์ (Synergy Buffs) ไปเชื่อมโยงกับอัตราเร่ง EXP และ Gold Drop ใน Boss Battle
+   * ผูกการบรรลุ Mastery ของ Keystone Node เข้ากับเหรียญตราเกียรติยศและฉายาพิเศษ เช่น "Dawn Sovereign", "Deep Thinker"
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_skill_trees_progress_v1` บน LocalStorage เมื่อผู้ใช้ไม่ได้เชื่อมต่ออินเทอร์เน็ต
