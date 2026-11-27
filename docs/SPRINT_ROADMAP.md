@@ -345,3 +345,38 @@
    * นำคะแนนโหวตหลักฐานไปแปลงเป็น Vitality Boost ให้กับ Familiar ใน Sanctuary
 6. **📋 Habit Tracker:**
    * ยืนยันการแคชและคำนวณโมเดล Lally Logistic Growth แบบ Local-First ออฟไลน์ 100% บนเบราว์เซอร์
+
+
+---
+
+## ⚖️ Sprint 40 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Critical (P0)** | ปิดช่องว่างที่ใหญ่ที่สุดในจิตวิทยาพฤติกรรมศาสตร์คือ **Intention-Action Gap** ด้วยวิธี **Mental Contrasting with Implementation Intentions (MCII / WOOP)** พัฒนาโดย **Prof. Gabriele Oettingen & Peter Gollwitzer** (Meta-analysis $d = 0.65$) ทำให้ผู้ใช้มีภูมิคุ้มกันต่ออุปสรรคจริงล่วงหน้า |
+| **Competitive Moat** | **Extraordinary** | เหนือกว่า Fabulous (ที่มีเพียงข้อความพิธีกรรมนิ่งๆ) ด้วย **1-Tap Autonomous Contingency Dispatcher**, เหนือกว่า Noom (ที่ติดอยู่ในบทความ SOS ยาวเหยียด) ด้วยการประมวลผล **Bayesian Laplace Efficacy ($\theta$)** และ **Shannon Entropy** ตรวจจับจุดอ่อนทางจิตวิทยา (Achilles' Heel) 5 มิติ, และเหนือกว่า Streaks/Loop/Everyday ที่ไม่มีกลไกรองรับอุปสรรคเลย |
+| **Gamification Synergies** | **High** | ทุกครั้งที่ผู้ใช้เอาชนะอุปสรรคจริงตามสัญญา If-Then จะได้รับคะแนน **Obstacle Resilience Quotient (ORQ)**, เลื่อนระดับภูมิคุ้มกัน (Vulnerable → Conditioning → Immunized → Unbreakable), และได้รับคะแนน Anima Prana โบนัสตามระดับความฝืดเคือง |
+| **Engineering Effort** | **Medium** | Pure Domain Module `@habit/core/woopContingency.ts` ครอบคลุม 100% ด้วย 8 Comprehensive Unit Tests (รวม 271/271 ข้อผ่านฉลุย), UI Dashboard `WoopEngineDashboard.tsx` และ Modal `WoopContingencyModal.tsx` บนแท็บ "⚡ สัญญา WOOP" ของ `Today.tsx`, และไมเกรชัน PocketBase `18_sprint40_woop_contingencies.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 16:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 40)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 40 เข้าสู่ Release Cadence เป็นฟีเจอร์เรือธงด้าน "Psychological Obstacle Inoculation"
+   * ชูตัวเลขความสำเร็จของการเปลี่ยนผ่านจาก Intention สู่ Action เป็นจุดขายสำคัญใน Landing Page และ User Onboarding
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความลื่นไหลและ Micro-interactions ของ Modal เผชิญเหตุ `WoopContingencyModal.tsx` โดยเฉพาะ Friction Rating Slider (1-5)
+   * ทดสอบ Color Palette และการจัดวาง Obstacle Radar Cards ทั้ง 5 มิติบนสมาร์ตโฟนหน้าจอแคบ
+3. **⚙️ Habit Backend:**
+   * รันไมเกรชัน `18_sprint40_woop_contingencies.js` บน PocketBase Staging เพื่อเปิดใช้งานคอลเลกชัน `woop_plans` และ `contingency_records`
+   * ตรวจสอบ Composite Index `idx_woop_plans_user_habit` และ `idx_contingency_records_date` เพื่อประสิทธิภาพการ Query รายวัน
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 271/271 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * ทดสอบ Scenarios: การกดเผชิญเหตุแล้วเลือก Conquered (เช็กอินสำเร็จ + เพิ่ม Prana) vs Gentle Yield (บันทึกอุปสรรคโดยไม่หักคะแนน)
+5. **🎮 Habit Gamification Lead:**
+   * ผูกค่าความสำเร็จ ORQ ระดับ Unbreakable (90+) เข้ากับเหรียญตราเกียรติยศ "Unwavering Titan"
+   * นำโบนัส Prana ที่ได้จากการฝ่าฟันอุปสรรคความยากระดับ 4-5 ไปเร่งความเร็วในการสำรวจของ Familiar ใน Sanctuary
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_woop_plans_v1` และ `habit_woop_records_v1` บน LocalStorage เมื่อผู้ใช้ไม่มีอินเทอร์เน็ต

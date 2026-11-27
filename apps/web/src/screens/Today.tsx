@@ -37,6 +37,7 @@ import { EverydayBoard } from '../components/EverydayBoard.tsx';
 import { HabitEcologyMatrix } from '../components/HabitEcologyMatrix.tsx';
 import { CircuitBreakerDashboard } from '../components/CircuitBreakerDashboard.tsx';
 import { IdentityEngineBoard } from '../components/IdentityEngineBoard.tsx';
+import { WoopEngineDashboard } from '../components/WoopEngineDashboard.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -98,7 +99,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -402,6 +403,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'woop' ? 'active' : ''}
+          aria-pressed={view === 'woop'}
+          onClick={() => setView('woop')}
+        >
+          ⚡ สัญญา WOOP
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -461,6 +470,24 @@ export function Today({
           logs={logs}
           today={today}
           onSelectHabit={(h) => setDetailHabit(h)}
+        />
+      ) : view === 'woop' ? (
+        <WoopEngineDashboard
+          habits={displayedHabits}
+          today={today}
+          onCheckInHabit={async (habitId, _amount) => {
+            const h = habits.find((item) => item.id === habitId);
+            if (h) {
+              await run(() => rewardedCheckIn(h));
+            }
+          }}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
         />
       ) : view === 'sanctuary' ? (
         <AnimaSanctuaryCanvas
