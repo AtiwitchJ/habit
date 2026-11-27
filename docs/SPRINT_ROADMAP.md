@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 20:15 (BKK / GMT+07:00)  
-> **QA Status:** 304/304 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 21:15 (BKK / GMT+07:00)  
+> **QA Status:** 314/314 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -55,10 +55,11 @@
 | **Sprint 42** | **Asymptotic Habit Automaticity Assessment & Cognitive Bandwidth Graduation Protocol** (Lally UCL Asymptote Curve, SRBAI & Autopilot Hall of Mastery) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 43** | **Habit Skill Trees, Prerequisite DAG Dependency Graphs & Synergistic Set Buffs** (RPG Constellation & Anti-Overwhelm Scaffolding) | `docs/habit-skill-trees-prerequisite-dag-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 44** | **Behavioral Barometer, Root-Cause Failure Attribution & Cognitive Reframing Engine** (4-State Barometer, CBT Friction Diagnostics & Restful Grace) | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 45** | **Adaptive Progressive Overload, Dynamic Difficulty Adjustment & Habit Periodization** (Flow State Calibrator & 3:1 Mesocycle Wave) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43 & Sprint 44)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44 & Sprint 45)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -144,6 +145,9 @@
 28. **Sprint 44 (Behavioral Barometer, Root-Cause Failure Attribution & Cognitive Reframing Engine):**
     * Core Domain: 4-State Behavioral Taxonomy (`done`, `missed`, `rest_day`, `partial`), Friction Vulnerability Score (FVS 0-100), Rest Integrity Score (RIS 0-100), 6 Pareto Bottleneck Dimensions (`energy_depletion`, `time_compression`, `environment_friction`, `cognitive_overload`, `emotional_resistance`, `social_sabotage`), Socratic CBT Cognitive Reframing, and Restful Grace Streak Preservation.
     * UI: Behavioral Barometer Dashboard (`BehavioralBarometerDashboard.tsx`) on `Today.tsx` tab "📊 บารอมิเตอร์ (Barometer)", 14-day rolling visual matrix, 3-Second CBT Root-Cause Drawer modal (`BarometerCheckinModal.tsx`), and Pareto bottleneck diagnostics cards.
+29. **Sprint 45 (Adaptive Progressive Overload, DDA & Habit Periodization Engine):**
+    * Core Domain: Item Response Theory (2PL IRT $P(\text{Success}) = \frac{1}{1 + e^{-a(\theta - \beta)}}$), Bayesian Latent Ability Adaptation ($\Delta \theta$), Quantum Step Quantization (`quantizeTarget`), 3:1 Mesocycle Periodization Wave ($[1.0\times, 1.15\times, 1.30\times, 0.70\times]$ Deload), Acute Fatigue Circuit Breaker ($I_{\text{fatigue}} \ge 2.5$), and 4 Adaptive Modes (`static`, `periodized_wave`, `auto_overload`, `recovery_deload`).
+    * UI: Adaptive Flow Dashboard (`AdaptiveFlowDashboard.tsx`) on `Today.tsx` tab "🌊 โฟลว์และการปรับโหลด (Flow & Overload)", `PeriodizationWaveChart.tsx` 4-week SVG bar visualization, 1-Tap RPE prompt (`PostCheckinFlowPrompt.tsx`: 😴/🎯/🥵), and `FlowTargetBadge.tsx` progression level pills.
 
 ---
 
