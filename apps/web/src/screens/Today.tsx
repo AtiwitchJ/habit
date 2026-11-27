@@ -35,6 +35,7 @@ import { ElasticHabitCard } from '../components/ElasticHabitCard.tsx';
 import { SynapticStackCard } from '../components/SynapticStackCard.tsx';
 import { EverydayBoard } from '../components/EverydayBoard.tsx';
 import { HabitEcologyMatrix } from '../components/HabitEcologyMatrix.tsx';
+import { CircuitBreakerDashboard } from '../components/CircuitBreakerDashboard.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -96,7 +97,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -384,6 +385,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'circuit_breaker' ? 'active' : ''}
+          aria-pressed={view === 'circuit_breaker'}
+          onClick={() => setView('circuit_breaker')}
+        >
+          🛡️ เซฟตี้คัต (Circuit Breaker)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -425,6 +434,13 @@ export function Today({
         />
       ) : view === 'ecology' ? (
         <HabitEcologyMatrix
+          habits={displayedHabits}
+          logs={logs}
+          today={today}
+          onSelectHabit={(h) => setDetailHabit(h)}
+        />
+      ) : view === 'circuit_breaker' ? (
+        <CircuitBreakerDashboard
           habits={displayedHabits}
           logs={logs}
           today={today}

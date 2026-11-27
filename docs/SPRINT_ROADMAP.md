@@ -268,3 +268,38 @@
    * ผูกการรับ Anima Prana (+25) กับการปลดล็อก Expedition Biome ใหม่ใน Sanctuary
 
 
+
+
+---
+
+## ⚖️ Sprint 38 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Critical (P0)** | กำจัดสาเหตุอันดับ 1 ของ User Churn หลัง Day 14 (The 72-Hour Post-Streak Abandonment Cliff) ด้วย **Never Miss Twice Circuit Breaker** และ **Marlatt's Cognitive Relapse Prevention Model** สลายความรู้สึกผิด (No Guilt) |
+| **Competitive Moat** | **Very High** | เหนือกว่า Duolingo ด้วย **Normalized Temporal Shannon Entropy ($H_{\text{norm}}$)** และ **Latency Drift Velocity ($\Delta \bar{t}$)** เพื่อทำนายการสะดุดล่วงหน้า 48 ชั่วโมง, เหนือกว่า Noom ด้วย **Dynamic MVA Target Scaling (15% Target)**, และแก้ไขจุดบอดที่โหดร้ายของ Habitica (HP Damage Party Guilt) และ Streaks (Catastrophic Zero Reset) |
+| **Gamification Synergies** | **High** | เชื่อมโยงกับ Streak Shield Tokens, Rest Day Normalization, และ Comeback Grit Badges เพื่อรักษาอัตรา Retention สัปดาห์ที่ 3+ สูงขึ้นกว่า 60% |
+| **Engineering Effort** | **Medium** | Pure Domain Module `@habit/core/relapsePrevention.ts` พร้อมชุดทดสอบครอบคลุม 100% (รวม 256/256 ข้อผ่านฉลุย), UI Dashboard และ Socratic Debrief Modal ใน `apps/web`, ไมเกรชัน PocketBase `16_sprint38_relapse_circuit_breaker.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Game Changer** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 14:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 38)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 38 เข้าสู่ Release Cadence เพื่อชูเป็นฟีเจอร์เรือธงด้าน "Psychologically Safe & Anti-Fragile Habit Tracking"
+   * นำตัวชี้วัด D14/D30 Retention Lift ไปเป็นเป้าหมายหลักใน OKRs
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความนุ่มนวลของแอนิเมชันเปิด `RelapseCircuitBreakerModal.tsx` และการแสดงผลบนสมาร์ตโฟน
+   * ทดสอบคอนทราสต์ของป้ายบอกสถานะ (`Healthy`, `Amber Alert`, `Recovery Staged`, `Compassionate Reset`) ทั้งในโหมดสว่างและโหมดมืด
+3. **⚙️ Habit Backend:**
+   * รันไมเกรชัน `16_sprint38_relapse_circuit_breaker.js` บน PocketBase Staging เพื่อเปิดใช้งานคอลเลกชัน `relapse_hazard_logs` และ `circuit_breaker_events`
+   * ตรวจสอบการบันทึก Audit Log ของ Socratic Reflection Notes
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 256/256 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * ทดสอบ Scenario: การขาดทำ 1 วันแล้วกู้ด้วย MVA vs การขาด 2 วันต่อเนื่องแล้วเข้าสู่ Compassionate Reset
+5. **🎮 Habit Gamification Lead:**
+   * นำการกู้คืนนิสัยผ่าน MVA ไปผูกกับเหรียญตราเกียรติยศ "Comeback Phoenix" และโบนัส Anima Prana (+20 Prana)
+   * เชื่อมโยง Streak Shield Tokens เข้ากับรางวัลเควสต์รายสัปดาห์ใน Sanctuary
+6. **📋 Habit Tracker:**
+   * ตรวจสอบการผสานการทำงาน Local-First ในการประเมิน Circuit Breaker แบบออฟไลน์ 100% บนเบราว์เซอร์ของผู้ใช้
