@@ -39,6 +39,7 @@ import { CircuitBreakerDashboard } from '../components/CircuitBreakerDashboard.t
 import { IdentityEngineBoard } from '../components/IdentityEngineBoard.tsx';
 import { WoopEngineDashboard } from '../components/WoopEngineDashboard.tsx';
 import { TemptationEscrowDashboard } from '../components/TemptationEscrowDashboard.tsx';
+import { AutomaticityGraduationDashboard } from '../components/AutomaticityGraduationDashboard.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -100,7 +101,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -420,6 +421,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'automaticity' ? 'active' : ''}
+          aria-pressed={view === 'automaticity'}
+          onClick={() => setView('automaticity')}
+        >
+          🎓 ความชำนาญ (Automaticity)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -508,6 +517,18 @@ export function Today({
               await run(() => rewardedCheckIn(h));
             }
           }}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+        />
+      ) : view === 'automaticity' ? (
+        <AutomaticityGraduationDashboard
+          habits={displayedHabits}
+          today={today}
           onAwardPrana={(amount) => {
             setFamiliar((prev) => {
               const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
