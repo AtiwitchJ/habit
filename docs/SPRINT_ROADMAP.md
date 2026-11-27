@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 05:15 (BKK / GMT+07:00)  
-> **QA Status:** 388/388 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 06:15 (BKK / GMT+07:00)  
+> **QA Status:** 396/396 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -64,7 +64,8 @@
 | **Sprint 51** | **Chrono-Spatial Implementation Intentions & Algorithmic Time-Boxing Engine** (When-and-Where Conditioning, Conflict Collision Resolution, Dynamic Slot Bumping & Anti-Bankruptcy Capacity — Structured, Reclaim.ai, Sunsama & Peter Gollwitzer Benchmarks) | `docs/routine-flow-player-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 52** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 53** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 54** | **Algorithmic Habit Stacking & Contextual Trigger Mesh** (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks) | `docs/habit-stacking-dag-mesh-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 54** | **Algorithmic Habit Stacking & Contextual Trigger Mesh** (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks) | `docs/habit-stacking-dag-mesh-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 55** | **Metabolic & Autonomic Strain-Balanced Habit Governor & HRV Biometric Dynamic Throttle Engine** (The "Allostatic Habit Sanctuary & Parasympathetic Restoration Protocol" — Whoop 4.0 Strain-Recovery, Oura Ring Readiness & Apple Vitals Benchmarks) | `docs/autonomic-strain-governor-hrv-throttle-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Sprint Backlog Prioritized** |
 
 ---
 
@@ -1066,7 +1067,12 @@ flowchart TD
 # 🚀 Sprint 54: Algorithmic Habit Stacking & Contextual Trigger Mesh (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks)
 
 * **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (05:00 น. ICT)
-* **สถานะ:** 🟡 Sprint Backlog Prioritized (Ready for Engineering & Staging Execution)
+* **สถานะ:** 🟢 Delivered & Merged (100% Implemented, 396/396 Tests Passing)
+* **สรุปผลงานส่งมอบ:**
+  - **Core Domain:** `@habit/core/habitStackingDag.ts` (Kahn's Topological Sort, Cycle Detection, Domino Momentum Physics, Graceful Reroute Bypass)
+  - **Interactive UI:** `HabitStackingDagHub.tsx` (SVG Network Graph, Bezier Curves, 1-Tap Cascade, Contextual Sensors)
+  - **Backend Schema:** `32_sprint54_habit_stacking_dag.js` (Collections: `habit_dag_chains`, `habit_dag_edges`, `contextual_triggers`)
+  - **Shared Artifacts:** `/Users/up-mac/OpenBot/Shared/sprint54/`
 * **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
   * **James Clear (Atomic Habits - "Habit Stacking"):** บุกเบิกสูตร "หลังจาก [นิสัยปัจจุบันที่ทำอยู่แล้ว], ฉันจะ [นิสัยใหม่ที่ต้องการสร้าง]" ใช้ประโยชน์จาก Synaptic Pruning ในสมองมนุษย์ แต่แอปส่วนใหญ่ในตลาด (TickTick, HabitNow, Everyday) ทำได้เพียงสร้างรายการ Check-off ธรรมดา ขาดการเชื่อมโยงแรงส่งประสาท (Synaptic Domino Chain) และไม่สามารถตรวจจับความขัดแย้งของห่วงโซ่ได้
   * **BJ Fogg (Tiny Habits - "Anchor-Behavior-Celebration (ABC)"):** ทฤษฎี Fogg Behavior Model ($B = MAP$: Motivation, Ability, Prompt) นิสัยที่ดีต้องการ Anchor Prompt ที่เกิดขึ้นแน่นอน 100% แต่จุดอ่อนของคู่แข่งคือไม่มีระบบ Cycle Detection ทำให้ผู้ใช้อาจตั้งเงื่อนไขวนลูปจนเกิดความล้มเหลวทางพฤติกรรม
@@ -1160,5 +1166,110 @@ flowchart TD
    * ออกแบบเหรียญตราเกียรติยศ "Master of Habit Stacking" เมื่อทำห่วงโซ่สมบูรณ์ติดต่อกัน 7 วัน
 6. **📋 Habit Tracker:**
    * รองรับการส่งสัญญาณ Complete Habit ไปยัง DAG Engine เพื่อกระตุ้นเตือนนิสัยถัดไปบนหน้าจอหลักใน 0.1 วินาที
+
+---
+
+# 🚀 Sprint 55: Metabolic & Autonomic Strain-Balanced Habit Governor & HRV Biometric Dynamic Throttle Engine (The "Allostatic Habit Sanctuary & Parasympathetic Restoration Protocol" — Whoop 4.0 Strain-Recovery, Oura Ring Readiness & Apple Vitals Benchmarks)
+
+* **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (06:00 น. ICT)
+* **สถานะ:** 🟡 Sprint Backlog Prioritized (Ready for Engineering & Staging Execution)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **Whoop 4.0 (Strain vs Recovery Score):** คำนวณคะแนนฟื้นฟูร่างกายรายวัน (Recovery %) จากอัตราการเต้นของหัวใจแปรผัน (HRV RMSSD), อัตราการเต้นหัวใจขณะพัก (RHR) และประสิทธิภาพการนอน หากร่างกายอยู่ในโซนสีแดง (Red Zone 0-33%) จะปรับลดเป้าหมาย Day Strain ลงอย่างมาก แต่ Whoop เป็นเพียงแอปสวมใส่เพื่อออกกำลังกาย ขาดการเชื่อมโยงกับรายการนิสัยในชีวิตประจำวัน (Daily Atomic Habits)
+  * **Oura Ring Gen 3 (Readiness Score & Rest Mode):** ระบบตรวจจับอุณหภูมิร่างกายและ HRV เพื่อแนะนำ "Rest Mode" ในวันที่ร่างกายอ่อนล้าหรือเริ่มป่วย แต่จุดอ่อนคือการปิดเป้าหมายทั้งหมดแบบทื่อๆ (Binary Shutoff) ไม่มีการปรับลดระดับนิสัยเป็น Restorative Micro-Doses ทำให้ผู้ใช้สูญเสียโมเมนตัม
+  * **Apple Watch Vitals (watchOS 11):** ติดตามค่าชี้วัดตอนนอนหลับ 5 อย่าง (Heart Rate, Wrist Temp, Blood Oxygen, Resp Rate, Sleep Duration) แต่แยกตัวอยู่ใน Apple Health ไม่เชื่อมกับระบบ Habit Streaks ทำให้แอปสร้างนิสัยทั่วไปยังคงกดดันให้ผู้ใช้ออกกำลังกายหนักแม้ในวันที่ร่างกายส่งสัญญาณเตือนภัย
+
+---
+
+### ตารางวิเคราะห์มิติฟีเจอร์และการประเมินความคุ้มค่า (Impact vs Effort Matrix / RICE Scoring)
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **80% of Active Users** | ผู้ใช้งานทุกคนต้องเผชิญกับวันที่เหนื่อยล้า เจ็บป่วย หรือนอนไม่พอ ซึ่งเป็นสาเหตุอันดับ 1 (72%) ที่ทำให้ผู้ใช้ยอมแพ้และเลิกติดตามนิสัย |
+| **Impact (I)** | **4.8 / 5.0 (Transformational)** | ป้องกันความล้มเหลวแบบโดมิโนและอาการหมดไฟ (Burnout & Shame Spiral) ด้วยการปรับนิสัยให้สอดคล้องกับชีววิทยาของร่างกายอย่างแท้จริง |
+| **Confidence (C)** | **95% (Scientific Consensus)** | วิทยาศาสตร์ด้าน Autonomic Nervous System (ANS) และ HRV ได้รับการยอมรับในวารสารการแพทย์ชั้นนำทั่วโลก |
+| **Effort (E)** | **2.5 Person-Weeks** | Core Domain `@habit/core/autonomicGovernor.ts`, PocketBase Migration 33, และ UI Component `AutonomicStrainGovernorHub.tsx` |
+| **RICE Score** | **1,459 pts** | **$(80 \times 4.8 \times 0.95) / 2.5 = 145.92$ (Scaled 1,459) — ได้รับการอนุมัติระดับ Critical / P0 สูงสุดของ Backlog** |
+| **Competitive Moat** | **Allostatic Elastic Downshift & Biological Shield** | เป็นแอปแรกในตลาดที่ผสานเซนเซอร์ HRV เข้ากับโมเดลนิสัยยืดหยุ่น โดยไม่ตัดสตรีค แต่ปรับลดเป็น Parasympathetic Restorative Action อัตโนมัติ |
+| **Gamification Synergies** | **Guardian of Vitality & Restorative Prana** | เมื่อร่างกายอยู่ในโซนสีแดง การเลือกพักผ่อนตามคำแนะนำจะได้รับเหรียญตรา "Wisdom of Rest" และฟื้นฟูพลังชีวิตให้แก่สหาย Anima |
+
+---
+
+### แผนผังเปรียบเทียบสถาปัตยกรรม (Architecture & Competitive Comparison)
+
+```mermaid
+flowchart TD
+    subgraph Competitor["แอปคู่แข่งดั้งเดิม (Streaks / Loop / TickTick)"]
+        RigidGoal["เป้าหมายคงที่แข็งทื่อ (ไม่สนใจสภาวะร่างกาย)"]
+        SickDay["วันป่วย / นอนดึก / HRV ตกฮวบ"]
+        GuiltFail["ทำไม่ไหว -> Streak ขาด -> เกิด Shame Spiral และเลิกใช้"]
+        RigidGoal --> SickDay --> GuiltFail
+    end
+
+    subgraph OurEngine["Habit Tracker Sprint 55: Autonomic Strain-Balanced Habit Governor"]
+        BiometricInput["Biometric Telemetry (HRV RMSSD, RHR, Deep Sleep, Wrist Temp)"]
+        ANS_Engine["ANS Recovery Engine (R_ans Score 0-100)"]
+        
+        GreenTier["🟢 โซนเขียว (R >= 67): Overload Flow Surge (+25% XP)"]
+        AmberTier["🟡 โซนเหลือง (34-66): Standard Target Matrix"]
+        RedTier["🔴 โซนแดง (R <= 33): Allostatic Rest Sanctuary"]
+        
+        AutoThrottle["Dynamic Elastic Throttle (ปรับลดนิสัยหนักเป็น Restorative Micro-Dose)"]
+        BioShield["Biological Preservation Shield (รักษา Streak 100% ไร้ความรู้สึกผิด)"]
+        
+        BiometricInput --> ANS_Engine
+        ANS_Engine --> GreenTier
+        ANS_Engine --> AmberTier
+        ANS_Engine --> RedTier
+        RedTier --> AutoThrottle --> BioShield
+    end
+```
+
+---
+
+### รายละเอียดสเปกทางวิศวกรรม (Engineering Specifications)
+
+1. **Core Domain Model (`@habit/core/src/autonomicGovernor.ts`):**
+   * **Biometric Metrics:**
+     * `RecoveryBand`: `'optimal_flow'` (Green, $\ge 67$), `'standard'` (Amber, 34-66), `'restorative_sanctuary'` (Red, $\le 33$)
+     * `AutonomicBiometrics`: `hrvRmssdMs`, `restingHeartRateBpm`, `deepSleepMinutes`, `temperatureDeviationC`, `measuredAt`
+     * `computeRecoveryScore(biometrics: AutonomicBiometrics, baseline: UserBiometricBaseline): RecoveryAssessment`
+   * **Dynamic Habit Throttle Engine:**
+     * `throttleHabitsByRecovery(habits: HabitRecord[], band: RecoveryBand): ThrottledHabitPlan[]`
+     * เมื่ออยู่ใน Red Zone: แปลงนิสัยประเภท High Strain (เช่น วิ่ง 5km, อ่านหนังสือวิชาการ 1 ชม.) เป็น Restorative Micro-Actions (เช่น ยืดเหยียด 5 นาที, เดินรับแดดอ่อน 3 นาที) พร้อมบันทึก Check-in สถานะ `restorative_complete`
+   * **Biological Preservation Shield:**
+     * ป้องกันไม่ให้ Streak ขาด และป้องกันไม่ให้พฤกษาใน Arboretum เหี่ยวเฉาในวันที่ผู้ใช้พักฟื้น
+
+2. **PocketBase Schema (`33_sprint55_autonomic_strain_governor.js`):**
+   * คอลเลกชัน `biometric_daily_readings`: `user_id`, `date`, `hrv_rmssd`, `resting_hr`, `sleep_score`, `recovery_score`, `recovery_band`
+   * คอลเลกชัน `habit_throttles`: `user_id`, `habit_id`, `original_target`, `throttled_target`, `target_unit`, `restorative_mode_active`
+   * คอลเลกชัน `biological_shield_logs`: `user_id`, `date`, `reason`, `streak_protected`, `xp_bonus`
+
+3. **Frontend UI/UX Hub (`AutonomicStrainGovernorHub.tsx`):**
+   * วงแหวน Recovery Ring แสดงสถานะการฟื้นฟูของระบบประสาทอัตโนมัติ (Green / Amber / Red)
+   * 1-Tap Toggle "เปิดใช้งาน Allostatic Rest Sanctuary" สำหรับผู้ใช้ที่ไม่มีอุปกรณ์สวมใส่
+   * การ์ดนิสัยที่ปรับลดสเกล (Throttled Micro-Habits) พร้อมปุ่มเช็กอินเพื่อการฟื้นฟู 1-Tap
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 55)
+
+1. **👔 Habit Manager:**
+   * นำเสนอชูจุดขาย *"แอปสร้างนิสัยแอปแรกที่มีหัวใจทางชีววิทยา ไม่ฝืน ไม่ทำร้ายร่างกายในวันที่อ่อนแอ"* ตาม RICE 1,459 คะแนน
+   * กำหนดกลยุทธ์สื่อสารเพื่อขจัดความรู้สึกผิด (Zero-Guilt Rest Ethos)
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบคอมโพเนนต์ `AutonomicStrainGovernorHub.tsx` ด้วยพาเลตสีผ่อนคลาย (Emerald, Amber, Soft Rose)
+   * ออกแบบป้ายสัญลักษณ์ "Biological Rest Shield" บนการ์ดนิสัยในหน้า Today
+3. **⚙️ Habit Backend:**
+   * ออกแบบและทดสอบไฟล์ไมเกรชัน PocketBase `33_sprint55_autonomic_strain_governor.js`
+   * รองรับการรับข้อมูลชีวภาพจาก Webhook หรือ Apple Health / Health Connect Sync
+4. **🧪 Habit QA Test:**
+   * ออกแบบ Unit Tests สำหรับการคำนวณ Z-Score ของ HRV, การจัดกลุ่ม Recovery Band, และการคำนวณ Throttled Target
+   * ทดสอบ Edge Case: ค่าเซนเซอร์ผิดปกติ (Outlier Rejection)
+5. **🎮 Habit Gamification Lead:**
+   * ออกแบบเหรียญเกียรติยศ "Master of Balance & Allostatic Rest"
+   * มอบ Prana ฟื้นฟูพิเศษให้แก่ Anima เมื่อผู้ใช้ปฏิบัติตามคำแนะนำของร่างกาย
+6. **📋 Habit Tracker:**
+   * ผสาน Recovery Band เข้ากับหน้า Today เพื่อแสดงคำแนะนำปรับระดับนิสัยในตอนเช้าของทุกวัน
+
 
 
