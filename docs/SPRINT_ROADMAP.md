@@ -137,6 +137,9 @@
 26. **Sprint 42 (Asymptotic Habit Automaticity & Cognitive Bandwidth Graduation Protocol):**
     * Core Domain: Dr. Phillippa Lally UCL Asymptotic Curve ($y = a - b \cdot e^{-c \cdot t}$), Dr. Benjamin Gardner's Self-Report Behavioral Automaticity Index (SRBAI 4-item psychometrics), Prefrontal Cognitive Bandwidth Slot Allocation (George Miller's 5 Slots Law), Basal Ganglia Autopilot Vault offboarding, Enduring Glyphs with passive Prana yield, and Zero-Relapse 14-day Spot Check Pulses.
     * UI: Automaticity Graduation Dashboard (`AutomaticityGraduationDashboard.tsx`) on `Today.tsx` tab "🎓 ความชำนาญ (Automaticity)", Prefrontal Cognitive Bandwidth Meter, interactive SRBAI evaluation sliders, Graduation Ceremony celebration modal, and Autopilot Hall of Mastery showcase.
+27. **Sprint 43 (Habit Skill Trees & Prerequisite DAG Architecture):**
+    * Core Domain: Kahn's Algorithm for DAG cycle detection (`validateDAGTopology`), Composite Mastery scoring ($0.30 \times \text{Streak} + 0.50 \times \text{Strength} + 0.20 \times \text{Consistency} \ge 75$), Keystone Node prerequisites, and Synergistic Set Buff multipliers (+8 to +20 Prana & XP boosts).
+    * UI: Skill Tree Dashboard (`SkillTreeDashboard.tsx`) on `Today.tsx` tab "🌳 สกิลทรี (Skill Trees)", Interactive SVG Constellation Canvas, Bezier spline connectors, node commitment & unlock animations, and Mastery Inspector.
 
 ---
 
