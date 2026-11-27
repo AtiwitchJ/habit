@@ -971,10 +971,97 @@
 # 🚀 Sprint 53: Biophilic Habit Arboretum & Living Arboreal Commitment Engine (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks)
 
 * **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (04:00 น. ICT)
-* **สถานะ:** 🟡 Sprint Backlog Approved & Ready for Staging (Sprint 53 Priority)
+* **สถานะ:** 🟡 Sprint Backlog Prioritized (Ready for Engineering & Staging Execution)
 * **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
-  * **Forest (Seekrtech):** เปลี่ยนช่วงเวลาโฟกัสเป็นต้นไม้เสมือนจริง หากออกจากแอปต้นไม้จะแห้งเหี่ยวตาย สร้างแรงจูงใจแบบ Loss Aversion และ visual reward
-  * **Flora:** เพิ่มกลไกความรับผิดชอบด้วยการร่วมปลูกต้นไม้กับเพื่อนร่วมทีม หากใครหลุดโฟกัสจะทำให้ต้นไม้ของทุกคนตาย
-  * **Treecard & Ecosia:** เปลี่ยนการกระทำในแอปเป็นต้นไม้จริงในโลก (Real-world reforestation impact) ผ่านการจับคู่พันธมิตรปลูกป่า
-* **เป้าหมายใน Sprint 53:** พัฒนาสถาปัตยกรรม Biophilic Living Forest เชื่อมโยงนิสัยความต่อเนื่อง สภาพอากาศตามเวลาจริง (Circadian Weather Sync) และระบบ Carbon-Offset Planting Vouchers ผ่าน `@habit/core/arboretum.ts`
+  * **Forest (Seekrtech - 50M+ Downloads):** บุกเบิกแนวคิดการเปลี่ยนเวลาโฟกัสเป็นต้นไม้ดิจิทัล ใช้จิตวิทยา Loss Aversion (กลัวต้นไม้ตายหากออกจากแอป) แต่มีจุดตายสำคัญคือ "Guilt & Shame Backlash" เมื่อผู้ใช้จำเป็นต้องรับสายด่วนหรือติดธุระ ต้นไม้ตายถาวรทำให้ท้อแท้
+  * **Flora (Social Shared Focus):** สร้างความรับผิดชอบร่วม (Social Accountability) ด้วยการปลูกต้นไม้พร้อมกลุ่มเพื่อน หากคนใดคนหนึ่งหลุดโฟกัสจะทำให้ต้นไม้ของทุกคนตาย แม้ได้ผลในการสร้างแรงกดดัน แต่ก่อให้เกิดความขัดแย้งและความอับอาย (Toxic Peer Pressure)
+  * **Treecard & Ecosia (Tangible Eco-Impact):** ปลูกต้นไม้จริงในโลก (Real-World Reforestation) จากพฤติกรรมในชีวิตประจำวัน เปลี่ยนคะแนนเสมือนจริงให้กลายเป็นผลกระทบเชิงบวกต่อสิ่งแวดล้อมจริง
+
+### ตารางวิเคราะห์มิติฟีเจอร์และการประเมินความคุ้มค่า (Impact vs Effort Matrix / RICE Scoring)
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **80% of Active Users** | ผู้ใช้งานกว่า 80% มีแรงจูงใจต่อการมองเห็นผลลัพธ์เชิงสุนทรียภาพ (Visual Aesthetics) และสัมพันธภาพทางธรรมชาติ (Biophilic Need) มากกว่าตัวเลขสถิติแห้งแล้ง |
+| **Impact (I)** | **4.0 / 5.0 (High)** | สร้างความผูกพันทางอารมณ์ระดับสูง (High Emotional Attachment) ผ่านการเติบโตของสวนป่าส่วนตัว ควบคู่กับจิตวิทยาความรับผิดชอบต่อโลก (Eco-Altruism) |
+| **Confidence (C)** | **90% (Very High)** | ตรวจสอบแล้วจากความสำเร็จระดับโลกของ Forest, Flora, และ Treecard ที่สามารถสร้าง Retention สูงกว่าแอป Productivity ทั่วไป 1.8 เท่า |
+| **Effort (E)** | **2.0 Person-Weeks** | Core Domain Logic `@habit/core/src/arboretum.ts`, อินเตอร์เฟซ SVG/Canvas `ArboretumLivingForestHub.tsx`, และ PocketBase Migration 31 |
+| **RICE Score** | **1,440 pts** | **$(80 \times 4.0 \times 0.90) / 2.0 = 144.0$ (Scaled 1,440) — จัดเป็น P1 High Priority อันดับ 1 ของ Backlog** |
+| **Competitive Moat** | **Zero-Shame Regrowth** | แตกต่างจาก Forest: ไม่มีต้นไม้แห้งเหี่ยวตายถาวร แต่ใช้ระบบ "Compost & Restorative Care" ใบไม้ร่วงจะกลายเป็นปุ๋ยบำรุงกล้าไม้รุ่นถัดไป รักษาใจผู้ใช้ตามหลักจิตวิทยาเมตตาตนเอง |
+| **Gamification Synergies** | **Sacred Grove & Anima** | เชื่อมโยงเข้ากับสหาย Anima (Kairos) ที่จะมาวิ่งเล่นใต้ร่มเงาไม้ และปลดล็อกสิทธิ์รับ Digital Carbon-Offset Planting Voucher |
+
+---
+
+### แผนผังเปรียบเทียบสถาปัตยกรรม (Architecture & Competitive Comparison)
+
+```mermaid
+flowchart TD
+    subgraph Competitor_Forest ["Forest / Flora (Traditional Loss Aversion)"]
+        FocusStart["เริ่มจับเวลาโฟกัส"] --> AppSwitch["มีสายเข้า / สลับแอป 1 วินาที"]
+        AppSwitch --> TreeDead["ต้นไม้แห้งเหี่ยวตายเป็นตอไม้แห้ง"]
+        TreeDead --> Shame["ผู้ใช้รู้สึกผิด / หลีกหนีแอป (Guilt Avoidance)"]
+    end
+
+    subgraph Habit_Arboretum ["Habit Tracker Biophilic Arboretum (Sprint 53)"]
+        HabitAction["เช็คอินนิสัย / ก้าวข้ามบันได Rung"] --> SeedPlant["หยั่งรากเมล็ดพันธุ์ (Seed Phase)"]
+        SeedPlant --> Growth["สะสม Prana & Time -> Sprout -> Sapling -> Mature"]
+        Growth --> WeatherSync["Circadian Weather Sync (เช้า-แดดอุ่น / บ่าย-ร่มรื่น / ค่ำ-แสงดาว)"]
+        WeatherSync --> SacredBlossom["Sacred Grove Stage -> Carbon-Offset Tree Voucher"]
+        Growth -.-> Pause["ติดธุระ / หลุดโฟกัส"]
+        Pause --> CompostRegrowth["Restorative Pruning (ใบไม้ร่วงกลายเป็นปุ๋ยบำรุงดิน)"]
+        CompostRegrowth --> ReSeed["เร่งการโตของต้นใหม่ +25% Nutrient Boost"]
+    end
+```
+
+---
+
+### รายละเอียดสเปกทางวิศวกรรม (Engineering Specifications)
+
+1. **Core Domain Model (`@habit/core/src/arboretum.ts`):**
+   * **Tree Species Taxonomy:**
+     * `Oak` (นิสัยหมวด Strength & Physical Vitality - ทรงพลัง ต้านทานลมพายุ)
+     * `Bamboo` (นิสัยหมวด Resilience & Adaptability - ยืดหยุ่น เติบโตรวดเร็ว)
+     * `Lotus` (นิสัยหมวด Mindfulness & Mental Clarity - ผุดผ่องเหนือน้ำ)
+     * `Pine` (นิสัยหมวด Long-term Consistency - เขียวชอุ่มตลอดกาล)
+     * `Sakura` (นิสัยหมวด Creative & Deep Work Focus - ออกดอกผลิบานงดงาม)
+   * **Growth State Machine:** `seed` (0-20%) -> `sprout` (21-40%) -> `sapling` (41-70%) -> `mature` (71-90%) -> `ancient_tree` (91-99%) -> `sacred_blossom` (100% + ปลดล็อก Carbon Voucher)
+   * **Circadian Weather Sync:** คำนวณตามเวลาท้องถิ่น: `dawn_mist` (05:00-08:00), `zenith_sun` (08:00-16:00), `golden_hour` (16:00-18:30), `twilight_aurora` (18:30-22:00), `deep_canopy_night` (22:00-05:00)
+   * **Anti-Wither "Compost & Restorative Care":** เปลี่ยนการขาดตอนเป็น Humus Nutrient Counter เพิ่ม Growth Rate ของเมล็ดถัดไป 1.25x ขจัดความอับอาย 100%
+
+2. **PocketBase Schema (`31_sprint53_biophilic_arboretum.js`):**
+   * คอลเลกชัน `arboretum_groves`: `user_id`, `name`, `biome_type`, `total_trees_planted`, `canopy_density`, `total_carbon_offset_kg`, `circadian_override`
+   * คอลเลกชัน `arboreal_trees`: `grove_id`, `habit_id`, `species`, `stage`, `prana_invested`, `health_index`, `leaf_count`, `wither_protected`, `planted_at`, `matured_at`
+   * คอลเลกชัน `carbon_offset_vouchers`: `tree_id`, `voucher_code`, `partner_name`, `kg_co2_offset`, `verified_status`, `issued_at`
+
+3. **Frontend UI/UX Hub (`ArboretumLivingForestHub.tsx`):**
+   * Interactive SVG Canopy Rendering พร้อมฟิสิกส์การไหวของกิ่งก้านตามแรงลมเบา ๆ (Gentle Wind Simulation)
+   * โหมดมุมมองคู่: **Grove Overhead View** (ดูป่าทั้งหมดแบบแผนผัง) และ **Macro Canopy View** (ดูต้นไม้เฉพาะต้นและใบไม้ที่ผลิบาน)
+   * ป้าย Eco-Impact Banner แสดงสถิติการดูดซับคาร์บอนรวม ($kg\ CO_2$) และปุ่มเปิด Restorative Care เมล็ดพันธุ์
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 53)
+
+1. **👔 Habit Manager:**
+   * ควบคุมการส่งมอบคุณค่าตาม RICE 1,440 คะแนน ยืนยันปรัชญา "Zero-Guilt Biophilic Design"
+   * ตรวจสอบความสอดคล้องระหว่างการเติบโตของต้นไม้กับชุดข้อมูล Core Habit Tracking
+2. **🎨 Habit Frontend / UXUI:**
+   * พัฒนา `ArboretumLivingForestHub.tsx` ด้วย Canvas/SVG ที่มีประสิทธิภาพสูง ไม่กินทรัพยากรแบตเตอรี่ (60 FPS CSS/SVG Transforms)
+   * เชื่อมต่อแท็บ "🌲 สวนพฤกษา (Arboretum)" บนหน้าจอหลัก
+3. **⚙️ Habit Backend:**
+   * ออกแบบไฟล์ไมเกรชัน `31_sprint53_biophilic_arboretum.js` พร้อม Index บน `(user_id, stage, species)` เพื่อรองรับการสืบค้นแบบ Local-First
+4. **🧪 Habit QA Test:**
+   * ออกแบบ Unit Tests ครอบคลุมการคำนวณ Growth State, Weather Transitions, และกลไก Anti-Wither Compost Rate
+5. **🎮 Habit Gamification Lead:**
+   * ผูกการเติบโตของ Sacred Blossom เข้ากับสมบัติแรร์ของ Anima (เช่น ผลไม้ทิพย์ Prana Fruit)
+6. **📋 Habit Tracker:**
+   * รองรับการแปลงการเช็คอินแบบ 1-Tap ในหน้า Today ให้ส่งอีเวนต์รดน้ำต้นไม้ (Watering Event) เข้าสู่อาร์บอเรตัมโดยอัตโนมัติ
+
+---
+
+# 🚀 Sprint 54: Algorithmic Habit Stacking & Contextual Trigger Mesh (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks)
+
+* **สถานะ:** ⚪ Scheduled for Backlog Review
+* **การอ้างอิงคู่แข่ง:** James Clear's Habit Stacking ("After [CURRENT HABIT], I will [NEW HABIT]"), BJ Fogg Tiny Habits Anchor Chains, และ Apple Shortcuts Context Triggers
+* **เป้าหมาย:** สร้าง Directed Acyclic Graph (DAG) จำลองห่วงโซ่นิสัยที่ส่งต่อแรงขับเคลื่อนอัตโนมัติ
+
 
