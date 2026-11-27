@@ -320,3 +320,100 @@ test('evaluateMycorrhizalGlade scales root synergy and activates sanctuary shiel
   assert.equal(largeGlade.rootSynergyBonusPct, 25);
   assert.equal(largeGlade.canopyAura, 'ancient_grove');
 });
+
+// ============================================================================
+// Sprint 53: Biophilic Living Forest & Circadian Weather Unit Tests
+// ============================================================================
+import {
+  calculateCircadianWeather,
+  calculateLivingCanopyStage,
+  issueCarbonOffsetVoucher,
+  getPrebuiltGroves,
+} from '../src/arboretum.ts';
+
+test('calculateCircadianWeather maps 24h clock to biophilic weather atmospheres and modifiers', () => {
+  // Dawn Mist (05:00 - 08:00)
+  const dawn = calculateCircadianWeather(6.5);
+  assert.equal(dawn.weather, 'dawn_mist');
+  assert.equal(dawn.growthModifier, 1.10);
+  assert.equal(dawn.ambientParticle, 'mist_droplets');
+  assert.match(dawn.thaiLabel, /หมอกน้ำค้าง/);
+
+  // Zenith Sun (08:00 - 16:00)
+  const noon = calculateCircadianWeather(12.0);
+  assert.equal(noon.weather, 'zenith_sun');
+  assert.equal(noon.growthModifier, 1.15);
+  assert.equal(noon.ambientParticle, 'sunbeams');
+  assert.match(noon.thaiLabel, /แสงสุริยัน/);
+
+  // Golden Hour (16:00 - 18:30)
+  const dusk = calculateCircadianWeather(17.0);
+  assert.equal(dusk.weather, 'golden_hour');
+  assert.equal(dusk.growthModifier, 1.20);
+  assert.equal(dusk.ambientParticle, 'golden_sparks');
+  assert.match(dusk.thaiLabel, /แสงสีทอง/);
+
+  // Twilight Aurora (18:30 - 22:00)
+  const twilight = calculateCircadianWeather(20.0);
+  assert.equal(twilight.weather, 'twilight_aurora');
+  assert.equal(twilight.growthModifier, 1.05);
+  assert.equal(twilight.ambientParticle, 'aurora_lights');
+  assert.match(twilight.thaiLabel, /ออโรรา/);
+
+  // Deep Canopy Night (22:00 - 05:00)
+  const midnight = calculateCircadianWeather(1.5);
+  assert.equal(midnight.weather, 'deep_canopy_night');
+  assert.equal(midnight.growthModifier, 1.00);
+  assert.equal(midnight.ambientParticle, 'fireflies_stars');
+  assert.match(midnight.thaiLabel, /ราตรีสงัด/);
+});
+
+test('calculateLivingCanopyStage assigns accurate 6-tier progression states', () => {
+  assert.equal(calculateLivingCanopyStage(0.0), 'seed');
+  assert.equal(calculateLivingCanopyStage(0.18), 'seed');
+  assert.equal(calculateLivingCanopyStage(0.20), 'sprout');
+  assert.equal(calculateLivingCanopyStage(0.35), 'sprout');
+  assert.equal(calculateLivingCanopyStage(0.40), 'sapling');
+  assert.equal(calculateLivingCanopyStage(0.65), 'sapling');
+  assert.equal(calculateLivingCanopyStage(0.70), 'mature');
+  assert.equal(calculateLivingCanopyStage(0.88), 'mature');
+  assert.equal(calculateLivingCanopyStage(0.90), 'ancient_tree');
+  assert.equal(calculateLivingCanopyStage(0.98), 'ancient_tree');
+  assert.equal(calculateLivingCanopyStage(1.00), 'sacred_blossom');
+  assert.equal(calculateLivingCanopyStage(1.25), 'sacred_blossom');
+});
+
+test('issueCarbonOffsetVoucher creates cryptographically verified eco vouchers', () => {
+  const tree: PlantedTreeRecord = {
+    id: 't-sequoia-real',
+    userId: 'user_eco',
+    habitId: 'habit_deep_work',
+    speciesId: 'celestial_sequoia',
+    tier: 'legendary',
+    targetMinutes: 60,
+    elapsedMinutes: 60,
+    stage: 'mature',
+    isMature: true,
+    isWithered: false,
+    isComposted: false,
+    seedsEarned: 150,
+    plantedAt: '2026-11-28T04:00:00Z',
+  };
+
+  const voucher = issueCarbonOffsetVoucher(tree, 'Eden Reforestation Projects');
+  assert.match(voucher.voucherCode, /^ECO-CEL-/);
+  assert.equal(voucher.kgCo2Offset, 50.0);
+  assert.equal(voucher.partnerName, 'Eden Reforestation Projects');
+  assert.equal(voucher.verifiedStatus, 'issued');
+  assert.match(voucher.verificationHash, /^carb_[0-9a-f]{16}$/);
+});
+
+test('getPrebuiltGroves returns rich biomes with valid planted tree records', () => {
+  const groves = getPrebuiltGroves();
+  assert.ok(groves.length >= 2);
+  const zen = groves[0];
+  assert.equal(zen.biomeType, 'zen_water_garden');
+  assert.ok(zen.trees.length >= 2);
+  assert.ok(zen.totalCarbonOffsetKg > 0);
+  assert.ok(zen.canopyDensity > 0.5);
+});

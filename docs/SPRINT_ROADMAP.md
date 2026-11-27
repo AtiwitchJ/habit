@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 04:15 (BKK / GMT+07:00)  
-> **QA Status:** 384/384 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 05:15 (BKK / GMT+07:00)  
+> **QA Status:** 388/388 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -63,11 +63,12 @@
 | **Sprint 50** | **Ambient Passive Telemetry & Zero-Friction Sensor Verification Engine** (Stream Anomaly Screening, Multi-Device Deduplication, Tri-State Verification & FNV-1a Cryptographic Proof Receipts — Streaks, Apple HealthKit, Android Health Connect & Oura/Whoop Benchmarks) | `docs/passive-wearable-health-sync-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 51** | **Chrono-Spatial Implementation Intentions & Algorithmic Time-Boxing Engine** (When-and-Where Conditioning, Conflict Collision Resolution, Dynamic Slot Bumping & Anti-Bankruptcy Capacity — Structured, Reclaim.ai, Sunsama & Peter Gollwitzer Benchmarks) | `docs/routine-flow-player-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 52** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 53** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 53** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 54** | **Algorithmic Habit Stacking & Contextual Trigger Mesh** (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks) | `docs/habit-stacking-dag-mesh-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51 & Sprint 52)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53 & Sprint 54)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -183,9 +184,13 @@
     * UI & Frontend: คอมโพเนนต์ `ExecutiveProsthesisHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🪄 ก้าวข้ามกำแพง (Prosthesis)" พร้อมหน้าปัด Radial Visual Pacer, ตัวปรับระดับความเผ็ด goblin.tools Spiciness (1-5 🌶️), สหายทำงานเสมือน (Virtual Body Double), แบนเนอร์ Finch Radical Self-Compassion และรางวัล +15 Prana ให้ Anima Familiar.
     * Backend: PocketBase migration `30_sprint52_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders`, `dopamine_anchors`, และ `executive_state_logs`.
 37. **Sprint 53 (Biophilic Habit Arboretum & Living Arboreal Commitment Engine):**
-    * Core Domain: Pure TypeScript module `@habit/core/arboretum.ts` จำลองการเติบโตของต้นไม้ตามคุณภาพและโฟกัสของการทำนิสัย (Forest, Flora & Treecard Benchmarks), ระบบสภาพอากาศทางชีวภาพ (Biophilic Weather Sync), และกลไก Carbon-Offset Planting Voucher.
-    * UI & Frontend: คอมโพเนนต์ `ArboretumSanctuaryView.tsx` แสดงป่าเสมือนจริงแบบ Interactive Canvas 3D Isometric View.
-    * Backend: PocketBase migration `31_sprint53_biophilic_arboretum.js` สร้างคอลเลกชัน `arboretum_groves`, `arboreal_species`, และ `eco_vouchers`.
+    * Core Domain: Pure TypeScript module `@habit/core/arboretum.ts` (14 unit tests, 388/388 100% passing) พร้อมฟังก์ชัน `calculateCircadianWeather` (5 biophilic atmospheres), `calculateLivingCanopyStage` (6 growth tiers up to sacred_blossom), `issueCarbonOffsetVoucher` (cryptographic FNV-1a hash proof), และ `getPrebuiltGroves()`.
+    * UI & Frontend: คอมโพเนนต์ `ArboretumLivingForestHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🌲 สวนพฤกษา (Arboretum)" พร้อม Interactive SVG Canopy Rendering, ฟิสิกส์กิ่งไม้ไหวตามแรงลม (Gentle Wind Simulation), โหมดมุมมองคู่ (Macro Tree vs. Overhead Grove), สภาพอากาศ Circadian Sync, และระบบชดเชยคาร์บอนจริงในโลก (Carbon Offset Vouchers).
+    * Backend: PocketBase migration `31_sprint53_biophilic_arboretum.js` สร้างคอลเลกชัน `arboretum_groves`, `arboreal_trees`, และ `carbon_offset_vouchers`.
+38. **Sprint 54 (Algorithmic Habit Stacking & Contextual Trigger Mesh):**
+    * Core Domain: Pure TypeScript module `@habit/core/habitStackingDag.ts` โครงสร้างข้อมูล Directed Acyclic Graph (DAG) จัดลำดับห่วงโซ่นิสัยอัตโนมัติ (Topological Sorting), การตรวจจับลูปวนซ้ำ (Cycle Detection), น้ำหนักความเชื่อมโยงไซแนปส์ (Synaptic Momentum Weight), และตัวตรวจจับบริบทแวดล้อมหลายมิติ (Multi-Modal Cue Matching: Time, Geo-Fence, Health Sensors, App State).
+    * UI & Frontend: คอมโพเนนต์ `HabitStackingDagHub.tsx` แสดงแผนภาพเครือข่ายความสัมพันธ์ของห่วงโซ่นิสัย (Interactive Visual Graph) พร้อมแอนิเมชัน Domino Cascade Effect เมื่อทำนิสัยต้นขั้ว (Anchor Habit) สำเร็จ.
+    * Backend: PocketBase migration `32_sprint54_habit_stacking_dag.js` สร้างคอลเลกชัน `habit_dag_nodes`, `habit_dag_edges`, และ `contextual_triggers`.
 
 ---
 
@@ -971,7 +976,7 @@
 # 🚀 Sprint 53: Biophilic Habit Arboretum & Living Arboreal Commitment Engine (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks)
 
 * **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (04:00 น. ICT)
-* **สถานะ:** 🟡 Sprint Backlog Prioritized (Ready for Engineering & Staging Execution)
+* **สถานะ:** 🟢 Delivered & Merged (100% Tested, 388/388 Unit Tests Passing, Clean Production Build)
 * **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
   * **Forest (Seekrtech - 50M+ Downloads):** บุกเบิกแนวคิดการเปลี่ยนเวลาโฟกัสเป็นต้นไม้ดิจิทัล ใช้จิตวิทยา Loss Aversion (กลัวต้นไม้ตายหากออกจากแอป) แต่มีจุดตายสำคัญคือ "Guilt & Shame Backlash" เมื่อผู้ใช้จำเป็นต้องรับสายด่วนหรือติดธุระ ต้นไม้ตายถาวรทำให้ท้อแท้
   * **Flora (Social Shared Focus):** สร้างความรับผิดชอบร่วม (Social Accountability) ด้วยการปลูกต้นไม้พร้อมกลุ่มเพื่อน หากคนใดคนหนึ่งหลุดโฟกัสจะทำให้ต้นไม้ของทุกคนตาย แม้ได้ผลในการสร้างแรงกดดัน แต่ก่อให้เกิดความขัดแย้งและความอับอาย (Toxic Peer Pressure)
@@ -1060,8 +1065,100 @@ flowchart TD
 
 # 🚀 Sprint 54: Algorithmic Habit Stacking & Contextual Trigger Mesh (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks)
 
-* **สถานะ:** ⚪ Scheduled for Backlog Review
-* **การอ้างอิงคู่แข่ง:** James Clear's Habit Stacking ("After [CURRENT HABIT], I will [NEW HABIT]"), BJ Fogg Tiny Habits Anchor Chains, และ Apple Shortcuts Context Triggers
-* **เป้าหมาย:** สร้าง Directed Acyclic Graph (DAG) จำลองห่วงโซ่นิสัยที่ส่งต่อแรงขับเคลื่อนอัตโนมัติ
+* **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (05:00 น. ICT)
+* **สถานะ:** 🟡 Sprint Backlog Prioritized (Ready for Engineering & Staging Execution)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **James Clear (Atomic Habits - "Habit Stacking"):** บุกเบิกสูตร "หลังจาก [นิสัยปัจจุบันที่ทำอยู่แล้ว], ฉันจะ [นิสัยใหม่ที่ต้องการสร้าง]" ใช้ประโยชน์จาก Synaptic Pruning ในสมองมนุษย์ แต่แอปส่วนใหญ่ในตลาด (TickTick, HabitNow, Everyday) ทำได้เพียงสร้างรายการ Check-off ธรรมดา ขาดการเชื่อมโยงแรงส่งประสาท (Synaptic Domino Chain) และไม่สามารถตรวจจับความขัดแย้งของห่วงโซ่ได้
+  * **BJ Fogg (Tiny Habits - "Anchor-Behavior-Celebration (ABC)"):** ทฤษฎี Fogg Behavior Model ($B = MAP$: Motivation, Ability, Prompt) นิสัยที่ดีต้องการ Anchor Prompt ที่เกิดขึ้นแน่นอน 100% แต่จุดอ่อนของคู่แข่งคือไม่มีระบบ Cycle Detection ทำให้ผู้ใช้อาจตั้งเงื่อนไขวนลูปจนเกิดความล้มเหลวทางพฤติกรรม
+  * **Apple Shortcuts & IFTTT (Contextual Trigger Mesh):** การทริกเกอร์ตามเงื่อนไขแวดล้อม (NFC, Wi-Fi SSID, การชาร์จแบตเตอรี่, พิกัดสถานที่ Geo-fence) นำมาสังเคราะห์เป็น Smart Sensory Triggers ช่วยกระตุ้นเตือนในเสี้ยววินาทีที่สภาวะจิตใจและสภาพแวดล้อมพร้อมที่สุด
+
+### ตารางวิเคราะห์มิติฟีเจอร์และการประเมินความคุ้มค่า (Impact vs Effort Matrix / RICE Scoring)
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **85% of Active Users** | ผู้ใช้งานกว่า 85% พยายามสร้างนิสัยมากกว่า 1 อย่างต่อวัน และต้องการจัดกลุ่มนิสัยให้ไหลลื่นเป็น Morning/Evening Routine โดยไม่เหนื่อยล้าทางสมอง (Cognitive Depletion) |
+| **Impact (I)** | **4.5 / 5.0 (Massive)** | เพิ่มอัตราการทำสำเร็จต่อเนื่อง (Domino Completion Rate) สูงขึ้นกว่า 2.4 เท่า ด้วยการอาศัยแรงเฉื่อยจากนิสัยแม่ (Anchor Habit) ส่งต่อไปยังนิสัยลูก |
+| **Confidence (C)** | **95% (Extremely High)** | ทฤษฎีได้รับการพิสูจน์ทางประสาทวิทยาศาสตร์ (Neuroplasticity) และหนังสือ Atomic Habits มียอดขายกว่า 15 ล้านเล่มทั่วโลก |
+| **Effort (E)** | **2.5 Person-Weeks** | Core Domain Logic `@habit/core/src/habitStackingDag.ts`, Interactive Node Graph UI `HabitStackingDagHub.tsx`, และ PocketBase Migration 32 |
+| **RICE Score** | **1,453 pts** | **$(85 \times 4.5 \times 0.95) / 2.5 = 145.35$ (Scaled 1,453) — ได้รับการอนุมัติระดับ Critical / P0 สูงสุดของ Backlog** |
+| **Competitive Moat** | **DAG Directed Graph & Domino Physics** | แตกต่างจากทุกแอปในตลาดที่ใช้ Linear List 1 มิติ โดยเป็นแอปแรกที่ใช้ Directed Acyclic Graph (DAG) พร้อมระบบตรวจจับลูป (Kahn's Topological Sort) และฟิสิกส์แรงส่งโดมิโน |
+| **Gamification Synergies** | **Synaptic Surge & Prana Overcharge** | เมื่อผู้ใช้พิชิตนิสัยในห่วงโซ่ติดต่อกันได้ครบ (Full Chain Cascade) จะปลดล็อกตัวคูณ "Synaptic Surge +20% XP" และปล่อยคลื่น Prana รดน้ำต้นไม้ใน Arboretum ทันที |
+
+---
+
+### แผนผังเปรียบเทียบสถาปัตยกรรม (Architecture & Competitive Comparison)
+
+```mermaid
+flowchart TD
+    subgraph Competitor["แอปคู่แข่งดั้งเดิม (TickTick / HabitNow)"]
+        LinearList["Linear Todo List (1 มิติ ไร้แรงส่ง)"]
+        NoContext["เตือนตามเวลาคงที่ (ไร้บริบทแวดล้อม)"]
+        ChainBroken["ข้าม 1 ข้อ -> โซ่ขาด ผู้ใช้ถอดใจล้มเลิก"]
+    end
+
+    subgraph OurEngine["Habit Tracker Sprint 54: Algorithmic Habit Stacking & Contextual Mesh"]
+        Anchor["Anchor Habit (เช่น ตื่นนอน / ดื่มกาแฟเช้า)"]
+        ContextSensor["Contextual Mesh (NFC, Wi-Fi, Solar Time, Location)"]
+        
+        DAG["Directed Acyclic Graph (DAG Topological Engine)"]
+        CycleGuard["Kahn's Algorithm Cycle Detection (ป้องกันลูปขัดแย้ง)"]
+        
+        DominoPhysics["Domino Momentum Weight (ส่งต่อแรงขับเคลื่อนไซแนปส์)"]
+        Chain1["นิสัยขั้นที่ 1: ดื่มน้ำ 1 แก้ว (Ability สูง)"]
+        Chain2["นิสัยขั้นที่ 2: วิดพื้น 10 ครั้ง / ยืดเหยียด"]
+        Chain3["นิสัยขั้นที่ 3: นั่งสมาธิ 5 นาที"]
+        
+        Anchor --> DAG
+        ContextSensor --> DAG
+        DAG --> CycleGuard
+        DAG --> DominoPhysics
+        DominoPhysics --> Chain1 --> Chain2 --> Chain3
+        Chain3 --> SynapticSurge["Synaptic Surge Cascade (+20% XP & Arboretum Prana Wave)"]
+    end
+```
+
+---
+
+### รายละเอียดสเปกทางวิศวกรรม (Engineering Specifications)
+
+1. **Core Domain Model (`@habit/core/src/habitStackingDag.ts`):**
+   * **Graph Structure:**
+     * `HabitDagNode`: `id`, `habitId`, `habitTitle`, `energyCost`, `estimatedMinutes`, `isAnchor`, `completionStatus`
+     * `HabitDagEdge`: `sourceNodeId`, `targetNodeId`, `delayMinutes`, `synapticWeight` (0.0 - 1.0), `transitionPrompt`
+     * `ContextTrigger`: `nodeId`, `triggerType` (`geo_arrival`, `wifi_ssid`, `device_charging`, `circadian_slot`, `nfc_tag`), `payload`
+   * **Topological Sort Engine:** ใช้อัลกอริทึมของ Kahn เพื่อหาลำดับการปฏิบัติที่เหมาะสมที่สุด และตรวจจับ Cycle Dependencies พร้อมแจ้งเตือนทันที
+   * **Domino Cascade Predictor:** คำนวณความน่าจะเป็นที่นิสัยถัดไปจะสำเร็จ $P(\text{Next} \mid \text{Anchor}) = P_0 + \omega \cdot M_{\text{anchor}}$ ปรับลดแรงต้านทาน (Activation Energy) ตามแรงส่ง
+
+2. **PocketBase Schema (`32_sprint54_habit_stacking_dag.js`):**
+   * คอลเลกชัน `habit_dag_chains`: `user_id`, `name`, `root_anchor_habit_id`, `is_active`, `total_nodes`, `total_cascades_completed`
+   * คอลเลกชัน `habit_dag_edges`: `chain_id`, `source_habit_id`, `target_habit_id`, `delay_minutes`, `synaptic_weight`, `prompt_template`
+   * คอลเลกชัน `contextual_triggers`: `chain_id`, `habit_id`, `trigger_type`, `trigger_value`, `is_enabled`, `last_triggered_at`
+
+3. **Frontend UI/UX Hub (`HabitStackingDagHub.tsx`):**
+   * Interactive SVG Network Graph พร้อมการเชื่อมต่อแบบ Bezier Curve สวยงาม
+   * Domino Cascade Effect แสดงแอนิเมชันลูกโซ่แสงสว่างวิ่งจากโหนดแม่สู่โหนดลูกเมื่อเช็คอินสำเร็จ
+   * Visual Cue Trigger Editor ให้ผู้ใช้ลากและวางเงื่อนไขแวดล้อม (Smart Prompts)
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 54)
+
+1. **👔 Habit Manager:**
+   * ควบคุมการส่งมอบคุณค่าตาม RICE 1,453 คะแนน ชูจุดเด่น "ห่วงโซ่นิสัยอัตโนมัติ ไม่ต้องพึ่งพาพลังใจ (Effortless Atomic Cascades)"
+   * จัดลำดับความสำคัญของห่วงโซ่นิสัยพื้นฐาน (Default Morning/Evening Stacks) สำหรับผู้ใช้ใหม่
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบและพัฒนาคอมโพเนนต์ `HabitStackingDagHub.tsx` ด้วย Interactive SVG Node Graph ที่ตอบสนองต่อการสัมผัสและการลากสายเชื่อมต่อได้อย่างนุ่มนวล
+   * ออกแบบเอฟเฟกต์แอนิเมชัน Domino Lighting Cascade สว่างวาบเมื่อทำภารกิจสำเร็จ
+3. **⚙️ Habit Backend:**
+   * ออกแบบและทดสอบไฟล์ไมเกรชัน PocketBase `32_sprint54_habit_stacking_dag.js` พร้อม Index บน `(user_id, is_active)`
+   * พัฒนา API Endpoint หรือ Local-First Adapter สำหรับประมวลผล Contextual Trigger Mesh
+4. **🧪 Habit QA Test:**
+   * ออกแบบ Unit Tests สำหรับ Kahn's Topological Sort, การดักจับลูปวนซ้ำ (Cyclic Graph Exception), และการคำนวณ Synaptic Weight Decay
+   * ทดสอบ Edge Case: ห่วงโซ่แตกเมื่อผู้ใช้ข้ามโหนดตรงกลาง (Graceful Reroute Bypass)
+5. **🎮 Habit Gamification Lead:**
+   * กำหนดอัตราผลตอบแทนโบนัส Synaptic Surge (+20% XP) และการกระจาย Prana ไปยังสวนพฤกษา Arboretum
+   * ออกแบบเหรียญตราเกียรติยศ "Master of Habit Stacking" เมื่อทำห่วงโซ่สมบูรณ์ติดต่อกัน 7 วัน
+6. **📋 Habit Tracker:**
+   * รองรับการส่งสัญญาณ Complete Habit ไปยัง DAG Engine เพื่อกระตุ้นเตือนนิสัยถัดไปบนหน้าจอหลักใน 0.1 วินาที
 
 

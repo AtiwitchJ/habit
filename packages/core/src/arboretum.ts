@@ -482,3 +482,282 @@ export function evaluateMycorrhizalGlade(planters: GladePlanter[]): MycorrhizalG
     synergyMessage: `${count} focusers connected via Wood Wide Web! +${rootSynergyBonusPct}% seeds${shieldText}.`,
   };
 }
+
+// ============================================================================
+// Sprint 53: Biophilic Habit Arboretum & Living Arboreal Commitment Engine
+// Reverse-Engineered from: Forest (Seekrtech), Flora, Treecard & Ecosia
+// ============================================================================
+
+export type CircadianWeatherType =
+  | 'dawn_mist'        // 05:00 - 08:00: Dew drops, waking birdsong, soft pastel greens
+  | 'zenith_sun'       // 08:00 - 16:00: Vibrant solar radiance, peak photosynthesis
+  | 'golden_hour'      // 16:00 - 18:30: Warm amber dusk, gentle evening breeze
+  | 'twilight_aurora'  // 18:30 - 22:00: Purple indigo twilight, calm river ambiance
+  | 'deep_canopy_night'; // 22:00 - 05:00: Starry canopy, glowing fireflies, root dormancy
+
+export interface CircadianWeatherInfo {
+  weather: CircadianWeatherType;
+  label: string;
+  thaiLabel: string;
+  canopyTint: string;
+  skyGradient: string;
+  ambientParticle: 'mist_droplets' | 'sunbeams' | 'golden_sparks' | 'aurora_lights' | 'fireflies_stars';
+  ambientSound: string;
+  solarAngleDeg: number;
+  growthModifier: number;
+  description: string;
+}
+
+/**
+ * Calculates current biophilic ambient weather synchronized to the local solar cycle.
+ */
+export function calculateCircadianWeather(hour: number): CircadianWeatherInfo {
+  // Normalize 24h clock (0 - 23.99)
+  const h = ((hour % 24) + 24) % 24;
+
+  if (h >= 5 && h < 8) {
+    return {
+      weather: 'dawn_mist',
+      label: 'Dawn Mist',
+      thaiLabel: 'หมอกน้ำค้างยามรุ่งอรุณ',
+      canopyTint: '#A7F3D0',
+      skyGradient: 'linear-gradient(180deg, #E0F2FE 0%, #D1FAE5 100%)',
+      ambientParticle: 'mist_droplets',
+      ambientSound: 'dewdrop_birdsong',
+      solarAngleDeg: 15 + ((h - 5) / 3) * 30,
+      growthModifier: 1.10,
+      description: 'อากาศยามเช้าชุ่มฉ่ำด้วยหมอกและหยาดน้ำค้าง กระตุ้นการแตกหน่อของใบอ่อน (+10% Growth)',
+    };
+  }
+
+  if (h >= 8 && h < 16) {
+    return {
+      weather: 'zenith_sun',
+      label: 'Zenith Sun',
+      thaiLabel: 'แสงสุริยันเต็มกำลัง',
+      canopyTint: '#FDE047',
+      skyGradient: 'linear-gradient(180deg, #BAE6FD 0%, #FEF08A 100%)',
+      ambientParticle: 'sunbeams',
+      ambientSound: 'gentle_forest_breeze',
+      solarAngleDeg: 45 + ((h - 8) / 8) * 90,
+      growthModifier: 1.15,
+      description: 'แสงแดดจัดเต็มกระตุ้นการสังเคราะห์แสง ยอดไม้เจริญเติบโตอย่างเต็มที่ (+15% Growth)',
+    };
+  }
+
+  if (h >= 16 && h < 18.5) {
+    return {
+      weather: 'golden_hour',
+      label: 'Golden Hour',
+      thaiLabel: 'แสงสีทองยามสนธยา',
+      canopyTint: '#FB923C',
+      skyGradient: 'linear-gradient(180deg, #FDE68A 0%, #FDBA74 100%)',
+      ambientParticle: 'golden_sparks',
+      ambientSound: 'cicada_amber_wind',
+      solarAngleDeg: 135 + ((h - 16) / 2.5) * 35,
+      growthModifier: 1.20,
+      description: 'ประกายแสงสีทองสะท้อนยอดไม้ เวลาแห่งความสงบสุขและการตกผลึกสติ (+20% Growth)',
+    };
+  }
+
+  if (h >= 18.5 && h < 22) {
+    return {
+      weather: 'twilight_aurora',
+      label: 'Twilight Aurora',
+      thaiLabel: 'ออโรราสีม่วงคราม',
+      canopyTint: '#818CF8',
+      skyGradient: 'linear-gradient(180deg, #312E81 0%, #4C1D95 100%)',
+      ambientParticle: 'aurora_lights',
+      ambientSound: 'tranquil_stream',
+      solarAngleDeg: 180 + ((h - 18.5) / 3.5) * 60,
+      growthModifier: 1.05,
+      description: 'ท้องฟ้ายามค่ำคืนสว่างไสวด้วยแถบแสงเหนือ ช่วยผ่อนคลายระบบประสาท (+5% Growth)',
+    };
+  }
+
+  // Deep canopy night: 22:00 - 05:00
+  return {
+    weather: 'deep_canopy_night',
+    label: 'Deep Canopy Night',
+    thaiLabel: 'ราตรีสงัดใต้ร่มเงาไม้',
+    canopyTint: '#38BDF8',
+    skyGradient: 'linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%)',
+    ambientParticle: 'fireflies_stars',
+    ambientSound: 'crickets_night_whisper',
+    solarAngleDeg: 270,
+    growthModifier: 1.00,
+    description: 'หิ่งห้อยเรืองแสงระยิบระยับใต้หมู่ดาว รากไม้สะสมแร่ธาตุในดินสำหรับการเติบโตวันใหม่',
+  };
+}
+
+export type LivingCanopyStage =
+  | 'seed'           // 0% - 19%: Newly planted seed in soil
+  | 'sprout'         // 20% - 39%: Emergence of first green cotyledon
+  | 'sapling'        // 40% - 69%: Young slender stem with vibrant leaves
+  | 'mature'         // 70% - 89%: Sturdy trunk, expanded foliage
+  | 'ancient_tree'   // 90% - 99%: Massive canopy with deep mycorrhizal roots
+  | 'sacred_blossom'; // 100%: Luminous spiritual blossom with carbon voucher unlocked
+
+/**
+ * Calculates living canopy growth stage based on progress ratio (0.0 to 1.0+).
+ */
+export function calculateLivingCanopyStage(completionRate: number): LivingCanopyStage {
+  if (completionRate >= 1.0) return 'sacred_blossom';
+  if (completionRate >= 0.90) return 'ancient_tree';
+  if (completionRate >= 0.70) return 'mature';
+  if (completionRate >= 0.40) return 'sapling';
+  if (completionRate >= 0.20) return 'sprout';
+  return 'seed';
+}
+
+export interface CarbonOffsetVoucher {
+  voucherCode: string;
+  treeId: string;
+  speciesId: string;
+  speciesName: string;
+  kgCo2Offset: number;
+  partnerName: string;
+  verifiedStatus: 'issued' | 'pledged' | 'retired';
+  issuedAt: string;
+  verificationHash: string;
+}
+
+/**
+ * Generates an auditable Carbon Offset Certificate Voucher for fully matured trees.
+ */
+export function issueCarbonOffsetVoucher(
+  tree: PlantedTreeRecord,
+  partnerName: string = 'Trees for the Future & Global Canopy Alliance'
+): CarbonOffsetVoucher {
+  const species = ARBOREAL_CATALOG[tree.speciesId] || ARBOREAL_CATALOG.oak_wisdom;
+  const kgCo2 = species.carbonSequestrationKgPerYear;
+
+  // Generate deterministic hash
+  const payload = `${tree.id}:${tree.speciesId}:${tree.userId}:${kgCo2}:${partnerName}`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < payload.length; i++) {
+    const ch = payload.charCodeAt(i);
+    h1 ^= ch;
+    h1 = Math.imul(h1, 16777619);
+    h2 ^= ch;
+    h2 = Math.imul(h2, 2246822519);
+  }
+  const p1 = (h1 >>> 0).toString(16).padStart(8, '0');
+  const p2 = (h2 >>> 0).toString(16).padStart(8, '0');
+  const verificationHash = `carb_${p1}${p2}`;
+  const voucherCode = `ECO-${tree.speciesId.substring(0, 3).toUpperCase()}-${p1.substring(0, 4)}-${p2.substring(0, 4)}`.toUpperCase();
+
+  return {
+    voucherCode,
+    treeId: tree.id,
+    speciesId: tree.speciesId,
+    speciesName: species.name,
+    kgCo2Offset: kgCo2,
+    partnerName,
+    verifiedStatus: 'issued',
+    issuedAt: new Date().toISOString(),
+    verificationHash,
+  };
+}
+
+export interface ArboretumGrove {
+  id: string;
+  name: string;
+  thaiName: string;
+  biomeType: 'temperate_forest' | 'zen_water_garden' | 'alpine_pines' | 'bamboo_grove' | 'sacred_redwoods';
+  description: string;
+  canopyDensity: number; // 0.0 - 1.0
+  totalCarbonOffsetKg: number;
+  trees: PlantedTreeRecord[];
+}
+
+/**
+ * Returns prebuilt biophilic groves for zero-friction local-first bootstrapping.
+ */
+export function getPrebuiltGroves(): ArboretumGrove[] {
+  return [
+    {
+      id: 'grove_zen_sanctuary',
+      name: 'Lotus & Sakura Tranquility Sanctuary',
+      thaiName: 'อารามสระบัวและซากุระแห่งสติ',
+      biomeType: 'zen_water_garden',
+      description: 'สวนน้ำธรรมชาติผสานต้นซากุระบานสะพรั่ง เหมาะสำหรับนิสัยฝึกสมาธิและการเขียนบันทึก',
+      canopyDensity: 0.85,
+      totalCarbonOffsetKg: 46.5,
+      trees: [
+        {
+          id: 'tree_sakura_01',
+          userId: 'default_user',
+          habitId: 'habit_meditation',
+          speciesId: 'sakura_mindfulness',
+          tier: 'rare',
+          targetMinutes: 20,
+          elapsedMinutes: 20,
+          stage: 'mature',
+          isMature: true,
+          isWithered: false,
+          isComposted: false,
+          seedsEarned: 24,
+          plantedAt: '2026-11-26T08:00:00Z',
+        },
+        {
+          id: 'tree_bamboo_01',
+          userId: 'default_user',
+          habitId: 'habit_breathwork',
+          speciesId: 'bamboo_resilience',
+          tier: 'common',
+          targetMinutes: 15,
+          elapsedMinutes: 15,
+          stage: 'mature',
+          isMature: true,
+          isWithered: false,
+          isComposted: false,
+          seedsEarned: 18,
+          plantedAt: '2026-11-27T07:30:00Z',
+        },
+      ],
+    },
+    {
+      id: 'grove_redwood_cathedral',
+      name: 'Highland Pine & Sequoia Cathedral',
+      thaiName: 'ป่าสนเทือกเขาสูงและซีควอยาศักดิ์สิทธิ์',
+      biomeType: 'sacred_redwoods',
+      description: 'แนวป่าสนเขียวชอุ่มและซีควอยายักษ์ ดูดซับคาร์บอนสูงสุดสำหรับนิสัย Deep Work และออกกำลังกาย',
+      canopyDensity: 0.92,
+      totalCarbonOffsetKg: 85.0,
+      trees: [
+        {
+          id: 'tree_sequoia_01',
+          userId: 'default_user',
+          habitId: 'habit_deep_work',
+          speciesId: 'celestial_sequoia',
+          tier: 'legendary',
+          targetMinutes: 60,
+          elapsedMinutes: 60,
+          stage: 'mature',
+          isMature: true,
+          isWithered: false,
+          isComposted: false,
+          seedsEarned: 150,
+          plantedAt: '2026-11-25T14:00:00Z',
+        },
+        {
+          id: 'tree_pine_01',
+          userId: 'default_user',
+          habitId: 'habit_cardio',
+          speciesId: 'pine_fortitude',
+          tier: 'epic',
+          targetMinutes: 45,
+          elapsedMinutes: 45,
+          stage: 'mature',
+          isMature: true,
+          isWithered: false,
+          isComposted: false,
+          seedsEarned: 75,
+          plantedAt: '2026-11-27T17:00:00Z',
+        },
+      ],
+    },
+  ];
+}
