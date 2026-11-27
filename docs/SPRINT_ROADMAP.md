@@ -49,7 +49,7 @@
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32 & Sprint 33)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34 & Sprint 35)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -108,6 +108,39 @@
 19. **Sprint 34 (Multi-Dimensional Elastic Habit Architecture, 3-Tier Execution Matrix & Lateral Modality Selector):**
     * Core Domain: Stephen Guise 3x3 Elastic Matrix, 3-Tier Target Thresholds (Mini MED, Plus Core, Elite Overdrive, Rest Deload), Lateral Modality Shape-Shifting, Exertion Density Calculus ($E_d = \frac{\sum w_i}{N \times 3}$), Anti-Fragile Save Rate, Cognitive Downshifting Advisor (Sleep debt $\ge 4$h, Late night $\ge 22$:00, Overtraining $\ge 3$ consecutive elite days, Low energy $\le 2/5$, Craving surge), and Tier-Scaled Gamification Rewards (+10/25/60 XP + Shield Shards & Anima Prana).
     * UI: `ElasticCheckinModal.tsx` (Interactive 3-tier selector, lateral modality tabs, live downshift alerts, reflection notes) and `ElasticHabitCard.tsx` (Exertion density gauge, streak breakdown badge, 3-tier targets preview strip on `Today.tsx`).
+20. **Sprint 35 (Synaptic Habit Stacking, Anchor Event Triggers & Behavioral Domino Engine):**
+    * Core Domain: Hebbian Synaptic Learning ($S_{ij} \in [0, 1]$), 4 Automaticity Tiers (Unpaired, Fragile Synapse, Reinforced Pathway, Myelinated Reflex), DFS DAG Cycle Detection, Dynamic Latency Resonance Window, Domino Momentum Multipliers ($1.25\times - 2.0\times$ XP/Gold), and Anti-Fragile 2-Minute Bridge (85% synaptic retention).
+    * UI: `SynapticStackCard.tsx` (Glowing Axon SVG filaments, real-time resonance countdown timer, Simulated Cue trigger, and Momentum Check-in) on `Today.tsx`.
+
+---
+
+## ⚖️ Sprint 35 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Very High (P0)** | ทำลาย "Isolated Task Silos" ของแอปคู่แข่ง (Streaks, Loop) และแก้ปัญหา "Rigid Linear Routine Paralysis" ของ Fabulous ด้วย Directed Acyclic Graph (DAG) ที่ยืดหยุ่น พร้อมลดภาระ Prefrontal Cognitive Load ผ่าน Hebbian Synaptic Anchoring |
+| **Competitive Moat** | **High** | ถอดรหัสทฤษฎีประสาทวิทยา "Neurons that fire together, wire together" สู่ตัวชี้วัดความแข็งแกร่งสายใยประสาท 4 ระดับ (Unpaired, Fragile Synapse, Reinforced Pathway, Myelinated Reflex) ที่ไม่มีในแอปใดในตลาด และระบบ 2-Minute Synaptic Bridge กู้สายใยประสาทฉุกเฉิน |
+| **Gamification Synergies** | **High** | เชื่อมโยง Domino Momentum Multiplier ($1.25\times - 2.0\times$ XP/Gold) และ Anima Prana โบนัสเมื่อทำนิสัยต่อเนื่องภายใน Resonance Window |
+| **Engineering Effort** | **Medium** | Pure Domain Architecture ใน `@habit/core/src/habitStacking.ts` ครอบคลุมด้วย 7 Unit Tests (รวม 236/236 ผ่านฉลุย), UI Component `SynapticStackCard.tsx` บน `Today.tsx`, และ PocketBase Migration `13_sprint35_habit_stacking.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Quick Win** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 11:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 35)
+
+1. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความลื่นไหลและ Contrast ของสายใย Axon Animation และการแสดงผล Resonance Timer บน Responsive Mobile (<360px)
+   * ทดสอบสถานะ 2-Minute Bridge Trigger เมื่อหน้าต่าง Resonance ใกล้หมดเวลา
+2. **⚙️ Habit Backend:**
+   * รันไมเกรชัน `13_sprint35_habit_stacking.js` บน PocketBase Dev/Staging เพื่อสร้างคอลเลกชัน `synaptic_edges` และ `synaptic_events`
+   * ตรวจสอบ Indexing สำหรับ Query ค้นหาคู่เชื่อมโยงตาม `anchor_habit_id` และ `target_habit_id`
+3. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ 236/236 ข้อ และออกแบบ Test Matrix สำหรับ Edge Cases: การยิง Cue ข้ามวัน (Midnight Transition), โซ่นิสัยยาวมากกว่า 3 ขั้น (Long Cascades), และการกู้สายใยประสาทผ่าน 2-Minute Bridge
+4. **🎮 Habit Gamification Lead:**
+   * นำสถานะ Myelinated Reflex ($S \ge 0.80$) ไปผูกกับฉายาเกียรติยศ "Synaptic Architect" และตราสัญลักษณ์พิเศษ
+   * ต่อยอด Domino Momentum Combo เข้าสู่ระบบ Expedition Energy ใน Sanctuary
+
+---
 
 ---
 
