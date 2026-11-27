@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 15:15 (BKK / GMT+07:00)  
-> **QA Status:** 263/263 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 16:15 (BKK / GMT+07:00)  
+> **QA Status:** 271/271 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -50,10 +50,11 @@
 | **Sprint 37** | **Cross-Habit Multivariate Correlation, Lagged Causality Inference & Keystone Impact Matrix** (The "Habit Ecology & Keystone Domino Engine" — Exist.io, Gyroscope Pro, Whoop/Oura Tag Impact vs Loop Habit Tracker, Streaks, Everyday, Habitica) | `docs/cross-habit-correlation-keystone-causality-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
 | **Sprint 38** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Shannon Entropy, Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
 | **Sprint 39** | **Atomic Identity Architecture & Evidential Voting Ledger** (Lally 66-Day Logistic Automaticity Curve, WOOP Implementation Intentions & Life-Balance Entropy) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 40** | **Mental Contrasting (WOOP) & Autonomous Neuro-Contingency Execution Engine** (Laplace Efficacy, Shannon Entropy Obstacle Diagnostics & If-Then Pacts) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38 & Sprint 39)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39 & Sprint 40)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -124,6 +125,9 @@
 23. **Sprint 39 (Atomic Identity Architecture & Evidential Voting Ledger):**
     * Core Domain: Dr. Phillippa Lally Logistic Growth Curve ($f(x) = \frac{100}{1 + e^{-0.065(x - 35)}}$), 4-Tier Evidential Voting Ledger (Seedling 0-20, Emerging 21-65, Embodied 66-99, Unshakeable 100+), Portfolio Life-Balance Shannon Entropy, and Gabriele Oettingen's WOOP (Wish, Outcome, Obstacle, Plan) implementation intentions.
     * UI: Identity Engine Board (`IdentityEngineBoard.tsx`) integrated onto `Today.tsx` tab "💎 อัตลักษณ์ (Identities)", 5 Elemental Archetypes (Ignis, Terra, Aqua, Aer, Aether), 66-Day Automaticity Plateau Meter, 1-tap evidence voting, and WOOP mental contrasting modal.
+24. **Sprint 40 (Mental Contrasting WOOP & Neuro-Contingency Engine):**
+    * Core Domain: Mental Contrasting with Implementation Intentions (MCII / WOOP), Bayesian Laplace Smoothed Efficacy Scoring ($\theta = \frac{k+1}{n+2}$), Shannon Entropy Obstacle Vulnerability Diagnostics (5 Psychological Dimensions), Obstacle Resilience Quotient (ORQ 4 Tiers: Vulnerable, Conditioning, Immunized, Unbreakable), and Dynamic Pre-built Psychological Templates.
+    * UI: Autonomous Contingency Dispatcher (`WoopEngineDashboard.tsx`), Interactive Obstacle Conquering Modal (`WoopContingencyModal.tsx`) integrated onto `Today.tsx` tab "⚡ สัญญา WOOP", 1-tap rapid resolution, live friction slider, and real-time obstacle radar cards.
 
 ---
 
