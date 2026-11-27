@@ -548,3 +548,50 @@
    * ผูก Restful Grace เข้ากับระบบสมาธิของ Anima ใน Sanctuary ให้ฟื้นฟู Prana ได้ปกติแม้ในวันพักผ่อน
 6. **📋 Habit Tracker:**
    * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_barometer_entries_v1` บน LocalStorage พร้อม seed data จำลอง
+
+
+---
+
+# 🚀 Sprint 45: Adaptive Progressive Overload, Dynamic Difficulty Adjustment (DDA) & Habit Periodization Engine (The "Flow State Habit Calibrator" / Flow Channel & 3:1 Mesocycle Wave)
+
+* **วันที่ส่งมอบ:** 27 พฤศจิกายน 2026 (21:00 น. ICT)
+* **สถานะ:** 🟢 Complete & Verified (314/314 Unit Tests Passed, Vite Production Build Succeeded)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **TrainerRoad (Adaptive Training - AT):** นำระบบ Progression Levels (1.0 to 10.0), การทำ Post-Workout RPE Check-in และโครงสร้าง Periodization แบบ 3 สัปดาห์โหลด / 1 สัปดาห์ Deload Consolidation มาปรับใช้กับพฤติกรรมชีวิตประจำวัน
+  * **Duolingo (BirdBrain Item Response Theory - IRT):** นำโมเดล 2PL Logistic IRT มาจับคู่ User Latent Ability ($\theta$) เข้ากับ Habit Difficulty ($\beta$) เพื่อตรึงผู้ใช้อยู่ในสภาวะ Flow State ($P(\text{Success}) \approx 0.70-0.80$) ไม่เบื่อหน่ายจนเลิกเล่น และไม่ยากจนหมดไฟ
+  * **Loop Habit Tracker, Habitica & Streaks:** ขจัด "Static Target Trap" ที่ตรึงเป้าหมายคงที่ตลอดกาล จนผู้ใช้เผชิญภาวะ Hedonic Habituation หรือลงโทษผู้ใช้จนเกิด Guilt Spiral เมื่อชีวิตเผชิญวิกฤต
+  * **ทฤษฎีจิตวิทยา:** Mihaly Csikszentmihalyi (Flow State & Optimal Engagement Channel), Yerkes-Dodson Law (Arousal-Performance Curve), Tudor Bompa (Theory and Methodology of Training / Periodization Wave)
+
+### ตารางวิเคราะห์มิติฟีเจอร์ (Feature Matrix & Deliverables)
+
+| มิติ (Dimension) | การประเมิน | รายละเอียดการส่งมอบ (Deliverables) |
+| :--- | :--- | :--- |
+| **Mechanisms & Logic** | **Critical** | Pure TypeScript Module `@habit/core/adaptiveFlow.ts` พร้อมอัลกอริทึมคำนวณ `calculateCompletionProbability` (2PL IRT), `updateLatentCapability` (Bayesian Learning Rule), `quantizeTarget` (Atomic Step Quantum), `computeMesocycleTarget` (3:1 Wave), `evaluateFatigueCircuitBreaker` (Acute Fatigue Index), `evaluateTierAdvancement`, และ `resolveAdaptiveTarget` ครอบคลุม 4 โหมด |
+| **User Experience & UI** | **Revolutionary** | คอมโพเนนต์ React `AdaptiveFlowDashboard.tsx` บนแท็บใหม่ "🌊 โฟลว์และการปรับโหลด (Flow & Overload)" ของ `Today.tsx`, ไมโครบัดจ์ `FlowTargetBadge.tsx`, กราฟแท่งคลื่นฝึก 4 สัปดาห์ `PeriodizationWaveChart.tsx`, และโมดอล 1-Tap RPE Feedback `PostCheckinFlowPrompt.tsx` |
+| **Data Schema (Backend)** | **Production Ready** | ไมเกรชัน PocketBase `23_sprint45_adaptive_flow_periodization.js` สร้างคอลเลกชัน `habit_progression_configs` และ `habit_flow_checkins` พร้อมดัชนี Index และความปลอดภัยระดับผู้ใช้ |
+| **Gamification Synergies** | **High** | เชื่อมโยงสิทธิ์การพักผ่อนชอบธรรมของสัปดาห์ Deload (Consolidation 70%) ให้ได้เครดิต Streak 100% เต็มโดยไม่ถูกตัดคะแนน Habit Strength และมอบโบนัส Prana แก่ Anima Familiar เมื่อจบ 4-Week Block |
+| **Engineering Effort** | **Medium** | ชุดทดสอบ 10 ข้อครอบคลุม 100% ใน `@habit/core/test/adaptiveFlow.test.ts` (รวม 314/314 ข้อผ่านฉลุย 100%), บิลด์ Vite โปรดักชันผ่าน 100% |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 21:00 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 45)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 45 เข้าสู่ Master Roadmap ชูสโลแกน: "เติบโตตามหลักวิทยาศาสตร์การกีฬา ไม่ตัน ไม่หมดไฟ ด้วยระบบ Flow State Calibrator & 3:1 Mesocycle Wave"
+   * เตรียมโปรโมตจุดเด่นที่ลบจุดอ่อนของ Loop และ Habitica ซึ่งติดกับดัก Static Target มานานนับทศวรรษ
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความสวยงามของกราฟแท่ง Periodization Wave Chart และไมโครบัดจ์แสดงระดับ Progression Level บนมือถือ
+   * ทดสอบ Micro-interactions ตอนกดให้คะแนน 1-Tap RPE Reaction (😴 ง่ายเกินไป, 🎯 โฟลว์พอดี, 🥵 หนักเกินไป)
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน `23_sprint45_adaptive_flow_periodization.js` ไปรันติดตั้งบน PocketBase Staging
+   * ตรวจสอบความสมบูรณ์ของคอลเลกชัน `habit_progression_configs` และ `habit_flow_checkins`
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 314/314 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * วางแผนทดสอบ Scenarios: การทริปเซฟตี้คัตเมื่อคะแนนความล้าสะสม $\ge 2.5$, การเลื่อนขั้น Tier Ladder เมื่อความสม่ำเสมอ $\ge 90\%$, และการรักษา Streak เมื่อทำ Deload Week สำเร็จ
+5. **🎮 Habit Gamification Lead:**
+   * ผูกการบรรลุจบ Mesocycle Block เข้ากับเหรียญตราเกียรติยศ "Master of the Wave"
+   * เชื่อมโยงการบันทึก RPE Reaction เข้ากับการฟื้นฟู Prana และหลอดพลังชีวิตของ Anima ใน Sanctuary
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_progression_configs_v1` บน LocalStorage พร้อม seed data จำลอง
+

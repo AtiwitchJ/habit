@@ -42,6 +42,7 @@ import { TemptationEscrowDashboard } from '../components/TemptationEscrowDashboa
 import { AutomaticityGraduationDashboard } from '../components/AutomaticityGraduationDashboard.tsx';
 import { SkillTreeDashboard } from '../components/SkillTreeDashboard.tsx';
 import { BehavioralBarometerDashboard } from '../components/BehavioralBarometerDashboard.tsx';
+import { AdaptiveFlowDashboard } from '../components/AdaptiveFlowDashboard.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -103,7 +104,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -447,6 +448,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'flow' ? 'active' : ''}
+          aria-pressed={view === 'flow'}
+          onClick={() => setView('flow')}
+        >
+          🌊 โฟลว์และการปรับโหลด (Flow & Overload)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -577,6 +586,18 @@ export function Today({
         <BehavioralBarometerDashboard
           habits={displayedHabits}
           today={today}
+        />
+      ) : view === 'flow' ? (
+        <AdaptiveFlowDashboard
+          habits={displayedHabits}
+          today={today}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
         />
       ) : view === 'sanctuary' ? (
         <AnimaSanctuaryCanvas
