@@ -31,6 +31,7 @@ import { Tasks } from '../components/Tasks.tsx';
 import { PlayerHud } from '../components/PlayerHud.tsx';
 import { AnimaSanctuaryCanvas } from '../components/AnimaSanctuaryCanvas.tsx';
 import { RoutineLauncherCard } from '../components/RoutineLauncherCard.tsx';
+import { ElasticHabitCard } from '../components/ElasticHabitCard.tsx';
 import { repo } from '../repo-local.ts';
 
 const FAMILIAR_KEY = 'habit_anima_familiar_v1';
@@ -193,6 +194,23 @@ export function Today({
         return next;
       });
       setRewardMessage(`⚡ พิธีกรรมเสร็จสมบูรณ์! ได้รับ +${awardedXP} Flow XP และบันทึกเช็กอิน ${checkins.length} นิสัยเรียบร้อย!`);
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const handleElasticCheckinSuccess = async (record: { tier: string; achievedValue: number; unit: string; xpAwarded: number; goldAwarded: number; animaPranaAwarded: number }) => {
+    try {
+      setFamiliar((prev) => {
+        const next = {
+          ...prev,
+          prana: Math.min(prev.maxPrana, prev.prana + (record.animaPranaAwarded || 5)),
+        };
+        saveStoredFamiliar(next);
+        return next;
+      });
+      setRewardMessage(`🎯 เช็กอินยืดหยุ่นสำเร็จระดับ ${record.tier.toUpperCase()} (${record.achievedValue} ${record.unit})! ได้รับ +${record.xpAwarded} XP · +${record.goldAwarded} Gold!`);
       await reload();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -531,6 +549,13 @@ export function Today({
           {!viewArchived && offset === 0 && (
             <div style={{ marginBottom: '16px' }}>
               <RoutineLauncherCard onSessionComplete={handleRoutineSessionComplete} />
+            </div>
+          )}
+
+          {/* Elastic Habit 3x3 Matrix Card */}
+          {!viewArchived && offset === 0 && (
+            <div style={{ marginBottom: '16px' }}>
+              <ElasticHabitCard onCheckinSuccess={handleElasticCheckinSuccess} />
             </div>
           )}
 
