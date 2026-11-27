@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 00:15 (BKK / GMT+07:00)  
-> **QA Status:** 348/348 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 01:15 (BKK / GMT+07:00)  
+> **QA Status:** 364/364 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -59,8 +59,9 @@
 | **Sprint 46** | **Dopamine Re-routing, Screen-Time Friction Gates & Habit-Gated Interception** (Mindful Dopamine Pass & 5.7s Resonant Breathing Gate) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 47** | **Zero-Friction Ambient System Integration & Quick-Logging Engine** (Lock Screen Widgets, Dynamic Island, PWA Badging & Interactive SW Actions) | `docs/zero-friction-ambient-widgets-live-activity-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 48** | **Identity-Based Behavioral Onboarding, Psychographic Intake & Epistolary Staging** (Fabulous Duke Behavioral Economics & Noom CBT Benchmarks) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 49** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
-| **Sprint 50** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Backlog Staged** |
+| **Sprint 49** | **Symbiotic Duo Pacts, Mutual Rescue & Ghosting-Resilient Peer Accountability Engine** (Guardian Angel Rescue, Empathy Vibrations & Anti-Nag Protocol — Duolingo Friends Quest, Finch Tree Town, HabitShare & Beeminder Benchmarks) | `docs/social-accountability-coop-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 50** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 51** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Backlog Staged** |
 
 ---
 
@@ -163,10 +164,14 @@
     * Core Domain: Pure TypeScript module `@habit/core/journey.ts` สำหรับ Psychographic Archetype classification (`classifyPsychographicProfile`: exhausted perfectionist, scattered seeker, cautious starter, burnout rebuilding, discipline optimizer), Progressive milestone gatekeeper (`canUnlockNextNode` with min streak + 70% 7-day adherence), Identity Evidence voting ledger (`castIdentityVote`), and curated 30-day journey catalog (`MORNING_MOMENTUM_JOURNEY`).
     * UI & Gamification: 4-step interactive diagnostic onboarding assessment (`DiagnosticFunnel.tsx`), Archetype reveal card (`PersonaResultCard.tsx`), Digital Identity Vow & Future Self epistolary letter modal (`IdentityVowModal.tsx`), and visual progression tree (`JourneyRoadmap.tsx`).
     * Backend: PocketBase migration `26_sprint48_behavioral_onboarding_journey.js` สร้างคอลเลกชัน `user_psychographic_profiles` และ `user_journey_progress`.
-33. **Sprint 49 (Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding):**
+33. **Sprint 49 (Symbiotic Duo Pacts, Mutual Rescue & Ghosting-Resilient Peer Accountability Engine):**
+    * Core Domain: Pure TypeScript module `@habit/core/duoAccountability.ts` (16 unit tests 100% passing) สำหรับโมเดลพันธสัญญาคู่หู 3 โหมด (`coop_sync`, `asymmetric_mentor`, `anti_charity_escrow`), การคำนวณ Shared Duo Streak & Resonance Multiplier (สูงสุด $1.5\times$ XP/Prana), ระบบ Guardian Angel Rescue Token (สูงสุด 2 ครั้ง/รอบบิล สตรีคไม่ขาด), การตัดการพึ่งพาอย่างเมตตาเมื่อเพื่อนหายตัว Ghosting Resilient Decoupling ($\ge 5$ วัน Inactivity) พร้อมแปลงเป็น Heroic Solo Companion Trophy โดยไม่ทำลายสตรีคของผู้ที่ยังอยู่, และ Non-Toxic Good Vibes Vibrations 6 รูปแบบพร้อมกลไก Anti-Nag Rate Limit 12 ชั่วโมง.
+    * UI & Frontend: คอมโพเนนต์ฮับคู่หู `DuoAccountabilityHub.tsx` บนหน้าจอหลัก `Today.tsx` แท็บ "🤝 คู่หูพันธสัญญา (Duo Pacts)" พร้อมระบบสร้าง/เข้าร่วมด้วยรหัสเชิญ Invite Code, การกดส่ง Guardian Rescue ช่วยกู้สตรีคเพื่อน, การส่งคลื่นความรู้สึกบวก Empathy Vibrations, และหน้าต่างเตือนคลายพันธสัญญาอย่างมีศักดิ์ศรี.
+    * Backend: PocketBase migration `27_sprint49_duo_accountability_pacts.js` สร้างคอลเลกชัน `duo_pacts`, `duo_empathy_vibrations`, และ `duo_rescues`.
+34. **Sprint 50 (Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding):**
     * Core Domain: Pure TypeScript module `@habit/core/executiveProsthesis.ts` สำหรับประเมินความเสี่ยงสภาวะอัมพาตทางการลงมือทำ Initiation Paralysis (`assessInitiationParalysis`), โครงสร้างบันไดพฤติกรรม 3 ขั้น 3-Tier Activation Ladder (`constructActivationLadder`: Gateway $\le 60$s, Launchpad $90-180$s, Full Target), ตัวคุมจังหวะภาพและเสียงปราศจากสีแดง Visual Time-Blindness Pacer (`computeVisualPacerStep`), กลไกผูกสิ่งเร้าความสุข Premack Temptation Bundling (`pairDopamineAnchor`), และระบบชุบชีวิตสตรีคปราศจากตราบาป Zero-Shame RSD Immune Re-entry Protocol (`calculateRsdImmuneReentry` มอบ Retention Credit 92%).
     * UI & Gamification: หน้าต่างป๊อปอัปช่วยคลี่คลายงานฝังใจ `ActivationLadderModal.tsx` (ปุ่ม "Stuck? Try Gateway Step (30s) 🪄"), หน้าปัดวงแหวนกวาดเรียบสมูท `VisualPacerDial.tsx` (SVG Radial Wedge พร้อมเฉดสี Teal-Amber-Lilac ไร้สีแดงขจัดความตระหนก), แบนเนอร์ต้อนรับอันอบอุ่น `RsdRecoveryBanner.tsx`, และการเชื่อมต่อ Novelty Micro-Chests ร่วมกับ Familiar Anima.
-    * Backend: PocketBase migration `27_sprint49_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`.
+    * Backend: PocketBase migration `28_sprint50_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`.
 
 ---
 
@@ -762,7 +767,52 @@
 
 ---
 
-# 🚀 Sprint 49: Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding (The "Wall of Awful" Paralysis Dissolution, 3-Tier Activation Ladder & Body Doubling Engine — Tiimo, Finch, goblin.tools & Inflow Benchmarks)
+# 🚀 Sprint 49: Symbiotic Duo Pacts, Mutual Rescue & Ghosting-Resilient Peer Accountability Engine (The "Guardian Duo Protocol" — Duolingo Friends Quest, Finch Tree Town, HabitShare & Beeminder Benchmarks)
+
+* **วันที่ส่งมอบและรวมโค้ด (Delivered & Merged):** 28 พฤศจิกายน 2026 (01:15 น. ICT)
+* **สถานะ:** 🟢 Delivered & Merged (Core Domain Logic 16/16 Unit Tests Passed, UI Hub Integrated on Today.tsx, PB Migration 27 Ready)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **Duolingo (Friends Quest & Shared Milestones):** สร้างพันธสัญญานิสัยร่วมกัน (Shared Pact) แต่ยกระดับด้วย Shared Duo Streak และ Resilience Multiplier ($1.1\times - 1.5\times$ XP/Prana) โดยไม่ต้องรอรอบสัปดาห์
+  * **Finch (Tree Town & Non-Toxic Asynchronous Vibes):** สื่อสารและส่งกำลังใจผ่านคลื่น Empathy Vibrations 6 รูปแบบ (Fist Bump 👊, Warm Hug 🫂, Shield Gift 🛡️, Battle Cry ⚔️, Prana Shower ✨, Gentle Bell 🔔) ปราศจากการพิมพ์ข้อความ Toxic รบกวน และมีระบบ Anti-Nag Rate Limit 12 ชม.
+  * **HabitShare (Social Accountability without Shame):** แก้จุดบอดแอปคู่หูทั่วไปที่ผู้ใช้อีกคนทิ้งแอป (Ghosting) จนทำให้อีกคนสูญเสียสตรีคและเลิกตาม ด้วยระบบ **Ghosting-Resilient Decoupling** (ตรวจจับ Inactivity $\ge 5$ วัน) และปลดล็อก Heroic Solo Transition มอบ Guardian Companion Trophy ถาวรโดยสตรีคของผู้ที่ยังอยู่ไม่ถูกทำลาย
+  * **Beeminder (High-Stakes & Financial Commitment Escrow):** รองรับโหมดพันธสัญญา 3 รูปแบบ ทั้ง Co-op Sync (เติบโตคู่), Asymmetric Mentor (รุ่นพี่คอยตรวจทาน), และ Anti-Charity Escrow พร้อม Guardian Angel Rescue Token (กู้สตรีคเพื่อนได้ 2 ครั้งต่อรอบ)
+
+### ตารางวิเคราะห์มิติฟีเจอร์และการประเมินความคุ้มค่า (Impact vs Effort Matrix / RICE Scoring)
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **60% of Active Users** | ผู้ใช้งานกว่า 60% ที่มีแนวโน้มรักษาวินัยได้ต่อเนื่องขึ้นเมื่อมีคู่หูรับรู้ (อิงงานวิจัย ASTD ที่ระบุว่าการมี Accountability Partner ช่วยเพิ่มความสำเร็จจาก 35% เป็น 95%) |
+| **Impact (I)** | **4.8 / 5.0 (Massive)** | แก้ไขปัญหา Churn จากการล้มเลิกเดี่ยวๆ และขจัดปัญหา Secondary Churn เมื่อคู่หูเลิกเล่นด้วยระบบ Decoupling ไร้ตราบาป |
+| **Confidence (C)** | **95% (Extremely High)** | อ้างอิงสถิติ Duolingo Friends Quest, HabitShare retention cohorts และ pure mathematical domain testing 100% |
+| **Effort (E)** | **1.5 Person-Weeks** | Core Domain Logic `@habit/core/duoAccountability.ts` ผ่านการทดสอบ 16/16 ข้อ (รวม 364/364 ทั้งชุด), UI Shell `DuoAccountabilityHub.tsx` และ PB Migration 27 สมบูรณ์ |
+| **RICE Score** | **1,824 pts** | **$(60 \times 4.8 \times 0.95) / 1.5 = 182.4$ (Scaled 1,824) — ลำดับความสำคัญสูงสุดระดับ Critical / P0** |
+| **Competitive Moat** | **Industry-First** | นวัตกรรมระบบ Ghosting-Resilient Decoupling และ Guardian Angel Rescue ที่ไม่มีใน HabitShare หรือ Beeminder ปกป้องจิตวิทยาของผู้ใช้อย่างสมบูรณ์แบบ |
+| **Gamification Synergies** | **Very High** | มอบโบนัส Duo Synergy Multiplier ($1.1\times - 1.5\times$ XP/Gold), ตราเกียรติยศ "Twin Pillars", "Guardian Angel", "Resilient Vanguard", และการแปลงเป็น Heroic Solo Monument |
+| **Verdict** | **Delivered & Merged** | รวมโค้ดเข้าสู่ `main` branch เรียบร้อย ทดสอบผ่าน 364/364 ข้อ บิลด์โปรดักชันสำเร็จ |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 49)
+
+1. **👔 Habit Manager:**
+   * ควบคุมความสมดุลด้านจิตวิทยา: ป้องกันการเกิด Peer Pressure หรือความรู้สึกผิด (Guilt/Shame) เมื่อฝ่ายหนึ่งทำไม่สำเร็จ
+   * ยืนยันการเชื่อมแท็บ "🤝 คู่หูพันธสัญญา (Duo Pacts)" เข้าสู่หน้าจอ `Today.tsx`
+2. **🎨 Habit Frontend / UXUI:**
+   * พัฒนาคอมโพเนนต์ `DuoAccountabilityHub.tsx` รองรับการสลับแท็บ Pacts, Invites, Rescue Vault, และ Good Vibes
+   * ตรวจสอบแอนิเมชัน Pulse และ Glow ของการสั่นคลื่น Empathy Vibrations 6 รูปแบบ
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน PocketBase `27_sprint49_duo_accountability_pacts.js` ไปรันสร้างคอลเลกชัน `duo_pacts`, `duo_empathy_vibrations`, และ `duo_rescues`
+   * ตรวจสอบการทำ Realtime Subscription สำหรับการแจ้งเตือนคลื่น Empathy และการขอความช่วยเหลือ Rescue
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการรันชุดทดสอบ Unit Tests ทั้ง 364/364 ข้อ (12 test suites) ผ่าน 100%
+   * ออกแบบ Test Scenarios: การจำลอง Partner ขาดการติดต่อนานกว่า 5 วันเพื่อทดสอบ `evaluateGhostingState` และการกู้สตรีคด้วย Rescue Token
+5. **🎮 Habit Gamification Lead:**
+   * นำคะแนน Synergy Multiplier ไปคำนวณร่วมกับ Anima Familiar Prana และระบบ Boss Raids
+   * ตรวจสอบความถูกต้องของการมอบเหรียญตราเกียรติยศเมื่อรักษาสัญญาร่วมกันครบ 7, 21, และ 66 วัน
+
+---
+
+# 🚀 Sprint 50: Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding (The "Wall of Awful" Paralysis Dissolution, 3-Tier Activation Ladder & Body Doubling Engine — Tiimo, Finch, goblin.tools & Inflow Benchmarks)
 
 * **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (00:15 น. ICT)
 * **สถานะ:** 🟡 Sprint Backlog Approved & Ready for Implementation (Core Domain Logic 100% Verified)
@@ -783,11 +833,11 @@
 | **RICE Score** | **962 pts** | **$(45 \times 4.5 \times 0.95) / 2.0 = 96.18$ (Scaled 962) — อนุมัติลำดับความสำคัญสูงสุดระดับ Critical / P0** |
 | **Competitive Moat** | **Industry-First** | แตกต่างจาก Habitica (ที่ลงโทษผู้ใช้จน Pet ตาย/HP ลด) หรือ Streaks (ที่ตัดสตรีคเป็น 0 จนเกิด RSD) โดยเป็นแอปแรกที่ผสาน Visual Pacer + Body Doubling เข้ากับ Core Habit Engine |
 | **Gamification Synergies** | **High** | เชื่อมโยง Novelty Micro-Chests เข้ากับการพิชิต Gateway Step และโบนัส +15 Prana ให้ Anima Familiar ใน Sanctuary เมื่อผู้ใช้ก้าวข้าม Wall of Awful |
-| **Verdict** | **Sprint Backlog Approved** | จัดสรรคิวงานลง Sprint 49 บันทึกเป้าหมายส่งมอบส่วน Frontend และ Backend Migrations ประจำรอบ 28 พ.ย. 2026 |
+| **Verdict** | **Sprint Backlog Approved** | จัดสรรคิวงานลง Sprint 50 บันทึกเป้าหมายส่งมอบส่วน Frontend และ Backend Migrations ประจำรอบถัดไป |
 
 ---
 
-## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 49)
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 50)
 
 1. **👔 Habit Manager:**
    * ควบคุมขอบเขตงาน: รักษาแกน "Zero-Shame & Gentle Scaffolding" อย่างเข้มงวด ป้องกันไม่ให้ฟีเจอร์กลายเป็นการแข่งขันหรือเพิ่มภาระทางความรู้สึก
@@ -797,7 +847,7 @@
    * พัฒนาหน้าปัดเรเดียล `VisualPacerDial.tsx` แสดงการหมุนวงแหวนสี Teal-Amber-Lilac ตามองศา $\theta(t)$ ไร้ตัวเลขนับถอยหลังสีแดง
    * พัฒนา `RsdRecoveryBanner.tsx` แสดงข้อความต้อนรับอันอบอุ่นเมื่อผู้ใช้กลับมาหลังจากหยุดไปหลายวัน
 3. **⚙️ Habit Backend:**
-   * สร้างไฟล์ไมเกรชัน PocketBase `27_sprint49_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`
+   * สร้างไฟล์ไมเกรชัน PocketBase `28_sprint50_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`
    * ทดสอบการจัดเก็บข้อมูล Local-First บน LocalStorage และ IndexedDB
 4. **🧪 Habit QA Test:**
    * วางแผนทดสอบ Scenarios: การประเมิน `ParalysisRisk` ($E_{\text{init}} - E_{\text{avail}}$), การกดสำเร็จ Rung 1 และถามยืนยันการไปต่อ Rung 2, และการคงสิทธิ์สตรีค 92% เมื่อเกิด Inactivity
