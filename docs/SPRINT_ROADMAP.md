@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 16:15 (BKK / GMT+07:00)  
-> **QA Status:** 271/271 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 17:15 (BKK / GMT+07:00)  
+> **QA Status:** 277/277 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -51,10 +51,11 @@
 | **Sprint 38** | **Predictive Relapse Prevention & Compassionate Circuit Breaker** (Temporal Shannon Entropy, Hazard Scoring & "Never Miss Twice" MVA Auto-Drop) | `docs/predictive-relapse-prevention-anomaly-detection-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / QA 🧪 | **Delivered & Merged** |
 | **Sprint 39** | **Atomic Identity Architecture & Evidential Voting Ledger** (Lally 66-Day Logistic Automaticity Curve, WOOP Implementation Intentions & Life-Balance Entropy) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 40** | **Mental Contrasting (WOOP) & Autonomous Neuro-Contingency Execution Engine** (Laplace Efficacy, Shannon Entropy Obstacle Diagnostics & If-Then Pacts) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
+| **Sprint 41** | **Temptation Bundling & Hedonic Escrow Lockbox Engine** (Milkman Dopamine Binding, Hyperbolic Discounting & Half-Life Escrow Decay) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39 & Sprint 40)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40 & Sprint 41)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -128,6 +129,9 @@
 24. **Sprint 40 (Mental Contrasting WOOP & Neuro-Contingency Engine):**
     * Core Domain: Mental Contrasting with Implementation Intentions (MCII / WOOP), Bayesian Laplace Smoothed Efficacy Scoring ($\theta = \frac{k+1}{n+2}$), Shannon Entropy Obstacle Vulnerability Diagnostics (5 Psychological Dimensions), Obstacle Resilience Quotient (ORQ 4 Tiers: Vulnerable, Conditioning, Immunized, Unbreakable), and Dynamic Pre-built Psychological Templates.
     * UI: Autonomous Contingency Dispatcher (`WoopEngineDashboard.tsx`), Interactive Obstacle Conquering Modal (`WoopContingencyModal.tsx`) integrated onto `Today.tsx` tab "⚡ สัญญา WOOP", 1-tap rapid resolution, live friction slider, and real-time obstacle radar cards.
+25. **Sprint 41 (Temptation Bundling & Hedonic Escrow Lockbox Engine):**
+    * Core Domain: Katy Milkman & George Ainslie Temptation Bundling Framework, Hedonic Leverage Ratio ($\text{HLR} = \frac{\text{Hardness}}{\text{Guilt}} \times \text{Urge}$), Willpower Conservation Score (WCS), 24-Hour Exponential Half-Life Escrow Decay ($M_{\text{decay}} = M_0 \cdot 2^{-\Delta t / 24}$), Sensory-Specific Satiation & Anti-Habituation Index, and Craving Intercept Micro-Sprint.
+    * UI: Temptation Escrow Dashboard (`TemptationEscrowDashboard.tsx`) integrated onto `Today.tsx` tab "🎁 มัดรวมรางวัล (Temptation)", concurrent session timer, real-time escrow lockbox redemption, decay warnings, and emergency craving micro-sprint ransoms.
 
 ---
 
@@ -384,3 +388,37 @@
    * นำโบนัส Prana ที่ได้จากการฝ่าฟันอุปสรรคความยากระดับ 4-5 ไปเร่งความเร็วในการสำรวจของ Familiar ใน Sanctuary
 6. **📋 Habit Tracker:**
    * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_woop_plans_v1` และ `habit_woop_records_v1` บน LocalStorage เมื่อผู้ใช้ไม่มีอินเทอร์เน็ต
+
+---
+
+## ⚖️ Sprint 41 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Product Impact** | **Critical (P0)** | กำจัดปัญหา "Hyperbolic Discounting" (สมองเลือกความสุขระยะสั้นมากกว่าเป้าหมายระยะยาว) ด้วยกลไก **Temptation Bundling** อิงงานวิจัยของ Prof. Katy Milkman (Wharton) ที่ผูกกิจกรรมที่ "ควรทำ" (Shoulds) เข้ากับสิ่งที่ "อยากทำ" (Wants) แบบ Escrow Vault |
+| **Competitive Moat** | **Extraordinary** | เหนือกว่า Forest / Opal / One Sec ที่เน้นแค่การบล็อกหน้าจอแบบกดขี่ (Punitive Blocking) ด้วย **Dopamine Escrow Lockbox** (เปลี่ยนความอยากเป็นแรงจูงใจเชิงบวก), มีระบบ **24h Half-Life Decay** ป้องกันการสะสมเวลาดอง, และระบบ **Anti-Habituation Index** ป้องกันความชินชาทางประสาทสัมผัส (Sensory-Specific Satiation) |
+| **Gamification Synergies** | **High** | ทุกนาทีที่ปลดล็อกเวลาบันเทิงจะเชื่อมโยงกับค่า **Willpower Conservation Score (WCS)**, เพิ่มแต้ม Anima Prana ตามอัตราส่วน Hedonic Leverage Ratio (HLR), และมีแอนิเมชันความฟินของ Anima Familiar ขณะเสพรางวัล |
+| **Engineering Effort** | **Medium** | Pure Domain Module `@habit/core/src/temptationBundle.ts` พร้อมชุดทดสอบครอบคลุม 100% (รวม 277/277 ข้อผ่านฉลุย), UI Dashboard `TemptationEscrowDashboard.tsx` บนแท็บ "🎁 มัดรวมรางวัล" ของ `Today.tsx`, และไมเกรชัน PocketBase `19_sprint41_temptation_bundles.js` พร้อมใช้งาน |
+| **Verdict** | **Strategic Breakthrough** | บรรจุเข้า Master Roadmap และรับมอบเข้าสู่สถานะ **Delivered & Merged** ประจำรอบ 27 พ.ย. 2026, 17:15 น. |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 41)
+
+1. **👔 Habit Manager:**
+   * บันทึก Sprint 41 เข้าสู่ Master Roadmap เป็นฟีเจอร์ชูโรงด้าน "Guilt-Free Dopamine Engineering & Temptation Bundling"
+   * ชูตัวเลข Willpower Conservation Score เป็นจุดขายสำหรับการสร้างวินัยแบบไร้แรงต้าน
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบ UX/UI การแสดงผล Escrow Lockbox และแถบเตือนตู้เซฟเสื่อมสลาย (24h Decay Warning Pill)
+   * ทดสอบความลื่นไหลและเสถียรภาพของตัวจับเวลาเซสชันคู่ขนาน (Dual Concurrent Session Timer) บนสมาร์ตโฟน
+3. **⚙️ Habit Backend:**
+   * รันไมเกรชัน `19_sprint41_temptation_bundles.js` บน PocketBase Staging เพื่อเปิดใช้งานคอลเลกชัน `temptation_bundles` และ `escrow_ledgers`
+   * ตรวจสอบ Composite Index `idx_temptation_user_active` และ `idx_escrow_bundle_created` เพื่อความเร็วในการคำนวณยอดนาทีคงเหลือ
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการทดสอบ Unit Tests ทั้ง 277/277 ข้อ (100% pass) และ Vite production build ผ่านฉลุย
+   * ทดสอบ Edge cases: อัตราส่วน HLR เมื่อความยากของนิสัย = 5, การสลายตัวครึ่งชีวิตเมื่อเวลาผ่านไป 24/48 ชม., และการแลกไถ่ถอนเวลาแบบ Partial Redemption
+5. **🎮 Habit Gamification Lead:**
+   * เชื่อมต่อการเบิกใช้ตู้เซฟเวลาเข้ากับแต้ม Prana และแอนิเมชันความพึงพอใจของ Anima ใน Sanctuary
+   * ผูกค่าความสำเร็จ "Dopamine Alchemist" เข้ากับการสะสม Willpower Conservation Score สูงกว่า 500 แต้ม
+6. **📋 Habit Tracker:**
+   * ยืนยันระบบแคช Local-First ออฟไลน์ 100% ของ `habit_temptation_bundles_v1` และ `habit_escrow_ledger_v1` บน LocalStorage เมื่อไร้สัญญาณอินเทอร์เน็ต
