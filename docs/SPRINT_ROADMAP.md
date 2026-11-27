@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 17:15 (BKK / GMT+07:00)  
-> **QA Status:** 277/277 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-27 18:15 (BKK / GMT+07:00)  
+> **QA Status:** 284/284 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -52,10 +52,11 @@
 | **Sprint 39** | **Atomic Identity Architecture & Evidential Voting Ledger** (Lally 66-Day Logistic Automaticity Curve, WOOP Implementation Intentions & Life-Balance Entropy) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 40** | **Mental Contrasting (WOOP) & Autonomous Neuro-Contingency Execution Engine** (Laplace Efficacy, Shannon Entropy Obstacle Diagnostics & If-Then Pacts) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Backend ⚙️ | **Delivered & Merged** |
 | **Sprint 41** | **Temptation Bundling & Hedonic Escrow Lockbox Engine** (Milkman Dopamine Binding, Hyperbolic Discounting & Half-Life Escrow Decay) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 42** | **Asymptotic Habit Automaticity Assessment & Cognitive Bandwidth Graduation Protocol** (Lally UCL Asymptote Curve, SRBAI & Autopilot Hall of Mastery) | `docs/habit-graduation-automaticity-plateau-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40 & Sprint 41)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41 & Sprint 42)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -132,6 +133,9 @@
 25. **Sprint 41 (Temptation Bundling & Hedonic Escrow Lockbox Engine):**
     * Core Domain: Katy Milkman & George Ainslie Temptation Bundling Framework, Hedonic Leverage Ratio ($\text{HLR} = \frac{\text{Hardness}}{\text{Guilt}} \times \text{Urge}$), Willpower Conservation Score (WCS), 24-Hour Exponential Half-Life Escrow Decay ($M_{\text{decay}} = M_0 \cdot 2^{-\Delta t / 24}$), Sensory-Specific Satiation & Anti-Habituation Index, and Craving Intercept Micro-Sprint.
     * UI: Temptation Escrow Dashboard (`TemptationEscrowDashboard.tsx`) integrated onto `Today.tsx` tab "🎁 มัดรวมรางวัล (Temptation)", concurrent session timer, real-time escrow lockbox redemption, decay warnings, and emergency craving micro-sprint ransoms.
+26. **Sprint 42 (Asymptotic Habit Automaticity & Cognitive Bandwidth Graduation Protocol):**
+    * Core Domain: Dr. Phillippa Lally UCL Asymptotic Curve ($y = a - b \cdot e^{-c \cdot t}$), Dr. Benjamin Gardner's Self-Report Behavioral Automaticity Index (SRBAI 4-item psychometrics), Prefrontal Cognitive Bandwidth Slot Allocation (George Miller's 5 Slots Law), Basal Ganglia Autopilot Vault offboarding, Enduring Glyphs with passive Prana yield, and Zero-Relapse 14-day Spot Check Pulses.
+    * UI: Automaticity Graduation Dashboard (`AutomaticityGraduationDashboard.tsx`) on `Today.tsx` tab "🎓 ความชำนาญ (Automaticity)", Prefrontal Cognitive Bandwidth Meter, interactive SRBAI evaluation sliders, Graduation Ceremony celebration modal, and Autopilot Hall of Mastery showcase.
 
 ---
 
