@@ -2,7 +2,7 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-27 22:15 (BKK / GMT+07:00)  
+> **Last Synchronized:** 2026-11-27 22:30 (BKK / GMT+07:00)  
 > **QA Status:** 324/324 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
@@ -57,10 +57,11 @@
 | **Sprint 44** | **Behavioral Barometer, Root-Cause Failure Attribution & Cognitive Reframing Engine** (4-State Barometer, CBT Friction Diagnostics & Restful Grace) | `docs/cbt-socratic-micro-negotiation-elastic-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 45** | **Adaptive Progressive Overload, Dynamic Difficulty Adjustment & Habit Periodization** (Flow State Calibrator & 3:1 Mesocycle Wave) | `docs/adaptive-progressive-overload-flow-periodization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 46** | **Dopamine Re-routing, Screen-Time Friction Gates & Habit-Gated Interception** (Mindful Dopamine Pass & 5.7s Resonant Breathing Gate) | `docs/dopamine-reroute-screen-time-friction-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 47** | **Zero-Friction Ambient System Integration & Quick-Logging Engine** (Lock Screen Widgets, Dynamic Island, PWA Badging & Interactive SW Actions) | `docs/zero-friction-ambient-widgets-live-activity-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Approved** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45 & Sprint 46)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46 & Sprint 47)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -152,6 +153,9 @@
 30. **Sprint 46 (Dopamine Re-routing, Screen-Time Friction Gates & Interception Engine):**
     * Core Domain: 5.7s Resonant Breathing (0.1 Hz) physiological friction gate, Exponential Escalating Delay ($F(n) = \min(60, 5.7 \cdot 1.5^{n-1})$), Circadian vulnerability delta bonus, Premack Behavioral Substitution minting, Cost of Distraction Ledger (hours to books/workouts/deep work units), and 15-25 min active Dopamine Pass bypass verification.
     * UI: Dopamine Pass Dashboard (`DopaminePassDashboard.tsx`) on `Today.tsx` tab "🛡️ โดปามีนชิลด์ (Dopamine Shield)", full-screen fluid SVG breathing ring (`BreathingFrictionOverlay.tsx`), and life telemetry card (`CostOfDistractionWidget.tsx`).
+31. **Sprint 47 (Zero-Friction Ambient System Integration, Dynamic Island & Interactive Lock Screen Widgets):**
+    * Core Domain: Pure TypeScript module `@habit/core/ambientWidget.ts` สำหรับ Shared Widget Payload serialization (< 4KB), zero-latency payload generator, App Badging calculation (`navigator.setAppBadge`), และ optimistic quick-log action processor.
+    * UI & Platform: Ambient Widget Simulator (`AmbientWidgetSimulator.tsx`) บน `Today.tsx`, Lock Screen & Dynamic Island preview HUDs, PWA Badging API integration, และ Service Worker background notification action handlers (`[✓ ทำแล้ว]`, `[+1]`, `[⏰ เลื่อน 15น.]`).
 
 ---
 
