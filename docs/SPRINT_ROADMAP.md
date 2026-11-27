@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 02:15 (BKK / GMT+07:00)  
-> **QA Status:** 373/373 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 03:15 (BKK / GMT+07:00)  
+> **QA Status:** 383/383 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -61,12 +61,13 @@
 | **Sprint 48** | **Identity-Based Behavioral Onboarding, Psychographic Intake & Epistolary Staging** (Fabulous Duke Behavioral Economics & Noom CBT Benchmarks) | `docs/behavioral-onboarding-identity-curriculum-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 49** | **Symbiotic Duo Pacts, Mutual Rescue & Ghosting-Resilient Peer Accountability Engine** (Guardian Angel Rescue, Empathy Vibrations & Anti-Nag Protocol — Duolingo Friends Quest, Finch Tree Town, HabitShare & Beeminder Benchmarks) | `docs/social-accountability-coop-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 50** | **Ambient Passive Telemetry & Zero-Friction Sensor Verification Engine** (Stream Anomaly Screening, Multi-Device Deduplication, Tri-State Verification & FNV-1a Cryptographic Proof Receipts — Streaks, Apple HealthKit, Android Health Connect & Oura/Whoop Benchmarks) | `docs/passive-wearable-health-sync-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
-| **Sprint 51** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
-| **Sprint 52** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Backlog Staged** |
+| **Sprint 51** | **Chrono-Spatial Implementation Intentions & Algorithmic Time-Boxing Engine** (When-and-Where Conditioning, Conflict Collision Resolution, Dynamic Slot Bumping & Anti-Bankruptcy Capacity — Structured, Reclaim.ai, Sunsama & Peter Gollwitzer Benchmarks) | `docs/routine-flow-player-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
+| **Sprint 52** | **Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding** (ADHD Task Paralysis, Body Doubling & Sensory Low-Arousal Mode — Tiimo, Routine & Goblin Tools Benchmarks) | `docs/neurodivergent-executive-function-dopamine-ramp-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Approved** |
+| **Sprint 53** | **Biophilic Habit Arboretum & Living Arboreal Commitment Engine** (Focus Forest, Carbon-Offset Trees & Arbor Metaphor — Forest, Flora & Treecard Benchmarks) | `docs/biophilic-focus-arboretum-arboreal-commitment-re-spec.md` | High / P1 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Backlog Staged** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49 & Sprint 50)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50 & Sprint 51)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -173,10 +174,14 @@
     * Core Domain: Pure TypeScript module `@habit/core/passiveTelemetry.ts` (9 unit tests 100% passing) สำหรับ Biomechanical cadence & physical anomaly screening (clock inversion, impossible rates >33 steps/s, outliers), Multi-device interval overlap deduplication with trust priority ranking (Smartwatch > Chest Strap > Smart Ring > Phone), 4 Metric Archetypes (cumulative, duration, instantaneous threshold, negative ceiling), Bayesian confidence scoring with multi-source corroboration bonus (+0.05), Tri-State Verification Gate (`auto_completed` $\ge 90\%$, `soft_suggestion` 1-tap 70-89% / near-target, `pending` <70%, `violation_warning`), และ Deterministic FNV-1a cryptographic proof hash (`vreceipt_*`) พร้อม edge-only privacy guarantee.
     * UI & Frontend: คอมโพเนนต์ `PassiveTelemetryHub.tsx` บนหน้าจอหลัก `Today.tsx` แท็บ "⚡ เซนเซอร์ (Sensors)" พร้อมระบบจำลอง Telemetry Stream (Apple HealthKit / Health Connect), การแสดงผลสถานะ Tri-State Badge, Glowing Green Ring animation, และบัตรยืนยันแบบ 1-Tap Soft Suggestion.
     * Backend: PocketBase migration `28_sprint50_ambient_passive_telemetry.js` สร้างคอลเลกชัน `telemetry_sources`, `telemetry_samples`, และ `telemetry_verification_receipts`.
-35. **Sprint 51 (Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding):**
+35. **Sprint 51 (Chrono-Spatial Implementation Intentions & Algorithmic Time-Boxing Engine):**
+    * Core Domain: Pure TypeScript module `@habit/core/chronoSlotting.ts` (10 unit tests 100% passing) สำหรับโมเดลเวลาและสถานที่ Chrono-Spatial Intentions (6 Time Windows, 6 Spatial Contexts, 4 Energy Tiers, 3 Slot Flexibility Modes: `fixed_lock`, `elastic_float`, `ambient_gap`), อัลกอริทึมจัดตารางอัตโนมัติ `resolveDayTimelineSchedule`, ระบบตรวจจับและคลี่คลายการชนของปฏิทิน (Collision Resolution & Dynamic Slot Bumping), การบีบอัดเป็นขนาดจิ๋วเมื่อเวลาบีบคั้น `compressSlotToMini` (Sprint 34 Elastic Mini Synergy) เพื่อรักษา Streak, และเกจวัดความจุลดความเสี่ยงตารางแตก Anti-Schedule Bankruptcy Capacity Meter ($U_{\text{sched}} = \frac{T_{\text{commit}} + T_{\text{habit}}}{T_{\text{avail}}}$).
+    * UI & Frontend: คอมโพเนนต์ `ChronoTimelineHub.tsx` บนหน้าจอหลัก `Today.tsx` แท็บ "⏱️ ไทม์ไลน์ (Time-Boxing)" พร้อมการแสดงผลไทม์ไลน์ 24 ชั่วโมงแนวตั้งสไตล์ Structured, เกจวัด Schedule Capacity, แถบจำลองประชุมด่วนแทรก (Ad-hoc Urgent Meeting Stress Test), และปุ่มกดเช็คอินตรงเวลา (+15 Focus Prana ให้สหาย Anima).
+    * Backend: PocketBase migration `29_sprint51_chrono_calendar_slotting.js` สร้างคอลเลกชัน `implementation_intentions`, `calendar_commitments`, และ `timeline_schedules`.
+36. **Sprint 52 (Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding):**
     * Core Domain: Pure TypeScript module `@habit/core/executiveProsthesis.ts` สำหรับประเมินความเสี่ยงสภาวะอัมพาตทางการลงมือทำ Initiation Paralysis (`assessInitiationParalysis`), โครงสร้างบันไดพฤติกรรม 3 ขั้น 3-Tier Activation Ladder (`constructActivationLadder`: Gateway $\le 60$s, Launchpad $90-180$s, Full Target), ตัวคุมจังหวะภาพและเสียงปราศจากสีแดง Visual Time-Blindness Pacer (`computeVisualPacerStep`), กลไกผูกสิ่งเร้าความสุข Premack Temptation Bundling (`pairDopamineAnchor`), และระบบชุบชีวิตสตรีคปราศจากตราบาป Zero-Shame RSD Immune Re-entry Protocol (`calculateRsdImmuneReentry` มอบ Retention Credit 92%).
     * UI & Gamification: หน้าต่างป๊อปอัปช่วยคลี่คลายงานฝังใจ `ActivationLadderModal.tsx` (ปุ่ม "Stuck? Try Gateway Step (30s) 🪄"), หน้าปัดวงแหวนกวาดเรียบสมูท `VisualPacerDial.tsx` (SVG Radial Wedge พร้อมเฉดสี Teal-Amber-Lilac ไร้สีแดงขจัดความตระหนก), แบนเนอร์ต้อนรับอันอบอุ่น `RsdRecoveryBanner.tsx`, และการเชื่อมต่อ Novelty Micro-Chests ร่วมกับ Familiar Anima.
-    * Backend: PocketBase migration `29_sprint51_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`.
+    * Backend: PocketBase migration `30_sprint52_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`.
 
 ---
 
@@ -864,7 +869,54 @@
 
 ---
 
-# 🚀 Sprint 51: Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding (The "Wall of Awful" Paralysis Dissolution, 3-Tier Activation Ladder & Body Doubling Engine — Tiimo, Finch, goblin.tools & Inflow Benchmarks)
+# 🚀 Sprint 51: Chrono-Spatial Implementation Intentions & Algorithmic Time-Boxing Engine (The "When & Where" Algorithmic Time Budgeter — Structured, Reclaim.ai, Sunsama & Peter Gollwitzer Benchmarks)
+
+* **วันที่ส่งมอบและรวมโค้ด (Delivered & Merged):** 28 พฤศจิกายน 2026 (03:15 น. ICT)
+* **สถานะ:** 🟢 Delivered & Merged (Core Domain Logic 10/10 Unit Tests Passed, UI Hub Integrated on Today.tsx, PB Migration 29 Ready)
+* **การอ้างอิงคู่แข่ง (Competitor Benchmark):**
+  * **Structured (Visual 24h Timeline & Haptic Ticking):** ต้นแบบ Visual Vertical Day Planner ที่แปลงนิสัยจากรายการสิ่งที่ต้องทำ (To-Do List) ให้กลายเป็นสล็อตเวลาจริงบนไทม์ไลน์ 24 ชั่วโมง
+  * **Reclaim.ai (Defensive Scheduling & Flexible Floating Slots):** จัดการความยืดหยุ่นของสล็อต 3 ระดับ (`fixed_lock`, `elastic_float`, `ambient_gap`) พร้อมระบบขยับสล็อตอัตโนมัติ (Dynamic Slot Bumping) เมื่อเกิดการชนกันของปฏิทินงาน (Calendar Collision)
+  * **Sunsama & Akiflow (Anti-Schedule-Bankruptcy Capacity Guardrails):** เกจวัดสัดส่วนการใช้เวลาเทียบกับเวลาว่างจริง ($U_{\text{sched}} = \frac{T_{\text{commit}} + T_{\text{habit}}}{T_{\text{avail}}}$) เพื่อส่งสัญญาณเตือนก่อนที่ตารางเวลาจะพังทลาย (Schedule Bankruptcy)
+  * **Dr. Peter Gollwitzer's Implementation Intentions & Sprint 34 Synergy:** ล็อกบริบท "เมื่อไหร่ (Time Window) และ ที่ไหน (Spatial Context)" ช่วยเพิ่มความสำเร็จ 2–3 เท่า และหากเวลาถูกบีบอัดจะปรับลดเป็น Elastic Mini-Dose อัตโนมัติเพื่อรักษา Streak ไว้
+
+### ตารางวิเคราะห์มิติฟีเจอร์และการประเมินความคุ้มค่า (Impact vs Effort Matrix / RICE Scoring)
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **75% of Active Users** | ผู้ใช้งานกว่า 75% ที่ประสบปัญหา "ตารางแตก" จากงานด่วนแทรก หรือการประเมินเวลาว่างสูงเกินจริงจนเกิด Cognitive Overload |
+| **Impact (I)** | **4.8 / 5.0 (Massive)** | เปลี่ยนนิสัยจากการตั้งเป้าหมายลอยๆ สู่การจองสล็อตเวลาบนปฏิทินจริง พร้อมฟังก์ชันบีบอัด Mini-Dose กอบกู้ Streak ได้ 100% |
+| **Confidence (C)** | **95% (Extremely High)** | อ้างอิงผลงานวิจัยจิตวิทยา Implementation Intentions ของ Peter Gollwitzer ร่วมกับการทดสอบ Core Domain Math 10/10 ข้อ |
+| **Effort (E)** | **1.5 Person-Weeks** | Core Domain Logic `@habit/core/chronoSlotting.ts`, คอมโพเนนต์ `ChronoTimelineHub.tsx`, และ PocketBase Migration 29 ส่งมอบเสร็จสมบูรณ์ |
+| **RICE Score** | **2,280 pts** | **$(75 \times 4.8 \times 0.95) / 1.5 = 228.0$ (Scaled 2,280) — ได้รับการอนุมัติลำดับความสำคัญสูงสุดระดับ Critical / P0** |
+| **Competitive Moat** | **Industry-First** | นวัตกรรมผสาน Time-Boxing เข้ากับ Elastic Mini-Dose Compression และพลังงาน Circadian Energy Matching ในแอปเดียว |
+| **Gamification Synergies** | **Very High** | มอบโบนัส +15 Focus Prana ให้สหาย Anima เมื่อเช็คอินตรงเวลา และเหรียญตราเกียรติยศ "Chronos Architect" |
+| **Verdict** | **Delivered & Merged** | รวมโค้ดเข้าสู่ `main` branch เรียบร้อย ทดสอบผ่าน 383/383 ข้อ บิลด์โปรดักชัน Vite Clean |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 51)
+
+1. **👔 Habit Manager:**
+   * บันทึกสถานะ Delivered & Merged เข้าสู่ Master Roadmap พร้อมประกาศความพร้อมของสถาปัตยกรรม Chrono-Spatial Slotting
+   * ผลักดันแท็บ "⏱️ ไทม์ไลน์ (Time-Boxing)" บนหน้าจอหลัก `Today.tsx`
+2. **🎨 Habit Frontend / UXUI:**
+   * ตรวจสอบความลื่นไหลของ Vertical Timeline Bar และความคมชัดของแถบสถานะ Energy Tiers 4 ระดับ
+   * ตรวจสอบแอนิเมชันของ Capacity Gauge Bar เมื่อเปลี่ยนจากสีเขียว (Optimal) เป็นสีส้ม/แดง (Overloaded)
+3. **⚙️ Habit Backend:**
+   * นำไฟล์ไมเกรชัน PocketBase `29_sprint51_chrono_calendar_slotting.js` ไปติดตั้งบน Staging เพื่อสร้างคอลเลกชัน `implementation_intentions`, `calendar_commitments`, และ `timeline_schedules`
+   * ทดสอบระบบ Local Storage แคชสำหรับออฟไลน์ Time-Boxing
+4. **🧪 Habit QA Test:**
+   * ยืนยันผลการรันชุดทดสอบ Unit Tests ทั้ง 383/383 ข้อ (15 test suites) ผ่าน 100%
+   * วางแผน Scenarios: การทดสอบ Dynamic Slot Bumping ต่อเนื่อง 5 สล็อต, การชนกันของ Fixed Lock สองงาน, และการบีบอัด Mini-Dose
+5. **🎮 Habit Gamification Lead:**
+   * เชื่อมโยงการเช็คอินตามกรอบเวลา Time-Box เข้ากับตัวคูณโบนัส XP +10% และ Anima Focus Prana
+   * มอบฉายา "Master of Temporal Harmony" เมื่อปฏิบัติตามแผนได้เกิน 80% ติดต่อกัน 7 วัน
+6. **📋 Habit Tracker:**
+   * ยืนยันการบันทึกสถานะ Check-in เข้าสู่ Daily Habit Log โดยอัตโนมัติเมื่อกดสำเร็จจากหน้าไทม์ไลน์
+
+---
+
+# 🚀 Sprint 52: Neurodivergent Executive Function Support, Micro-Dopamine Ramping & Sensory Scaffolding (The "Wall of Awful" Paralysis Dissolution, 3-Tier Activation Ladder & Body Doubling Engine — Tiimo, Finch, goblin.tools & Inflow Benchmarks)
 
 * **วันที่อนุมัติเข้า Backlog:** 28 พฤศจิกายน 2026 (00:15 น. ICT)
 * **สถานะ:** 🟡 Sprint Backlog Approved & Ready for Implementation (Core Domain Logic 100% Verified)
@@ -885,11 +937,11 @@
 | **RICE Score** | **962 pts** | **$(45 \times 4.5 \times 0.95) / 2.0 = 96.18$ (Scaled 962) — อนุมัติลำดับความสำคัญสูงสุดระดับ Critical / P0** |
 | **Competitive Moat** | **Industry-First** | แตกต่างจาก Habitica (ที่ลงโทษผู้ใช้จน Pet ตาย/HP ลด) หรือ Streaks (ที่ตัดสตรีคเป็น 0 จนเกิด RSD) โดยเป็นแอปแรกที่ผสาน Visual Pacer + Body Doubling เข้ากับ Core Habit Engine |
 | **Gamification Synergies** | **High** | เชื่อมโยง Novelty Micro-Chests เข้ากับการพิชิต Gateway Step และโบนัส +15 Prana ให้ Anima Familiar ใน Sanctuary เมื่อผู้ใช้ก้าวข้าม Wall of Awful |
-| **Verdict** | **Sprint Backlog Approved** | จัดสรรคิวงานลง Sprint 51 บันทึกเป้าหมายส่งมอบส่วน Frontend และ Backend Migrations ประจำรอบถัดไป |
+| **Verdict** | **Sprint Backlog Approved** | จัดสรรคิวงานลง Sprint 52 บันทึกเป้าหมายส่งมอบส่วน Frontend และ Backend Migrations ประจำรอบถัดไป |
 
 ---
 
-## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 51)
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 52)
 
 1. **👔 Habit Manager:**
    * ควบคุมขอบเขตงาน: รักษาแกน "Zero-Shame & Gentle Scaffolding" อย่างเข้มงวด ป้องกันไม่ให้ฟีเจอร์กลายเป็นการแข่งขันหรือเพิ่มภาระทางความรู้สึก
@@ -899,7 +951,7 @@
    * พัฒนาหน้าปัดเรเดียล `VisualPacerDial.tsx` แสดงการหมุนวงแหวนสี Teal-Amber-Lilac ตามองศา $\theta(t)$ ไร้ตัวเลขนับถอยหลังสีแดง
    * พัฒนา `RsdRecoveryBanner.tsx` แสดงข้อความต้อนรับอันอบอุ่นเมื่อผู้ใช้กลับมาหลังจากหยุดไปหลายวัน
 3. **⚙️ Habit Backend:**
-   * สร้างไฟล์ไมเกรชัน PocketBase `29_sprint51_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`
+   * สร้างไฟล์ไมเกรชัน PocketBase `30_sprint52_neurodivergent_executive_prosthesis.js` สร้างคอลเลกชัน `activation_ladders` และ `dopamine_anchors`
    * ทดสอบการจัดเก็บข้อมูล Local-First บน LocalStorage และ IndexedDB
 4. **🧪 Habit QA Test:**
    * วางแผนทดสอบ Scenarios: การประเมิน `ParalysisRisk` ($E_{\text{init}} - E_{\text{avail}}$), การกดสำเร็จ Rung 1 และถามยืนยันการไปต่อ Rung 2, และการคงสิทธิ์สตรีค 92% เมื่อเกิด Inactivity
