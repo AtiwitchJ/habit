@@ -32,6 +32,8 @@ import { PlayerHud } from '../components/PlayerHud.tsx';
 import { AnimaSanctuaryCanvas } from '../components/AnimaSanctuaryCanvas.tsx';
 import { RoutineLauncherCard } from '../components/RoutineLauncherCard.tsx';
 import { ElasticHabitCard } from '../components/ElasticHabitCard.tsx';
+import { SynapticStackCard } from '../components/SynapticStackCard.tsx';
+import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
 const FAMILIAR_KEY = 'habit_anima_familiar_v1';
@@ -215,6 +217,21 @@ export function Today({
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
+  };
+
+  const handleCascadeReward = (res: DominoCascadeResult) => {
+    setRewardMessage(res.feedbackMessage);
+    if (res.bonusAnimaPrana > 0) {
+      setFamiliar((prev) => {
+        const next = {
+          ...prev,
+          prana: Math.min(prev.maxPrana, prev.prana + res.bonusAnimaPrana),
+        };
+        saveStoredFamiliar(next);
+        return next;
+      });
+    }
+    void reload();
   };
 
   const totalXp = rewards.reduce((sum, reward) => sum + reward.xp, 0);
@@ -556,6 +573,13 @@ export function Today({
           {!viewArchived && offset === 0 && (
             <div style={{ marginBottom: '16px' }}>
               <ElasticHabitCard onCheckinSuccess={handleElasticCheckinSuccess} />
+            </div>
+          )}
+
+          {/* Synaptic Habit Stacking & Behavioral Domino Card */}
+          {!viewArchived && offset === 0 && (
+            <div style={{ marginBottom: '16px' }}>
+              <SynapticStackCard onCascadeReward={handleCascadeReward} />
             </div>
           )}
 
