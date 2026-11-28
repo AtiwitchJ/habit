@@ -1360,6 +1360,91 @@ flowchart TD
 6. **📋 Habit Tracker:**
    * เชื่อมโยงระบบตรวจจับการเลื่อนเวลา (Defer Counter) เข้ากับตัวกระตุ้นการสะท้อนคิดอัตโนมัติ
 
+---
+
+# 🚀 Sprint 57: Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger (The "Chrono-Avatar Projection, Hyperbolic Discounting Defusion & Generational Echoes Protocol" — Fabulous Future Vision, Finch Tree Town, Beeminder Long-Term Horizon & Stanford Virtual Human Interaction Lab Benchmarks)
+
+### แผนผังเปรียบเทียบสถาปัตยกรรม (Architecture & Competitive Comparison)
+
+```mermaid
+flowchart TD
+    subgraph Competitor["แอปคู่แข่งดั้งเดิม (Habitica / Streaks / TickTick / Fabulous)"]
+        ColdDaily["วัดผลเฉพาะวันปัจจุบัน t=0 (มองข้ามผลกระทบระยะยาว)"]
+        TemporalMyopia["สายตาสั้นเชิงเวลา (มองตัวตนในอนาคตเป็นคนแปลกหน้า / Stranger Paradox)"]
+        HyperbolicDrop["Hyperbolic Discounting ค่า k พุ่งสูง -> แรงต้านชนะความตั้งใจ -> ล้มเลิก"]
+        ColdDaily --> TemporalMyopia --> HyperbolicDrop
+    end
+
+    subgraph OurEngine["Habit Tracker Sprint 57: Chrono-Avatar & EFT Protocol"]
+        HorizonSelect["4-Tier Temporal Horizons (3 เดือน / 1 ปี / 5 ปี / 10 ปี)"]
+        SensoryVignette["30-Second Multi-Sensory EFT Vignettes (ประสาทสัมผัสทั้งห้า เชื่อมใจกับตัวตนอนาคต)"]
+        DiscountDefusion["Dynamic Discount Defusion Math: k_eff = k_0 * (1 - 0.50 * S_chrono) ลด k ลงสูงสุด 50%"]
+        TimeCapsule["Time-Capsule Epiphany Vault (จดหมาย/ข้อความเข้ารหัส ปลดล็อกตามสตรีคสำคัญ)"]
+        ChronoReward["Chrono-Resonance XP & Anima Transmutation (เพิ่มคุณค่าการลงมือทำในปัจจุบันเป็นเท่าตัว)"]
+        
+        HorizonSelect --> SensoryVignette --> DiscountDefusion --> TimeCapsule --> ChronoReward
+    end
+```
+
+---
+
+### รายละเอียดสเปกทางวิศวกรรม (Engineering Specifications)
+
+1. **Core Domain Model (`@habit/core/src/futureThinking.ts`):**
+   * **Temporal Horizons:** `'3_months'`, `'1_year'`, `'5_years'`, `'10_years'`
+   * **Chrono-Empathy Index ($S_{\text{chrono}} \in [0, 1.0]$):**
+     $$S_{\text{chrono}} = \text{clamp}\left(0.40 \cdot C_{\text{vividness}} + 0.35 \cdot \frac{N_{\text{reflections}}}{10} + 0.25 \cdot (1 - \text{Penalty}_{\text{decay}}), 0, 1.0\right)$$
+   * **Defused Hyperbolic Discount Factor ($k_{\text{eff}}$):**
+     $$k_{\text{eff}} = k_0 \times \left(1.0 - 0.50 \cdot S_{\text{chrono}}\right)$$
+   * **Perceived Utility Multiplier:** ขยายคุณค่าของนิสัยยากๆ ในปัจจุบันขึ้นเป็น $1.0\times - 2.5\times$
+   * **Time-Capsule Milestone Verification:** ตรวจจับสตรีค (30, 90, 365 วัน) เพื่อปลดล็อกแคปซูลกาลเวลา
+
+2. **PocketBase Database Schema (`35_sprint57_episodic_future_thinking.js`):**
+   * **`future_self_vignettes`:**
+     - `user` (relation to users, cascadeDelete)
+     - `horizon` (select: `3_months`, `1_year`, `5_years`, `10_years`)
+     - `title` (text, max 128)
+     - `sensory_narrative` (text, max 1024)
+     - `associated_habits` (json array)
+     - `vividness_rating` (number, 1-10)
+     - `simulation_count` (number, min 0)
+   * **`time_capsules`:**
+     - `user` (relation to users, cascadeDelete)
+     - `habit_id` (text, max 64)
+     - `unlock_streak_target` (number, min 1)
+     - `message_text` (text, max 1024)
+     - `is_unlocked` (bool)
+     - `unlocked_at` (text, max 64)
+
+3. **Frontend UI/UX Hub (`FutureThinkingHub.tsx`):**
+   * **Chrono-Horizon Time Slider:** Interactive scrubber เลื่อนข้ามเวลา 3 เดือน, 1 ปี, 5 ปี, 10 ปี
+   * **Vivid Scenario Projection Card:** ฉายภาพตัวตนในอนาคตในมุมมองบุคคลที่หนึ่ง
+   * **Hyperbolic Discounting Defusion Gauge:** แสดงค่า $k_{\text{eff}}$ ที่ลดลงและพลังใจที่ฟื้นคืนมา
+   * **Time-Capsule Vault:** หีบจดหมายกาลเวลาพร้อมนับถอยหลังสตรีคสู่การปลดล็อก
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 57)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"แอปสร้างนิสัยแรกที่ทลายความเหินห่างระหว่างตัวตนปัจจุบันกับตัวตนในอนาคต (Curing the Stranger-in-the-Mirror Fallacy)"* RICE Score 1,485 คะแนน
+   * ควบคุมความสมดุลระหว่าง Cognitive Load กับความลึกซึ้งของการเชื่อมโยงจิตสำนึก
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบคอมโพเนนต์ `FutureThinkingHub.tsx` ด้วยธีม Chrono/Cosmic (Indigo, Violet, Starlight Gold)
+   * เพิ่มปุ่ม "⏳ มองอนาคต (Future Echo)" บนการ์ดนิสัยเป้าหมายระยะยาวในหน้า Today
+3. **⚙️ Habit Backend:**
+   * จัดทำ Migration PocketBase `35_sprint57_episodic_future_thinking.js` พร้อมตาราง `future_self_vignettes` และ `time_capsules`
+   * ตรวจสอบความปลอดภัยและการเข้ารหัสข้อความแคปซูลกาลเวลา
+4. **🧪 Habit QA Test:**
+   * พัฒนา Unit Tests สำหรับโมเดลคณิตศาสตร์ Hyperbolic Discount Defusion, Chrono-Empathy Score ($S_{\text{chrono}}$), และ Time Capsule Unlock Invariants
+   * ทดสอบ Edge Case: Extreme vividness, Inactive decay, Negative streaks
+5. **🎮 Habit Gamification Lead:**
+   * ผสานค่า Chrono XP เข้ากับระบบ Anima Sanctuary (Sprint 31) เพื่อเป็นสารอาหารวิวัฒนาการขั้นสูงสุด
+   * ออกแบบเหรียญตราเกียรติยศ "Temporal Sovereign", "Chrono-Empath", และ "Architect of Tomorrow"
+6. **📋 Habit Tracker:**
+   * เชื่อมโยงระบบสตรีคหลักเข้ากับเงื่อนไขการปลดล็อก Time-Capsule Vault อย่างแม่นยำ
+
+
 
 
 
