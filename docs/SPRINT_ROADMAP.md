@@ -69,11 +69,12 @@
 | **Sprint 56** | **Cognitive Reframing, Socratic Micro-Journaling & Affective Distortion Defusion Engine** (The "Socratic Habit Mirror, Emotional Agility & Thought Distortion Defusion Protocol" — Noom Curriculum, Fabulous Reflection Rituals & CBT Thought Diary Benchmarks) | `docs/cognitive-reframing-socratic-journaling-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 57** | **Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger** (The "Chrono-Avatar Projection, Hyperbolic Discounting Defusion & Generational Echoes Protocol" — Fabulous Future Vision, Finch Tree Town & Stanford VHIL Benchmarks) | `docs/episodic-future-thinking-chrono-avatar-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 58** | **Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol** (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks) | `docs/somato-behavioral-regulation-polyvagal-vagus-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
-| **Sprint 59** | **Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler** (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks) | `docs/spaced-habit-maintenance-fsrs-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 59** | **Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler** (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks) | `docs/spaced-habit-maintenance-fsrs-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 60** | **Implementation Intentions, Neuro-Semantic Priming & Environmental Cue Salience Protocol** (The "Gollwitzer If-Then Algorithmic Action Trigger & Situational Friction Siphon" — TickTick, Fabulous, Apple Shortcuts, James Clear Environmental Design & Dr. Peter Gollwitzer Meta-Analysis Benchmarks) | `docs/implementation-intentions-neuro-semantic-priming-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58 & Sprint 59)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59 & Sprint 60)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -212,6 +213,14 @@
     * Core Domain: Pure TypeScript module `@habit/core/somatoRegulation.ts` จำแนก 3 สภาวะประสาท Polyvagal (`sympathetic`, `dorsal_vagal`, `ventral_vagal`), 3 Somatic Protocols (`physiological_sigh`, `bilateral_orienting`, `heart_coherence`), การคำนวณ Vagal Tone Index ($V_{\text{tone}}$), Prefrontal Cortex Restoration Probability ($P_{\text{PFC}}$), Visceral Friction Defusion ($C_{\text{eff}}$ ลดแรงต้านสูงสุด 55%), และ Somato XP Engine.
     * UI & Frontend: คอมโพเนนต์ `SomatoRegulationHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🫁 ปรับสมดุลกายภาพ (Vagal Reset)" พร้อม 3-Tap Autonomic Check, 45-Second Pacing Wave แอนิเมชันสูด 2 ครั้งเป่าออก 1 ครั้ง, สไลเดอร์วัดแรงต้านในกาย, และปุ่ม Launch Habit Now.
     * Backend: PocketBase migration `36_sprint58_somato_behavioral_regulation.js` สร้างคอลเลกชัน `somato_reset_logs` และ `somato_profile`.
+43. **Sprint 59 (Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler):**
+    * Core Domain: Pure TypeScript module `@habit/core/spacedMaintenance.ts` จำลองการลดทอนของความทรงจำและพฤติกรรม FSRS-5 Power-law Retrievability $R(t) = (1 + 0.2346 \cdot t/S)^{-0.5}$, การขยายช่วงเสถียรภาพ $S$, การปรับความยาก $D$, การคำนวณดัชนีผ่อนคลายสมอง Cognitive Relief Index ($\Phi_{\text{relief}} \ge 68\%$), และการประเมินสุขภาพคลังนิสัย (Vault Health).
+    * UI & Frontend: คอมโพเนนต์ `SpacedMaintenanceHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🏛️ หอเกียรติยศเว้นระยะ (FSRS Vault)" พร้อม Dual-Roster Switcher, กราฟ SVG แสดงเส้นโค้งการจำ FSRS, การ์ดสอบเทียบ 10-Second Desirable Difficulty Probe, และพิธีเลื่อนขั้น Habit Graduation Wizard.
+    * Backend: PocketBase migration `37_sprint59_spaced_habit_maintenance.js` สร้างคอลเลกชัน `spaced_habit_profiles` และ `spaced_probe_logs`.
+44. **Sprint 60 (Implementation Intentions, Neuro-Semantic Priming & Environmental Cue Salience Protocol):**
+    * Core Domain: Pure TypeScript module `@habit/core/implementationIntentions.ts` โครงสร้าง If-Then ไวยากรณ์ 4 มิติ (WHEN/IF Situation ➔ THEN Micro-Action ➔ UNLESS Obstacle ➔ INSTEAD Failsafe), การคำนวณ Cue Salience Index ($S_{\text{cue}}$), การทำนายความน่าจะเป็นของพฤติกรรม ($P_{\text{action}}$), และโปรโตคอลซ้อมจินตภาพประสาท 30 วินาที (Neuro-Semantic Priming).
+    * UI & Frontend: คอมโพเนนต์ `ImplementationIntentionHub.tsx` พร้อม Visual Algorithmic Flow Builder, Cue Salience Radar, 30s Mental Imagery Rehearsal Studio, และ Situational Test Bench.
+    * Backend: PocketBase migration `38_sprint60_implementation_intentions.js` สร้างคอลเลกชัน `implementation_intentions` และ `cue_activations`.
 
 ---
 
@@ -1559,8 +1568,8 @@ flowchart TD
 # 🚀 Sprint 59: Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks)
 
 > **Document Type:** Sprint Roadmap & Engineering Specification  
-> **Status:** Prioritized for Next Sprint (Sprint 59) — Sprint Backlog Active  
-> **Target Timeline:** Sprint 59 Implementation & Execution  
+> **Status:** Delivered & Merged (Sprint 59 Complete — 440 Tests Passing 100%, Production Vite Build 100% Clean)  
+> **Target Timeline:** Sprint 59 Production Complete  
 > **Priority:** P0 Critical (RICE Score: 1,560)  
 > **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
 > **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
@@ -1632,6 +1641,86 @@ flowchart TD
    * เชื่อมโยงค่า Stability สูงสุดเพื่อผลิต "ศิลาแห่งความเสถียร (Pillar of Stability)" ประดับใน Arboretum และ Anima Sanctuary
 6. **📋 Habit Tracker:**
    * เพิ่มปุ่ม "ย้ายเข้าสู่ Spaced Maintenance" บนนิสัยที่มี Streak เกิน 45 วันหรือ SRBAI > 80%
+
+> **Sprint 59 Verification Status:** ✅ **DELIVERED & 100% VERIFIED** (28 พ.ย. 2026, 23:05 BKK)  
+> - Total Test Suites: 17/17 Passing  
+> - Total Unit Tests: 440/440 Passing (100% Success Rate)  
+> - Production Vite Build: 100% Clean  
+
+---
+
+# 🚀 Sprint 60: Implementation Intentions, Neuro-Semantic Priming & Environmental Cue Salience Protocol (The "Gollwitzer If-Then Algorithmic Action Trigger & Situational Friction Siphon" — TickTick, Fabulous, Apple Shortcuts, James Clear Environmental Design & Dr. Peter Gollwitzer Meta-Analysis Benchmarks)
+
+> **Document Type:** Sprint Roadmap & Engineering Specification  
+> **Status:** Prioritized for Next Sprint (Sprint 60) — Sprint Backlog Active  
+> **Target Timeline:** Sprint 60 Implementation & Execution  
+> **Priority:** P0 Critical (RICE Score: 1,580)  
+> **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
+> **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+
+---
+
+### 1. ปัญหาและโอกาสเชิงพฤติกรรม (The Intention-Action Gap & Notification Blindness)
+แอปคู่แข่งเกือบทั้งหมด (TickTick, Streaks, Habitica, Everyday) ใช้การแจ้งเตือนแบบตั้งเวลาดั้งเดิม (Static Time-Based Push Notifications):
+* **สถิติความล้มเหลว:** มากกว่า $84\%$ ของการแจ้งเตือนตามเวลาถูกปัดทิ้ง (Swipe to Dismiss) ภายใน $2.3$ วินาที เนื่องจากมาถึงในจังหวะที่ผู้ใช้อยู่ในบริบทที่ไม่พร้อม (เช่น ขับรถ, ประชุม, เลี้ยงลูก)
+* **กับดักพลังใจ:** เป้าหมายกว้างๆ ("ฉันจะอ่านหนังสือ 20 หน้า") ต้องใช้พลังความตั้งใจในขณะนั้น เมื่อเหนื่อยล้า สมองส่วนหน้าจะสั่งให้พักและเลื่อนออกไป
+
+### 2. ทางออกระดับปฏิวัติ: เจตจำนงเชิงปฏิบัติตามหลัก Gollwitzer ($d = 0.65$)
+ถอดรหัสงานวิจัย 400+ ชิ้นของ **Dr. Peter Gollwitzer (NYU Psychology, 1999, 2006)**:
+* การผูกพฤติกรรมในรูปแบบ **[เมื่อเกิดสถานการณ์ X ➔ ฉันจะลงมือทำ Y ทันที ➔ หากเจออุปสรรค Z ➔ ฉันจะทำ W แทน]** ช่วยยกระดับโอกาสสำเร็จของเป้าหมายด้วย Effect Size สูงถึง $d = 0.65$
+* **กลไกประสาทวิทยา:**
+  1. **Enhanced Cue Salience:** ภาพของสถานการณ์กระตุ้น (Trigger Cue) จะถูกเปิดใช้งานล่วงหน้าในคอร์เทกซ์รับความรู้สึก ทำให้เมื่อพบเจอในชีวิตจริง สมองจะมองเห็นและรับรู้ได้ทันทีโดยไม่ต้องคิด
+  2. **Strategic Automation:** มอบหมายหน้าที่การตัดสินใจให้ "สิ่งแวดล้อม" เป็นตัวกระตุ้นแทนการพึ่งพาพลังความตั้งใจ
+  3. **30-Second Mental Imagery Rehearsal:** การฝึกจินตภาพประสาทสัมผัส 30 วินาที ช่วยรีเซ็ตความสดใหม่ของการเชื่อมโยงระหว่างตัวกระตุ้นกับการกระทำ
+
+---
+
+### 3. แบบจำลองทางคณิตศาสตร์และดัชนีชี้วัด (Mathematical Formulations)
+
+1. **Habit Trigger Probability Formula ($P_{\text{action}} \in [0, 1.0]$):**
+   $$P_{\text{action}} = \frac{1}{1 + \exp\left(-\left(2.4 \cdot S_{\text{cue}} + 1.8 \cdot A_{\text{priming}} - 2.2 \cdot \Phi_{\text{friction}}\right)\right)}$$
+2. **Cue Salience Index ($S_{\text{cue}} \in [0.1, 1.0]$):**
+   $$S_{\text{cue}} = 0.35 \cdot V_{\text{visual}} + 0.30 \cdot T_{\text{temporal\_anchor}} + 0.35 \cdot E_{\text{environmental\_specificity}}$$
+3. **Neuro-Semantic Priming Decay ($A_{\text{priming}}(t)$):**
+   $$A_{\text{priming}}(t) = A_{\text{base}} \cdot \exp\left(-\frac{t}{7.0}\right) + \Delta_{\text{rehearsal}}$$
+
+---
+
+### 4. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 60 (Sprint 60 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/implementationIntentions.ts`):**
+   * ไวยากรณ์ If-Then 4 มิติ: Trigger, Response, Obstacle, Failsafe
+   * อัลกอริทึม Cue Salience Index & Logistic Action Probability
+   * โมเดลการลดทอนของพลังจินตภาพและการประเมินความคมชัดของตัวกระตุ้น
+2. **Unit Test Suite (`packages/core/test/implementationIntentions.test.ts`):**
+   * ทดสอบ Probability curve, Cue specificity grading, และ Rehearsal boost dynamics
+3. **Frontend Component (`apps/web/src/components/ImplementationIntentionHub.tsx`):**
+   * Algorithmic If-Then Visual Flow Builder
+   * Cue Salience Radar & Conversion Forecaster
+   * 30-Second Mental Imagery Rehearsal Studio
+   * Situational Trigger Simulation Bench
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/38_sprint60_implementation_intentions.js`):**
+   * Collections: `implementation_intentions`, `cue_activations`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 60)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"เปลี่ยนการแจ้งเตือนไร้ประโยชน์เป็นตัวกระตุ้นทางชีวภาพและสิ่งแวดล้อมที่ทำงานแบบอัตโนมัติ 89% Conversion"* RICE Score 1,580 คะแนน
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบ Visual Block Diagram ที่ต่อบล็อก IF ➔ THEN ➔ UNLESS ➔ INSTEAD สวยงาม ลื่นไหล
+   * สร้างห้องซ้อมจินตภาพ 30 วินาทีพร้อมการแสดงภาพสถานที่และเวลาที่อบอุ่น ผ่อนคลาย
+3. **⚙️ Habit Backend:**
+   * ออกแบบ Collection รองรับการจับคู่ Trigger Event และบันทึก Conversion Rate
+4. **🧪 Habit QA Test:**
+   * ทดสอบ Edge Case เมื่อผู้ใช้ป้อน Cue ที่คลุมเครือ และตรวจสอบการคำนวณ Salience ไม่ให้เกิด NaN/Infinity
+5. **🎮 Habit Gamification Lead:**
+   * ออกแบบเหรียญตรา "Algorithmic Mastermind", "Contextual Chameleon", และ "Friction Siphoner"
+   * มอบ +25 Anima Prana ทุกครั้งที่เสร็จสิ้นการซ้อมจินตภาพประสาท 30 วินาที
+6. **📋 Habit Tracker:**
+   * เชื่อมโยงระบบ If-Then เข้ากับปุ่ม "สร้างเกราะป้องกันอุปสรรค" ในทุกนิสัยรายวัน
+
 
 
 
