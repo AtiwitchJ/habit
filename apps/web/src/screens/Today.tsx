@@ -52,6 +52,7 @@ import { ChronoTimelineHub } from '../components/ChronoTimelineHub.tsx';
 import { ExecutiveProsthesisHub } from '../components/ExecutiveProsthesisHub.tsx';
 import { ArboretumLivingForestHub } from '../components/ArboretumLivingForestHub.tsx';
 import { HabitStackingDagHub } from '../components/HabitStackingDagHub.tsx';
+import { AutonomicStrainGovernorHub } from '../components/AutonomicStrainGovernorHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -113,7 +114,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -537,6 +538,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'autonomic_governor' ? 'active' : ''}
+          aria-pressed={view === 'autonomic_governor'}
+          onClick={() => setView('autonomic_governor')}
+        >
+          🫀 คุมสเตรน & ชีวภาพ (Governor)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -800,6 +809,23 @@ export function Today({
             const h = habits.find((item) => item.id === habitId) || habits[0];
             if (h) {
               run(() => rewardedCheckIn(h, `DAG Domino: ${habitName}`, 1));
+            }
+          }}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+        />
+      ) : view === 'autonomic_governor' ? (
+        <AutonomicStrainGovernorHub
+          userPrana={familiar.prana}
+          onCheckInHabit={(habitId, habitName, targetDisplay) => {
+            const h = habits.find((item) => item.id === habitId) || habits[0];
+            if (h) {
+              run(() => rewardedCheckIn(h, `Restorative Sanctuary: ${habitName} (${targetDisplay})`, 1));
             }
           }}
           onAwardPrana={(amount) => {
