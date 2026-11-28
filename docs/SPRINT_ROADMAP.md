@@ -70,7 +70,7 @@
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54 & Sprint 55)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55 & Sprint 56)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -197,6 +197,10 @@
     * Core Domain: Pure TypeScript module `@habit/core/autonomicGovernor.ts` (8 unit tests, 404/404 100% passing) พร้อมฟังก์ชันคำนวณ Z-score เทียบค่าเฉลี่ย 14 วัน, การประเมิน Recovery Score (0-100) และ 3-Tier Recovery Bands (Optimal Flow, Standard Baseline, Restorative Sanctuary), ระบบ Dynamic Elastic Throttle แปลงนิสัยภาระสูงเป็น Restorative Micro-Actions, และระบบออกบันทึก Biological Shield Log แบบป้องกันการแก้ไขด้วย Cryptographic Hash.
     * UI & Frontend: คอมโพเนนต์ `AutonomicStrainGovernorHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🫀 คุมสเตรน & ชีวภาพ (Governor)" พร้อมหน้าปัด Recovery Ring SVG Gauge, แผงสลับสถานะจำลอง (Peak Flow, Normal Day, Acute Fatigue/Fever, 1-Tap Manual Vitality), แบนเนอร์ Zero-Guilt Biological Shield, และปุ่มบันทึกเช็กอินเพื่อการฟื้นฟู.
     * Backend: PocketBase migration `33_sprint55_autonomic_strain_governor.js` สร้างคอลเลกชัน `biometric_daily_readings`, `habit_throttles`, และ `biological_shield_logs`.
+40. **Sprint 56 (Cognitive Reframing, Socratic Micro-Journaling & Affective Distortion Defusion Engine):**
+    * Core Domain: Pure TypeScript module `@habit/core/cognitiveReframing.ts` ออกแบบระบบจำแนก 5 Cognitive Distortions (All-or-Nothing, Catastrophizing, Emotional Reasoning, Should Statements, Discounting Positives), การคำนวณ Habit Resistance Index ($R_{\text{cog}}$), การสร้างชุดคำถามท้าทายแบบโสเครตีส (Socratic Reframing Prompts), ตัวคำนวณ Self-Efficacy Boost ($\Delta\text{SE}$), และการแปลงการเอาชนะอารมณ์ต้านทานเป็น Wisdom XP (+35 XP) และ Anima Epiphany Progress.
+    * UI & Frontend: คอมโพเนนต์ `CognitiveReframingHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🧠 ปรับมุมมอง & สลายความคิดต้าน (Reframing)" และ Modal ตรวจจับความต้านทาน (Resistance Interceptor) เมื่อผู้ใช้เลื่อนเวลาหรือข้ามการทำนิสัย พร้อม Socratic Dial 1-tap, Live Restructuring Assistant, และ 45-Second Micro-Action Launcher.
+    * Backend: PocketBase migration `34_sprint56_cognitive_reframing.js` สร้างคอลเลกชัน `cognitive_reflections` รองรับการบันทึกแบบ End-to-End Encrypted และเชื่อมโยงประวัติความคิดเข้ากับนิสัย.
 
 ---
 
@@ -1275,6 +1279,86 @@ flowchart TD
    * มอบ Prana ฟื้นฟูพิเศษให้แก่ Anima เมื่อผู้ใช้ปฏิบัติตามคำแนะนำของร่างกาย
 6. **📋 Habit Tracker:**
    * ผสาน Recovery Band เข้ากับหน้า Today เพื่อแสดงคำแนะนำปรับระดับนิสัยในตอนเช้าของทุกวัน
+
+---
+
+# 🚀 Sprint 56: Cognitive Reframing, Socratic Micro-Journaling & Affective Distortion Defusion Engine (The "Socratic Habit Mirror, Emotional Agility & Thought Distortion Defusion Protocol" — Noom Curriculum, Fabulous Reflection Rituals & CBT Thought Diary Benchmarks)
+
+### แผนผังเปรียบเทียบสถาปัตยกรรม (Architecture & Competitive Comparison)
+
+```mermaid
+flowchart TD
+    subgraph Competitor["แอปคู่แข่งดั้งเดิม (TickTick / Habitica / Streaks)"]
+        ColdList["รายการนิสัยแข็งทื่อ (มองข้ามมิติทางอารมณ์)"]
+        EmotionalAvoidance["เกิดความต้านทานทางอารมณ์ / ความคิดผิดรูป (Cognitive Distortions)"]
+        ShameAbandon["กากบาทแดง ❌ / โดนหัก HP -> เกิด Shame Spiral และเลิกใช้"]
+        ColdList --> EmotionalAvoidance --> ShameAbandon
+    end
+
+    subgraph OurEngine["Habit Tracker Sprint 56: Socratic Reframing & Thought Defusion"]
+        ResistanceDetect["ตรวจจับพฤติกรรมต้านทาน (เลื่อนเวลา >= 2 ครั้ง / ค้างหลัง 20:00 / กด Feeling Resistant)"]
+        FastClassifier["1-Tap 5-Distortion Fast Classifier (All-or-Nothing / Catastrophizing / Should...)"]
+        
+        SocraticPrompt["Socratic Cognitive Restructuring (ตั้งคำถามทวนความจริงใน 45 วินาที)"]
+        MicroActionLauncher["Restorative Micro-Action Launcher (ปรับขนาดนิสัยเหลือ 2 นาทีทันที)"]
+        WisdomReward["+35 Wisdom XP & Anima Epiphany Progress (เปลี่ยนการผัดวันประกันพรุ่งเป็นภูมิปัญญา)"]
+        
+        ResistanceDetect --> FastClassifier --> SocraticPrompt --> MicroActionLauncher --> WisdomReward
+    end
+```
+
+---
+
+### รายละเอียดสเปกทางวิศวกรรม (Engineering Specifications)
+
+1. **Core Domain Model (`@habit/core/src/cognitiveReframing.ts`):**
+   * **Cognitive Distortions Enum:** `'all_or_nothing'`, `'catastrophizing'`, `'emotional_reasoning'`, `'should_statement'`, `'discounting_positive'`
+   * **Habit Resistance Index ($R_{\text{cog}}$):**
+     $$R_{\text{cog}}(H) = \text{clamp}\left(0.35 \cdot \frac{N_{\text{defer}}}{3} + 0.40 \cdot I_{\text{strain}}(H) + 0.25 \cdot (1 - \text{Score}_{\text{ans}}), 0, 1.0\right)$$
+   * **Socratic Prompt Generator:** แมป Distortion เข้ากับคำถามทวนความคิดและทางเลือก Micro-Action อัตโนมัติ
+   * **Self-Efficacy Boost ($\Delta\text{SE}$):**
+     $$\Delta \text{SE} = \omega_{\text{distortion}} \times \left(1.0 + 0.5 \cdot \text{Depth}_{\text{reframe}}\right)$$
+   * **Wisdom XP Engine:** มอบรางวัล +35 XP เมื่อผู้ใช้ทำกระบวนการ Reframing สำเร็จ
+
+2. **PocketBase Schema (`34_sprint56_cognitive_reframing.js`):**
+   * คอลเลกชัน `cognitive_reflections`:
+     - `user` (relation to users, cascadeDelete)
+     - `habit_id` (text, max 64)
+     - `distortion_type` (select: `all_or_nothing`, `catastrophizing`, `emotional_reasoning`, `should_statement`, `discounting_positive`)
+     - `automatic_thought` (text, max 512)
+     - `reframed_thought` (text, max 512)
+     - `chosen_micro_action` (text, max 256)
+     - `wisdom_xp` (number)
+   * ดัชนี: `idx_reflections_user_habit ON cognitive_reflections (user, habit_id)`
+
+3. **Frontend UI/UX Hub (`CognitiveReframingHub.tsx`):**
+   * หน้าปัด Socratic Cognitive Dial เลือกความคิดอัตโนมัติได้ใน 1 สัมผัส
+   * Live Reframing Assistant ให้ทางเลือกปรับเปลี่ยนมุมมองแบบวิทยาศาสตร์พฤติกรรม
+   * ตัวเรียกใช้ Micro-Action ใน 45 วินาที สลายความรู้สึกหมดพลัง
+   * ผสานเข้ากับ Modal เช็กอินและหน้าหลัก `Today.tsx`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 56)
+
+1. **👔 Habit Manager:**
+   * สื่อสารแก่นคุณค่า: *"แอปสร้างนิสัยแอปแรกที่รับฟังและช่วยโอบอุ้มอารมณ์ต้านทานของผู้ใช้ แทนการลงโทษอย่างไร้หัวใจ"* ตาม RICE 1,462 คะแนน
+   * ควบคุมการส่งมอบให้ลื่นไหลและไร้แรงเสียดทาน (Zero-Friction 45s Protocol)
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบคอมโพเนนต์ `CognitiveReframingHub.tsx` และ Reflection Modal ที่ปลอบประโลมจิตใจ
+   * ป้าย "🧠 ปรับมุมมอง (Reframe)" บนการ์ดนิสัยที่มีการเลื่อนเวลาในหน้า Today
+3. **⚙️ Habit Backend:**
+   * ออกแบบและทดสอบไฟล์ไมเกรชัน PocketBase `34_sprint56_cognitive_reframing.js`
+   * การจัดเก็บข้อมูลความรู้สึกและบันทึกความคิดแบบ Local-First พร้อมความปลอดภัยสูงสุด
+4. **🧪 Habit QA Test:**
+   * ออกแบบ Unit Tests ครอบคลุมการจัดกลุ่ม Distortion, การคำนวณ $R_{\text{cog}}$, และการคำนวณ Wisdom XP
+   * ตรวจสอบความถูกต้องของการป้อนข้อความอิสระ (Unicode, Emojis, Empty Input Protection)
+5. **🎮 Habit Gamification Lead:**
+   * ออกแบบหมวดทักษะ "Wisdom & Epiphany" ใน Anima System
+   * ออกแบบเหรียญรางวัลพิเศษ "Master of the Socratic Mirror" และ "Emotional Agility Vanguard"
+6. **📋 Habit Tracker:**
+   * เชื่อมโยงระบบตรวจจับการเลื่อนเวลา (Defer Counter) เข้ากับตัวกระตุ้นการสะท้อนคิดอัตโนมัติ
+
 
 
 
