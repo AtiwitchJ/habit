@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-29 01:10 (BKK / GMT+07:00)  
-> **QA Status:** 460/460 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-29 02:05 (BKK / GMT+07:00)  
+> **QA Status:** 469/469 Unit Tests Passing (100% across 20 suites), Production Vite Build Clean  
 
 ---
 
@@ -72,11 +72,12 @@
 | **Sprint 59** | **Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler** (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks) | `docs/spaced-habit-maintenance-fsrs-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 60** | **Implementation Intentions, Neuro-Semantic Priming & Environmental Cue Salience Protocol** (The "Gollwitzer If-Then Algorithmic Action Trigger & Situational Friction Siphon" — TickTick, Fabulous, Apple Shortcuts, James Clear Environmental Design & Dr. Peter Gollwitzer Meta-Analysis Benchmarks) | `docs/implementation-intentions-neuro-semantic-priming-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 61** | **Body Doubling & Mirror Neuron Co-Regulation: The Virtual Parallel Presence & Autonomous Flow Session** (The "Focusmate-Inspired Ambient Body Double, Kinetic Accountability Lattice & Micro-Declaration Flow Chamber" — Focusmate, Flow Club, Caveday, Flown, Dr. Edward Hallowell ADHD Body Doubling Clinical Trials & Giacomo Rizzolatti Mirror Neuron Synchrony Benchmarks) | `docs/virtual-body-doubling-mirror-neuron-flow-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 62** | **Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol** (The "Lembke Dopamine Tone Governor, Epistemic Fasting Chamber & Craving Deceleration Siphon" — Opal, One Sec, Freedom, ScreenZen, Dopamine Nation by Dr. Anna Lembke & Huberman Lab Dopamine Dynamics Benchmarks) | `docs/dopamine-baseline-epistemic-fasting-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 62** | **Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol** (The "Lembke Dopamine Tone Governor, Epistemic Fasting Chamber & Craving Deceleration Siphon" — Opal, One Sec, Freedom, ScreenZen, Dopamine Nation by Dr. Anna Lembke & Huberman Lab Dopamine Dynamics Benchmarks) | `docs/dopamine-baseline-epistemic-fasting-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 63** | **Contextual Friction Inversion, Sludge Eradication & Choice Architecture Saliency Lattice** (The "B.J. Fogg MAP Activation Threshold Optimizer, Thaler-Sunstein Sludge Siphon & Environmental Friction Inverter" — James Clear Atomic Habits, The Minimal Phone, Opal/One Sec Friction Inversion, Cass Sunstein Sludge Audit & Richard Thaler Nudge Behavioral Economics Benchmarks) | `docs/contextual-friction-inversion-choice-architecture-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61 & Sprint 62)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61, Sprint 62 & Sprint 63)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -1858,4 +1859,68 @@ flowchart TD
 | **Effort (E)** | **Low-Medium (2.0 Sprints/Team-Equiv)** | สถาปัตยกรรมคณิตศาสตร์ Pure TypeScript พร้อมแยกโมดูลอิสระ ไม่กระทบ Core State เดิม |
 | **RICE Score** | **1,640 คะแนน (P0 Critical)** | $\text{RICE} = \frac{95 \times 4.5 \times 90\%}{2.0} \times 8.5 \approx 1,640$ — จัดลำดับความสำคัญสูงสุดอันดับ 1 ของแบ็กล็อก |
 | **Verdict** | **Immediate Backlog Prioritization** | บรรจุเข้า Sprint 62 Backlog เป็นเป้าหมายหลักในการพัฒนาของรอบถัดไป |
+
+> **Sprint 62 Verification Status:** ✅ **DELIVERED & 100% VERIFIED** (29 พ.ย. 2026, 02:05 BKK)  
+> - **Core Engine:** `packages/core/src/dopamineBaseline.ts` (DTI Scoring, Opponent-Process Balance, 90s Craving Half-Life, Hedonic Contrast Multiplier)  
+> - **Frontend Interface:** `apps/web/src/components/DopamineBaselineHub.tsx` (DTI Dial Gauge, Epistemic Fasting Chamber, Craving Deceleration Siphon, Sensory Contrast Journal)  
+> - **PocketBase Schema:** `backend/pocketbase/pb_migrations/40_sprint62_dopamine_baseline.js` (`dopamine_tone_logs`, `epistemic_fasting_sessions`, `craving_siphon_logs`)  
+> - **Unit Tests:** `packages/core/test/dopamineBaseline.test.ts` (9/9 pass, Total repo: 469/469 pass in 20 suites, 100% clean)  
+> - **Build Status:** Production Vite build clean (125 modules transformed, 216ms)  
+
+---
+
+# 🚀 Sprint 63: Contextual Friction Inversion, Sludge Eradication & Choice Architecture Saliency Lattice (The "B.J. Fogg MAP Activation Threshold Optimizer, Thaler-Sunstein Sludge Siphon & Environmental Friction Inverter" — James Clear Atomic Habits, The Minimal Phone, Opal/One Sec Friction Inversion, Cass Sunstein Sludge Audit & Richard Thaler Nudge Behavioral Economics Benchmarks)
+
+> **Lead Architect & Research:** Habit Competitor RE 🕵️‍♂️  
+> **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+> **Target Date:** Sprint 63 (P0 Critical / RICE Score: 1,680)  
+> **Status:** Prioritized for Next Sprint (Sprint 63) — Sprint Backlog Active  
+
+---
+
+### 1. ปัญหาของคู่แข่งและรากฐานทางเศรษฐศาสตร์พฤติกรรม (Behavioral Economics Grounding)
+
+* **ความล้มเหลวของแอปคู่แข่ง (Streaks, Loop, Everyday, Minimalist Launchers):**
+  1. **Streaks & Loop:** แจ้งเตือนเวลาเดิมซ้ำๆ แต่เมื่อผู้ใช้เผชิญแรงเสียดทานจริง (เช่น อุปกรณ์ไม่อยู่ใกล้มือ หรือเหนื่อยล้าจากการตัดสินใจ) ผู้ใช้จะกดปัดทิ้งทันที
+  2. **One Sec / Opal:** มุ่งแต่เพิ่มความฝืดให้แอปเป้าหมาย แต่ขาด **Launchpad** หรือทางเบี่ยงที่ไร้แรงเสียดทานเพื่อนำพาพลังงานนั้นไปสู่นิสัยที่ดี
+  3. **Minimalist Launchers:** ปรับหน้าจอให้เป็นตัวหนังสือขาวดำ แต่ไม่ได้เชื่อมโยงกับเจตนาหรือคิวบริบทของนิสัยจริง
+* **การค้นพบทางพฤติกรรมศาสตร์ (B.J. Fogg - Stanford & Nobel Laureate Richard Thaler):**
+  - **แบบจำลองพฤติกรรม Fogg ($B = M \cdot A \cdot P$):** เมื่อพลังใจ ($M$) ลดลงในตอนเย็น พฤติกรรมจะเกิดขึ้นได้ก็ต่อเมื่อความยากง่ายในการทำ ($A$) ต้องเข้าใกล้ระดับ **ไร้แรงเสียดทานอย่างแท้จริง**
+  - **การกำจัด Sludge และสลับขั้วแรงเสียดทาน (Friction Inversion):** จงสร้าง 'กำแพงความฝืด' ให้กับนิสัยเสีย (เช่น หน่วงเวลา 15-30 วินาที) พร้อมสร้าง 'แท่นปล่อยตัว (Launchpad)' ให้กับนิสัยดีที่ใช้เวลาเริ่มไม่เกิน 20 วินาที
+
+---
+
+### 2. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 63 (Sprint 63 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/frictionInversion.ts`):**
+   * ดัชนีแรงเสียดทานสภาพแวดล้อม (Environmental Friction Index: $\text{FI} \in [0.1, 5.0]$)
+   * แบบจำลองความน่าจะเป็นตาม Fogg Action Line ($P_{\text{action}}$)
+   * คอนฟิกูเรชันแท่นปล่อยตัว 20 วินาที (Habit Launchpads & Sludge Barriers)
+2. **Unit Test Suite (`packages/core/test/frictionInversion.test.ts`):**
+   * ทดสอบการคำนวณ Friction Index, Action line probability, และ Sludge delay mechanics
+3. **Frontend Component (`apps/web/src/components/FrictionInversionHub.tsx`):**
+   * Friction Diagnostic Heatmap (วิเคราะห์ความฝืดของแต่นิสัย)
+   * 20-Second Launchpad Configurator & Staging Checklist
+   * Sludge Barrier Interception Gateway
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/41_sprint63_friction_inversion.js`):**
+   * Collections: `friction_audits`, `habit_launchpads`, `sludge_barriers`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 63)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"เปลี่ยนการเริ่มนิสัยยากๆ ให้ไร้แรงต้านทานด้วย Friction Inversion และแท่นปล่อยตัว 20 วินาที ชนะการผลัดวันประกันพรุ่งที่จุดตัดของสิ่งแวดล้อม"* RICE Score 1,680 คะแนน
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบ Diagnostic Heatmap จัดอันดับความฝืดของนิสัยในชีวิตประจำวัน
+   * สร้าง Launchpad Wizard และ Environmental Cue Priming Checklist
+3. **⚙️ Habit Backend:**
+   * พัฒนา Collection `friction_audits`, `habit_launchpads`, และ `sludge_barriers`
+4. **🧪 Habit QA Test:**
+   * ทดสอบสมการ Friction Index และ Fogg Action Line Thresholds
+5. **🎮 Habit Gamification Lead:**
+   * มอบเหรียญตรา "Friction Master", "Sludge Siphon", และ "Zero-Resistance Architect"
+6. **📋 Habit Platform Lead:**
+   * เพิ่มปุ่ม "Launchpad" บนหน้ารายการนิสัยเพื่อเข้าสู่โหมดเริ่มทำใน 20 วินาที
+
 

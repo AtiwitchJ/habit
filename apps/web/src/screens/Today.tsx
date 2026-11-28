@@ -59,6 +59,7 @@ import { SomatoRegulationHub } from '../components/SomatoRegulationHub.tsx';
 import { SpacedMaintenanceHub } from '../components/SpacedMaintenanceHub.tsx';
 import { ImplementationIntentionHub } from '../components/ImplementationIntentionHub.tsx';
 import { VirtualBodyDoublingHub } from '../components/VirtualBodyDoublingHub.tsx';
+import { DopamineBaselineHub } from '../components/DopamineBaselineHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -120,7 +121,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -600,6 +601,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'dopamine_baseline' ? 'active' : ''}
+          aria-pressed={view === 'dopamine_baseline'}
+          onClick={() => setView('dopamine_baseline')}
+        >
+          🧠 โดปามีนโทน & ฟาสติ้ง (Dopamine Baseline)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -975,6 +984,23 @@ export function Today({
           }}
           onSessionComplete={(summary) => {
             setError(`บันทึกเซสชัน Body Double สำเร็จ (${summary.durationMinutes} นาที, MNSI ${(summary.mnsiScore * 100).toFixed(0)}%, +${summary.totalPranaAwarded} ปราณ)`);
+          }}
+        />
+      ) : view === 'dopamine_baseline' ? (
+        <DopamineBaselineHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onAuditUpdated={(audit) => {
+            if (audit.resensitizationTrend === 'depleted') {
+              setError(`⚠️ แจ้งเตือนหลุมโดปามีน: DTI ${(audit.dtiScore * 100).toFixed(0)}% (แนะนำฟาสติ้งลดสิ่งเร้าสั้นๆ 3-5 นาที)`);
+            }
           }}
         />
       ) : view === 'sanctuary' ? (
