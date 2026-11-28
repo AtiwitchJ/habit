@@ -54,6 +54,8 @@ import { ArboretumLivingForestHub } from '../components/ArboretumLivingForestHub
 import { HabitStackingDagHub } from '../components/HabitStackingDagHub.tsx';
 import { AutonomicStrainGovernorHub } from '../components/AutonomicStrainGovernorHub.tsx';
 import { CognitiveReframingHub } from '../components/CognitiveReframingHub.tsx';
+import { FutureThinkingHub } from '../components/FutureThinkingHub.tsx';
+import { SomatoRegulationHub } from '../components/SomatoRegulationHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -115,7 +117,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -555,6 +557,22 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'future_thinking' ? 'active' : ''}
+          aria-pressed={view === 'future_thinking'}
+          onClick={() => setView('future_thinking')}
+        >
+          ⏳ ตัวตนในอนาคต (EFT Avatar)
+        </button>
+        <button
+          type="button"
+          className={view === 'somato_regulation' ? 'active' : ''}
+          aria-pressed={view === 'somato_regulation'}
+          onClick={() => setView('somato_regulation')}
+        >
+          🫁 ปรับระบบประสาท (Vagal Reset)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -860,6 +878,28 @@ export function Today({
               saveStoredFamiliar(updated);
               return updated;
             });
+          }}
+        />
+      ) : view === 'future_thinking' ? (
+        <FutureThinkingHub
+          userPrana={familiar.prana}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+        />
+      ) : view === 'somato_regulation' ? (
+        <SomatoRegulationHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onCheckInHabit={(habitId, habitName, targetDisplay) => {
+            const h = habits.find((item) => item.id === habitId) || habits[0];
+            if (h) {
+              run(() => rewardedCheckIn(h, `Somato Reset: ${habitName} (${targetDisplay})`, 1));
+            }
           }}
         />
       ) : view === 'sanctuary' ? (

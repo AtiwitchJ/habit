@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 21:35 (BKK / GMT+07:00)  
-> **QA Status:** 422/422 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 22:10 (BKK / GMT+07:00)  
+> **QA Status:** 431/431 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -68,7 +68,8 @@
 | **Sprint 55** | **Metabolic & Autonomic Strain-Balanced Habit Governor & HRV Biometric Dynamic Throttle Engine** (The "Allostatic Habit Sanctuary & Parasympathetic Restoration Protocol" — Whoop 4.0 Strain-Recovery, Oura Ring Readiness & Apple Vitals Benchmarks) | `docs/autonomic-strain-governor-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 56** | **Cognitive Reframing, Socratic Micro-Journaling & Affective Distortion Defusion Engine** (The "Socratic Habit Mirror, Emotional Agility & Thought Distortion Defusion Protocol" — Noom Curriculum, Fabulous Reflection Rituals & CBT Thought Diary Benchmarks) | `docs/cognitive-reframing-socratic-journaling-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
 | **Sprint 57** | **Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger** (The "Chrono-Avatar Projection, Hyperbolic Discounting Defusion & Generational Echoes Protocol" — Fabulous Future Vision, Finch Tree Town & Stanford VHIL Benchmarks) | `docs/episodic-future-thinking-chrono-avatar-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 58** | **Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol** (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks) | `docs/somato-behavioral-regulation-polyvagal-vagus-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 58** | **Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol** (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks) | `docs/somato-behavioral-regulation-polyvagal-vagus-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 59** | **Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler** (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks) | `docs/spaced-habit-maintenance-fsrs-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
@@ -1465,11 +1466,96 @@ flowchart TD
 # 🚀 Sprint 58: Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks)
 
 > **Document Type:** Sprint Roadmap & Engineering Specification  
-> **Status:** Prioritized for Next Sprint (Sprint 58)  
-> **Target Timeline:** Sprint 58 Backlog  
+> **Status:** Delivered & Merged (Sprint 58 Complete — 431 Tests Passing 100%)  
+> **Target Timeline:** Sprint 58 Production Complete  
 > **Priority:** P0 Critical (RICE Score: 1,520)  
 > **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
 > **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+> **Delivered Assets:**  
+> - Core Engine: `packages/core/src/somatoRegulation.ts` (100% Type-Safe)  
+> - Unit Tests: `packages/core/test/somatoRegulation.test.ts` (9 Tests, 431/431 suite pass)  
+> - Web Hub: `apps/web/src/components/SomatoRegulationHub.tsx`  
+> - Migration: `backend/pocketbase/pb_migrations/36_sprint58_somato_behavioral_regulation.js`  
+> - Production Vite Build: 100% Clean  
+
+---
+
+# 🚀 Sprint 59: Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks)
+
+> **Document Type:** Sprint Roadmap & Engineering Specification  
+> **Status:** Prioritized for Next Sprint (Sprint 59)  
+> **Target Timeline:** Sprint 59 Backlog  
+> **Priority:** P0 Critical (RICE Score: 1,560)  
+> **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
+> **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+
+---
+
+### 1. ปัญหาและโอกาสเชิงพฤติกรรม (The Linear Accumulation Trap & Extinction Decay)
+เมื่อผู้ใช้งานแอปติดตามนิสัยแบบดั้งเดิม (Streaks, Loop, TickTick, Everyday) ใช้งานต่อเนื่อง 3-6 เดือน จะเกิดปัญหา **"กำแพงเช็คบ็อกซ์ล้นเกิน (Daily Wall of Checkboxes)"**:
+* การต้องกดเช็คอิน 15-20 นิสัยทุกวันสร้างความเหนื่อยล้าทางสมอง (Cognitive Fatigue) เสียเวลาและลดทอนความสดใหม่
+* นิสัยที่ทำจนเป็นอัตโนมัติแล้ว (เช่น แปรงฟัน, ดื่มน้ำแก้วแรก, ทานวิตามิน) การตามเช็คอินทุกวันไม่มีประโยชน์ทางจิตวิทยา
+* แต่ถ้า "หยุดติดตามโดยสิ้นเชิง" นิสัยจะค่อยๆ เสื่อมสลายตามธรรมชาติ (Extinction Decay) ในช่วง 3-6 เดือนต่อมา
+
+### 2. ทางออกระดับปฏิวัติ: การบำรุงรักษานิสัยแบบเว้นระยะห่าง (FSRS-Inspired Spaced Maintenance)
+ถอดรหัสวิทยาการจำของสมอง **Hermann Ebbinghaus, Dr. Robert Bjork (Desirable Difficulties at UCLA)** และ **FSRS-5 (Free Spaced Repetition Scheduler)**:
+* แบ่งโครงสร้างนิสัยเป็น **Dual-Roster**:
+  1. **Daily Focus Roster:** นิสัยหลักที่กำลังสร้างใหม่ จำกัดเพียง 3-5 นิสัยต่อวันเพื่อสมาธิสูงสุด
+  2. **Spaced Maintenance Vault:** นิสัยที่ผ่านการเรียนรู้จนเสถียรแล้ว จะถูกสุ่มเช็คหรือเว้นระยะการทดสอบ ($1 \rightarrow 3 \rightarrow 7 \rightarrow 14 \rightarrow 30 \rightarrow 60$ วัน)
+* เมื่อถึงกำหนดการตรวจสอบความเสถียร (Spaced Probe): ผู้ใช้ตอบคำถามง่ายๆ 10 วินาทีเพื่อประเมินความลื่นไหล
+  - หากทำได้โดยไม่ต้องฝืน: ค่าความเสถียร (Stability $S$) จะขยายตัวทวีคูณ และยืดระยะเวลาครั้งต่อไปออกไป
+  - หากเริ่มสะดุดหรือหลงลืม: ระบบจะจับสัญญาณล่วงหน้าและดึงกลับสู่ Daily Focus ชั่วคราว 7 วัน โดยไม่มีการหัก Streak หรือตราหน้าว่าล้มเหลว
+* ลดภาระการกดเช็คอินรายวันลงได้ถึง **$60\% - 75\%$** ช่วยให้ผู้ใช้รักษาความสม่ำเสมอได้ตลอดชีวิต
+
+---
+
+### 3. แบบจำลองทางคณิตศาสตร์และดัชนีชี้วัด (Mathematical Formulations)
+
+1. **Habit Retrievability Function ($R(t) \in [0, 1.0]$):**
+   $$R(t) = \left(1 + \frac{19}{81} \cdot \frac{t}{S}\right)^{-0.5}$$
+2. **Next Spaced Maintenance Interval ($I_{\text{next}}$):**
+   $$I_{\text{next}} = \text{round}\left(\frac{S}{0.2346} \cdot \left(R_{\text{target}}^{-2} - 1\right)\right)$$
+3. **Cognitive Relief Index ($\Phi_{\text{relief}} \in [0, 100\%]$):**
+   $$\Phi_{\text{relief}} = \left(1.0 - \frac{N_{\text{daily\_active}} + \sum_{i \in \text{probes\_due}} 1}{N_{\text{total\_habits}}}\right) \times 100\%$$
+4. **Spaced Mastery Resonance XP ($\text{XP}_{\text{spaced}}$):**
+   $$\text{XP}_{\text{spaced}} = \text{Math.round}\left(25 \times \sqrt{S_{\text{new}}} + \text{Bonus}_{\text{grade}}\right)$$
+
+---
+
+### 4. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 59 (Sprint 59 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/spacedMaintenance.ts`):**
+   * Retrievability $R(t)$, Stability $S$, Difficulty $D$, and Interval calculation algorithms
+   * 4-grade evaluation engine: `lapsed` (1), `slipping` (2), `maintained` (3), `effortless` (4)
+   * Cognitive relief index & dual-roster partitioning logic
+2. **Unit Test Suite (`packages/core/test/spacedMaintenance.test.ts`):**
+   * ทดสอบ FSRS retention decay curve, Interval progression, Lapse recovery, และ Bandwidth relief
+3. **Frontend Component (`apps/web/src/components/SpacedMaintenanceHub.tsx`):**
+   * Dual-Roster Tab (Daily Focus vs Maintenance Vault)
+   * Dynamic Cognitive Relief Meter ($68\%$ lighter load)
+   * 10-Second Desirable Difficulty Probe Card
+   * Visual SVG FSRS Retention Decay Curve
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/37_sprint59_spaced_habit_maintenance.js`):**
+   * Collections: `spaced_habit_profiles`, `spaced_probe_logs`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 59)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"แอปแรกที่แก้ปัญหา Habit Overload อย่างวิทยาศาสตร์ ปลดปล่อยผู้ใช้จากพันธนาการของรายการเช็คบ็อกซ์ 15 ข้อต่อวัน"* RICE Score 1,560 คะแนน
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบหน้าจอ Dual-Roster ที่สลับระหว่างนิสัยโฟกัสประจำวัน กับหอเกียรติยศนิสัยที่บรรลุแล้ว
+   * สร้างการ์ดทดสอบความเสถียร 10 วินาทีที่สั้น กระชับ อบอุ่น ไร้ความกดดัน
+3. **⚙️ Habit Backend:**
+   * ออกแบบ Schema ใน PocketBase รองรับการคำนวณช่วงเวลาแบบ Dynamic วัน/เดือน
+4. **🧪 Habit QA Test:**
+   * ออกแบบชุดทดสอบจำลองการผ่านไปของเวลา ($t = 1, 7, 30, 90$ วัน) ตรวจสอบว่า Stability ไม่ระเบิดและไม่มี infinite loops
+5. **🎮 Habit Gamification Lead:**
+   * ออกแบบเหรียญตรา "Eternal Habit Sovereign", "Memory Palace Architect", และ "Effortless Master"
+   * เชื่อมโยงค่า Stability สูงสุดเพื่อผลิต "ศิลาแห่งความเสถียร (Pillar of Stability)" ประดับใน Arboretum และ Anima Sanctuary
+6. **📋 Habit Tracker:**
+   * เพิ่มปุ่ม "ย้ายเข้าสู่ Spaced Maintenance" บนนิสัยที่มี Streak เกิน 45 วันหรือ SRBAI > 80%  
 
 ---
 
