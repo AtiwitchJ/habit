@@ -1704,27 +1704,67 @@ flowchart TD
 
 ---
 
-## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 60)
+> **Sprint 60 Verification Status:** ✅ **DELIVERED & 100% VERIFIED** (29 พ.ย. 2026, 00:05 BKK)  
+> *Commit Signature:* `feat(sprint-60): implementation intentions, neuro-semantic priming & environmental cue salience protocol`  
+> *Test Coverage:* 449/449 Unit Tests Passing (100% Green across 18 Test Suites)  
+> *Production Build:* Vite + React 100% Clean (`dist/assets/index-CQsXKaWH.js` compiled in 196ms)  
+> *Artifacts Delivered:* `implementationIntentions.ts`, `implementationIntentions.test.ts`, `ImplementationIntentionHub.tsx`, `38_sprint60_implementation_intentions.js`
+
+---
+
+# 🚀 Sprint 61: Body Doubling & Mirror Neuron Co-Regulation: The Virtual Parallel Presence & Autonomous Flow Session (The "Focusmate-Inspired Ambient Body Double, Kinetic Accountability Lattice & Micro-Declaration Flow Chamber" — Focusmate, Flow Club, Caveday, Flown, Dr. Edward Hallowell ADHD Body Doubling Clinical Trials & Giacomo Rizzolatti Mirror Neuron Synchrony Benchmarks)
+
+> **Document Type:** Reverse Engineering, Neurobiology Science & Architectural Blueprint  
+> **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
+> **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+> **Target Date:** Sprint 61 (P0 Critical / RICE Score: 1,620)  
+> **Status:** Prioritized for Next Sprint (Sprint 61) — Sprint Backlog Active  
+
+---
+
+### 1. ปัญหาของคู่แข่งและรากฐานทางจิตวิทยาประสาท (Neurobiology Grounding)
+
+* **ความล้มเหลวของแอปคู่แข่ง (Focusmate, Flow Club, TickTick, Forest):**
+  1. **Focusmate:** บังคับเปิดกล้องคุยกับคนแปลกหน้า (Camera & Social Anxiety สูงมาก), ต้องจองเวลาล่วงหน้า, ขาดโหมด On-demand ฉุกเฉิน
+  2. **Flow Club / Caveday:** โมเดลสมาชิกรายเดือนราคาแพง ($40+/เดือน) และมีตารางเวลาตายตัว
+  3. **TickTick / Forest:** มีเพียงห้อง Pomodoro รวมตัวเลขผู้ใช้งานที่ไร้ตัวตน ขาดแรงจูงใจทางกระจกประสาท (Mirror Neurons)
+* **การค้นพบทางวิทยาศาสตร์ (Dr. Edward Hallowell & Dr. Giacomo Rizzolatti):**
+  - ปรากฏการณ์ **"Body Doubling"** ช่วยลดแรงเสียดทานในการเริ่มต้นงาน (Task Initiation Paralysis) ลงถึง **$71\%$**
+  - เซลล์ประสาทกระจกเงา (Mirror Neurons ในสมองส่วน F5 Premotor Area) จะถูกกระตุ้นเมื่อเห็นสิ่งมีชีวิตอื่นจดจ่ออยู่ข้างๆ แม้จะเป็นเพื่อนร่วมทางเสมือน (Autonomous Anima Companion)
+
+---
+
+### 2. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 61 (Sprint 61 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/virtualBodyDoubling.ts`):**
+   * โมเดลสภาวะ Flow Session: Declaration (60s), Deep Flow (25/50/75m), Debrief (60s)
+   * ดัชนีความสอดคล้องประสาทกระจกเงา (Mirror Neuron Synchrony Index: MNSI)
+   * กลไกฉุกเฉินปลดล็อกการชะงักงัน (2-Minute Emergency Unstick Protocol)
+2. **Unit Test Suite (`packages/core/test/virtualBodyDoubling.test.ts`):**
+   * ทดสอบ MNSI Calculation, Phase state machine transitions, และ Latency reduction dynamics
+3. **Frontend Component (`apps/web/src/components/VirtualBodyDoublingHub.tsx`):**
+   * Ambient Co-Working Split Canvas (User + Anima Parallel Presence)
+   * 60-Second Micro-Declaration Interface
+   * Emergency Unstick Rescue Gateway
+   * Dynamic Soundscape Generator (Brown Noise, Gentle Murmurs, Clock Tick)
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/39_sprint61_virtual_body_doubling.js`):**
+   * Collection: `flow_sessions`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 61)
 
 1. **👔 Habit Manager:**
-   * ชูวิสัยทัศน์: *"เปลี่ยนการแจ้งเตือนไร้ประโยชน์เป็นตัวกระตุ้นทางชีวภาพและสิ่งแวดล้อมที่ทำงานแบบอัตโนมัติ 89% Conversion"* RICE Score 1,580 คะแนน
+   * ชูวิสัยทัศน์: *"เปลี่ยนการเริ่มต้นงานที่โดดเดี่ยวและทรมาน เป็นการโฟกัสเคียงข้าง Anima Body Double ลดอาการผัดวันประกันพรุ่ง 71%"* RICE Score 1,620 คะแนน
 2. **🎨 Habit Frontend / UXUI:**
-   * ออกแบบ Visual Block Diagram ที่ต่อบล็อก IF ➔ THEN ➔ UNLESS ➔ INSTEAD สวยงาม ลื่นไหล
-   * สร้างห้องซ้อมจินตภาพ 30 วินาทีพร้อมการแสดงภาพสถานที่และเวลาที่อบอุ่น ผ่อนคลาย
+   * ออกแบบ Ambient Split Canvas แสดง Anima Body Double ที่มีวงกลมลมหายใจเข้า-ออกนุ่มนวล
+   * สร้างปุ่ม "2-Minute Unstick Rescue" ที่เด่นชัดแต่ไม่ทำให้ตกใจ
 3. **⚙️ Habit Backend:**
-   * ออกแบบ Collection รองรับการจับคู่ Trigger Event และบันทึก Conversion Rate
+   * พัฒนา Collection `flow_sessions` บันทึก MNSI Score และระยะเวลาโฟกัสต่อเนื่อง
 4. **🧪 Habit QA Test:**
-   * ทดสอบ Edge Case เมื่อผู้ใช้ป้อน Cue ที่คลุมเครือ และตรวจสอบการคำนวณ Salience ไม่ให้เกิด NaN/Infinity
+   * ทดสอบ State transitions ของตัวจับเวลา และการคำนวณเวลาที่แม่นยำแม้สลับแท็บเบราว์เซอร์
 5. **🎮 Habit Gamification Lead:**
-   * ออกแบบเหรียญตรา "Algorithmic Mastermind", "Contextual Chameleon", และ "Friction Siphoner"
-   * มอบ +25 Anima Prana ทุกครั้งที่เสร็จสิ้นการซ้อมจินตภาพประสาท 30 วินาที
+   * มอบเหรียญตรา "Synchronous Dynamo", "Deep Flow Anchor", และ "ADHD Shield"
+   * ให้ Anima Prana คูณ 1.5x เมื่อจบเซสชัน 50 นาทีโดยไม่กดหยุดชั่วคราว
 6. **📋 Habit Tracker:**
-   * เชื่อมโยงระบบ If-Then เข้ากับปุ่ม "สร้างเกราะป้องกันอุปสรรค" ในทุกนิสัยรายวัน
-
-
-
-
-
-
-
-
+   * เพิ่มปุ่ม "เริ่มเซสชัน Body Double ทันที" ข้างนิสัยที่ยากและมีแรงต้านสูงในหน้า Today

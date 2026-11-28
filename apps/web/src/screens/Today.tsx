@@ -57,6 +57,7 @@ import { CognitiveReframingHub } from '../components/CognitiveReframingHub.tsx';
 import { FutureThinkingHub } from '../components/FutureThinkingHub.tsx';
 import { SomatoRegulationHub } from '../components/SomatoRegulationHub.tsx';
 import { SpacedMaintenanceHub } from '../components/SpacedMaintenanceHub.tsx';
+import { ImplementationIntentionHub } from '../components/ImplementationIntentionHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -118,7 +119,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -582,6 +583,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'implementation_intentions' ? 'active' : ''}
+          aria-pressed={view === 'implementation_intentions'}
+          onClick={() => setView('implementation_intentions')}
+        >
+          ⚡ เจตนาลงมือทำ (If-Then Matrix)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -924,6 +933,24 @@ export function Today({
           }}
           onReassignToDaily={(_habitId, habitName) => {
             setError(`นิสัย ${habitName} ถูกย้ายกลับสู่ Daily Active Roster เรียบร้อยแล้ว`);
+          }}
+        />
+      ) : view === 'implementation_intentions' ? (
+        <ImplementationIntentionHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onTriggerExecution={(habitId, actionName) => {
+            const h = habits.find((item) => item.id === habitId);
+            if (h) {
+              run(() => rewardedCheckIn(h, `If-Then Action: ${actionName}`, 1));
+            }
           }}
         />
       ) : view === 'sanctuary' ? (
