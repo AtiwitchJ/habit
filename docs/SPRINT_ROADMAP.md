@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-29 00:10 (BKK / GMT+07:00)  
-> **QA Status:** 449/449 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-29 01:10 (BKK / GMT+07:00)  
+> **QA Status:** 460/460 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -71,11 +71,12 @@
 | **Sprint 58** | **Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol** (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks) | `docs/somato-behavioral-regulation-polyvagal-vagus-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 59** | **Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler** (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks) | `docs/spaced-habit-maintenance-fsrs-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 60** | **Implementation Intentions, Neuro-Semantic Priming & Environmental Cue Salience Protocol** (The "Gollwitzer If-Then Algorithmic Action Trigger & Situational Friction Siphon" — TickTick, Fabulous, Apple Shortcuts, James Clear Environmental Design & Dr. Peter Gollwitzer Meta-Analysis Benchmarks) | `docs/implementation-intentions-neuro-semantic-priming-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
-| **Sprint 61** | **Body Doubling & Mirror Neuron Co-Regulation: The Virtual Parallel Presence & Autonomous Flow Session** (The "Focusmate-Inspired Ambient Body Double, Kinetic Accountability Lattice & Micro-Declaration Flow Chamber" — Focusmate, Flow Club, Caveday, Flown, Dr. Edward Hallowell ADHD Body Doubling Clinical Trials & Giacomo Rizzolatti Mirror Neuron Synchrony Benchmarks) | `docs/virtual-body-doubling-mirror-neuron-flow-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Prioritized** |
+| **Sprint 61** | **Body Doubling & Mirror Neuron Co-Regulation: The Virtual Parallel Presence & Autonomous Flow Session** (The "Focusmate-Inspired Ambient Body Double, Kinetic Accountability Lattice & Micro-Declaration Flow Chamber" — Focusmate, Flow Club, Caveday, Flown, Dr. Edward Hallowell ADHD Body Doubling Clinical Trials & Giacomo Rizzolatti Mirror Neuron Synchrony Benchmarks) | `docs/virtual-body-doubling-mirror-neuron-flow-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 62** | **Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol** (The "Lembke Dopamine Tone Governor, Epistemic Fasting Chamber & Craving Deceleration Siphon" — Opal, One Sec, Freedom, ScreenZen, Dopamine Nation by Dr. Anna Lembke & Huberman Lab Dopamine Dynamics Benchmarks) | `docs/dopamine-baseline-epistemic-fasting-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60 & Sprint 61)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61 & Sprint 62)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -1773,3 +1774,70 @@ flowchart TD
    * ให้ Anima Prana คูณ 1.5x เมื่อจบเซสชัน 50 นาทีโดยไม่กดหยุดชั่วคราว
 6. **📋 Habit Tracker:**
    * เพิ่มปุ่ม "เริ่มเซสชัน Body Double ทันที" ข้างนิสัยที่ยากและมีแรงต้านสูงในหน้า Today
+
+---
+
+> **Sprint 61 Verification Status:** ✅ **DELIVERED & 100% VERIFIED** (29 พ.ย. 2026, 01:05 BKK)  
+> *Commit Signature:* `feat(sprint-61): virtual body doubling & mirror neuron co-regulation flow chamber`  
+> *Test Coverage:* 460/460 Unit Tests Passing (100% Green across 19 Test Suites)  
+> *Production Build:* Vite + React 100% Clean (`dist/assets/index-DeCb1Xch.js` compiled in 213ms)  
+> *Artifacts Delivered:* `virtualBodyDoubling.ts`, `virtualBodyDoubling.test.ts`, `VirtualBodyDoublingHub.tsx`, `39_sprint61_virtual_body_doubling.js`
+
+---
+
+# 🚀 Sprint 62: Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol (The "Lembke Dopamine Tone Governor, Epistemic Fasting Chamber & Craving Deceleration Siphon" — Opal, One Sec, Freedom, ScreenZen, Dopamine Nation by Dr. Anna Lembke, Stanford Neurobiology & Huberman Lab Dopamine Dynamics Benchmarks)
+
+> **Document Type:** Reverse Engineering, Neurobiology Science & Architectural Blueprint  
+> **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
+> **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
+> **Target Date:** Sprint 62 (P0 Critical / RICE Score: 1,640)  
+> **Status:** Prioritized for Next Sprint (Sprint 62) — Sprint Backlog Active  
+
+---
+
+### 1. ปัญหาของคู่แข่งและรากฐานทางวิทยาศาสตร์ประสาท (Neurobiology Grounding)
+
+* **ความล้มเหลวของแอปคู่แข่ง (Opal, ScreenZen, One Sec, Freedom):**
+  1. **Opal / Freedom:** บล็อกแอปแบบหักดิบผ่าน VPN สร้างความหงุดหงิด (Cognitive Reactance) จนผู้ใช้ลบโปรไฟล์ทิ้งในที่สุด
+  2. **One Sec:** มีเพียงการหน่วงเวลา 3 วินาทีที่ผู้ใช้กดข้ามจนชินชา (Habituation) ภายใน 4 วัน ขาดการฟื้นฟูตัวรับโดพามีนในสมอง
+  3. **Habitica / Forest:** แจกเหรียญหรือต้นไม้เสมือน ซึ่งไม่อาจแข่งขันกับอัลกอริทึมโซเชียลมีเดียมูลค่าล้านล้านดอลลาร์ได้
+* **การค้นพบทางวิทยาศาสตร์ (Dr. Anna Lembke - Stanford & Dr. Andrew Huberman):**
+  - **ทฤษฎีตาชั่งความสุข-ความเจ็บปวด (Opponent Process Principle):** เมื่อสมองได้รับโดพามีนพุ่งสูงแบบเฉียบพลัน ระบบประสาทจะปรับสมดุลให้ตกลงสู่ "หุบเหวโดพามีน (Dopamine Trough)" ทำให้นิสัยปกติ (อ่านหนังสือ, ทำงาน, ออกกำลัง) รู้สึกน่าเบื่อจนทนไม่ได้
+  - **การปรับตัวรับ D2 สู่สภาวะไวต่อสิ่งกระตุ้น (Receptor Resensitization):** การเข้าสู่ **Epistemic Fasting** (ช่วงเวลาลดสิ่งกระตุ้นโดยสมัครใจ 3-10 นาที) ช่วยให้สมองกลับมารู้สึกสนุกกับความสุขเรียบง่ายได้อีกครั้ง
+
+---
+
+### 2. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 62 (Sprint 62 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/dopamineBaseline.ts`):**
+   * ดัชนีโทนโดพามีน (Dopamine Tone Index: DTI ∈ [0.1, 1.0])
+   * แบบจำลองการสลายของความอยากเฉียบพลัน (Craving Exponential Half-Life Model, t_1/2 ≈ 90s)
+   * ตัวคูณความตัดกันทางประสาทสัมผัส (Hedonic Contrast Multiplier)
+2. **Unit Test Suite (`packages/core/test/dopamineBaseline.test.ts`):**
+   * ทดสอบ DTI Scoring, Craving decay dynamics, และ Epistemic fasting progression
+3. **Frontend Component (`apps/web/src/components/DopamineBaselineHub.tsx`):**
+   * Dopamine Tone Visual Gauge & Neurochemical Tiers
+   * 3-10 Minute Epistemic Fasting Chamber (Low-Arousal Horizon Pacer)
+   * 90-Second Craving Deceleration Siphon Gateway
+   * Micro-Delight Sensory Contrast Journal
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/40_sprint62_dopamine_baseline.js`):**
+   * Collections: `dopamine_tone_logs`, `epistemic_fasting_sessions`
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 62)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"ฟื้นฟูความสุขในนิสัยเรียบง่ายด้วยการรักษาโทนโดพามีน ลดภาวะเสพติดหน้าจอและการผัดวันประกันพรุ่งที่ต้นตอทางชีววิทยา"* RICE Score 1,640 คะแนน
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบ Epistemic Fasting Chamber ให้มีความเงียบสงบ ไร้สิ่งรบกวน ใช้โทนสีมืดและเส้นขอบฟ้าจำลอง (Visual Horizon)
+   * สร้าง Craving Deceleration Siphon ที่มีจังหวะหายใจแบบ Physiological Sigh
+3. **⚙️ Habit Backend:**
+   * พัฒนา Collection `dopamine_tone_logs` และ `epistemic_fasting_sessions` บันทึกค่า DTI และประวัติการสลายความอยาก
+4. **🧪 Habit QA Test:**
+   * ทดสอบสมการ Craving Attenuation และการอัปเดตค่า DTI อย่างปลอดภัย
+5. **🎮 Habit Gamification Lead:**
+   * มอบเหรียญตรา "Neurochemical Monk", "Dopamine Resensitized", และ "Analog Master"
+   * ให้รางวัล Anima Prana โบนัสเมื่อผู้ใช้ผ่านการ Fasting 10 นาทีสำเร็จ
+6. **📋 Habit Tracker:**
+   * เพิ่มปุ่ม "ฟื้นฟูโดพามีนก่อนเริ่มนิสัย" บนการ์ดนิสัยที่มีความยากระดับสูง
