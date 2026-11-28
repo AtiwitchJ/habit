@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-28 08:05 (BKK / GMT+07:00)  
-> **QA Status:** 412/412 Unit Tests Passing (100%), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-28 21:35 (BKK / GMT+07:00)  
+> **QA Status:** 422/422 Unit Tests Passing (100%), Production Vite Build Clean  
 
 ---
 
@@ -67,11 +67,12 @@
 | **Sprint 54** | **Algorithmic Habit Stacking & Contextual Trigger Mesh** (Atomic Habits Implementation Intention Graphs — James Clear, BJ Fogg & Habitica Benchmarks) | `docs/habit-stacking-dag-mesh-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 55** | **Metabolic & Autonomic Strain-Balanced Habit Governor & HRV Biometric Dynamic Throttle Engine** (The "Allostatic Habit Sanctuary & Parasympathetic Restoration Protocol" — Whoop 4.0 Strain-Recovery, Oura Ring Readiness & Apple Vitals Benchmarks) | `docs/autonomic-strain-governor-re-spec.md` | Critical / P0 | Core Domain 📦 / Platform 📋 / Frontend 🎨 | **Delivered & Merged** |
 | **Sprint 56** | **Cognitive Reframing, Socratic Micro-Journaling & Affective Distortion Defusion Engine** (The "Socratic Habit Mirror, Emotional Agility & Thought Distortion Defusion Protocol" — Noom Curriculum, Fabulous Reflection Rituals & CBT Thought Diary Benchmarks) | `docs/cognitive-reframing-socratic-journaling-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 57** | **Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger** (The "Chrono-Avatar Projection, Hyperbolic Discounting Defusion & Generational Echoes Protocol" — Fabulous Future Vision, Finch Tree Town & Stanford VHIL Benchmarks) | `docs/episodic-future-thinking-chrono-avatar-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Sprint Backlog Prioritized** |
+| **Sprint 57** | **Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger** (The "Chrono-Avatar Projection, Hyperbolic Discounting Defusion & Generational Echoes Protocol" — Fabulous Future Vision, Finch Tree Town & Stanford VHIL Benchmarks) | `docs/episodic-future-thinking-chrono-avatar-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
+| **Sprint 58** | **Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol** (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks) | `docs/somato-behavioral-regulation-polyvagal-vagus-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56 & Sprint 57)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57 & Sprint 58)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -202,6 +203,14 @@
     * Core Domain: Pure TypeScript module `@habit/core/cognitiveReframing.ts` ออกแบบระบบจำแนก 5 Cognitive Distortions (All-or-Nothing, Catastrophizing, Emotional Reasoning, Should Statements, Discounting Positives), การคำนวณ Habit Resistance Index ($R_{\text{cog}}$), การสร้างชุดคำถามท้าทายแบบโสเครตีส (Socratic Reframing Prompts), ตัวคำนวณ Self-Efficacy Boost ($\Delta\text{SE}$), และการแปลงการเอาชนะอารมณ์ต้านทานเป็น Wisdom XP (+35 XP) และ Anima Epiphany Progress.
     * UI & Frontend: คอมโพเนนต์ `CognitiveReframingHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🧠 ปรับมุมมอง & สลายความคิดต้าน (Reframing)" และ Modal ตรวจจับความต้านทาน (Resistance Interceptor) เมื่อผู้ใช้เลื่อนเวลาหรือข้ามการทำนิสัย พร้อม Socratic Dial 1-tap, Live Restructuring Assistant, และ 45-Second Micro-Action Launcher.
     * Backend: PocketBase migration `34_sprint56_cognitive_reframing.js` สร้างคอลเลกชัน `cognitive_reflections` รองรับการบันทึกแบบ End-to-End Encrypted และเชื่อมโยงประวัติความคิดเข้ากับนิสัย.
+41. **Sprint 57 (Episodic Future Thinking (EFT), Future-Self Continuity & Temporal Empathy Ledger):**
+    * Core Domain: Pure TypeScript module `@habit/core/futureThinking.ts` (10 unit tests, 422/422 100% passing) พร้อมฟังก์ชันคำนวณ Chrono-Continuity Index ($S_{\text{chrono}}$), Effective Hyperbolic Discounting Defusion Rate ($k_{\text{eff}}$), ตัวคูณ Perceived Value, การคำนวณ Chrono XP, และระบบตรวจสอบความถูกต้องของ Time-Capsule Milestone Verification.
+    * UI & Frontend: คอมโพเนนต์ `FutureThinkingHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "⏳ ตัวตนในอนาคต (Future-Self)" พร้อม Scrubber เลือก 4 ขอบฟ้าเวลา (1 เดือน, 1 ปี, 5 ปี, 20 ปี), กราฟ Hyperbolic Discounting Defusion, จดหมายจากอนาคต (Vignettes), และหีบจดหมายกาลเวลา (Time Capsules).
+    * Backend: PocketBase migration `35_sprint57_episodic_future_thinking.js` สร้างคอลเลกชัน `future_self_vignettes` และ `time_capsules`.
+42. **Sprint 58 (Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol):**
+    * Core Domain: Pure TypeScript module `@habit/core/somatoRegulation.ts` จำแนก 3 สภาวะประสาท Polyvagal (`sympathetic`, `dorsal_vagal`, `ventral_vagal`), 3 Somatic Protocols (`physiological_sigh`, `bilateral_orienting`, `heart_coherence`), การคำนวณ Vagal Tone Index ($V_{\text{tone}}$), Prefrontal Cortex Restoration Probability ($P_{\text{PFC}}$), Visceral Friction Defusion ($C_{\text{eff}}$ ลดแรงต้านสูงสุด 55%), และ Somato XP Engine.
+    * UI & Frontend: คอมโพเนนต์ `SomatoRegulationHub.tsx` บนหน้าหลัก `Today.tsx` แท็บ "🫁 ปรับสมดุลกายภาพ (Vagal Reset)" พร้อม 3-Tap Autonomic Check, 45-Second Pacing Wave แอนิเมชันสูด 2 ครั้งเป่าออก 1 ครั้ง, สไลเดอร์วัดแรงต้านในกาย, และปุ่ม Launch Habit Now.
+    * Backend: PocketBase migration `36_sprint58_somato_behavioral_regulation.js` สร้างคอลเลกชัน `somato_reset_logs` และ `somato_profile`.
 
 ---
 
