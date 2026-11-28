@@ -73,7 +73,7 @@
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57 & Sprint 58)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58 & Sprint 59)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -1466,7 +1466,7 @@ flowchart TD
 # 🚀 Sprint 58: Somato-Behavioral Regulation, Polyvagal Vagus Nerve Activation & Somatosensory Micro-Reset Protocol (The "Autonomic State Shifter & 45-Second Vagal Reset Chamber" — Othership, Breathwrk, Calm, Fabulous, Huberman Lab Physiological Sigh & Stephen Porges Polyvagal Theory Benchmarks)
 
 > **Document Type:** Sprint Roadmap & Engineering Specification  
-> **Status:** Delivered & Merged (Sprint 58 Complete — 431 Tests Passing 100%)  
+> **Status:** Delivered & Merged (Sprint 58 Complete — 431 Tests Passing 100%, Commit `e02f9ee`)  
 > **Target Timeline:** Sprint 58 Production Complete  
 > **Priority:** P0 Critical (RICE Score: 1,520)  
 > **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
@@ -1480,11 +1480,87 @@ flowchart TD
 
 ---
 
+### 1. ปัญหาและโอกาสเชิงสรีรวิทยา (The Mind-Only Willpower Fallacy & Autonomic Hijack)
+แอปติดตามนิสัยเกือบทั้งหมดในตลาด (Habitica, Streaks, TickTick, Everyday, Loop) ทึกทักเอาเองว่าการลงมือทำนิสัยขึ้นอยู่กับ "ความตั้งใจและความคิด (Cognitive Willpower)" เพียงอย่างเดียว แต่หลักการทางประสาทสรีรวิทยาและ **Polyvagal Theory (Dr. Stephen Porges, 2011; Deb Dana, 2018)** พิสูจน์แล้วว่า:
+* เส้นประสาท Vagus Nerve ถึง **$80\%$ เป็นเส้นประสาทนำเข้าสัญญาณจากร่างกายขึ้นสู่สมอง (Afferent Bottom-Up Traffic)**
+* เมื่อผู้ใช้เกิดความเครียด ความกดดัน หรือความเฉื่อยชา ระบบประสาทอัตโนมัติจะตกอยู่ในสภาวะ **Sympathetic Hyper-Arousal (กระวนกระวาย/ใจสั่น/ฟุ้งซ่าน)** หรือ **Dorsal Vagal Hypo-Arousal (ตัวชา/ไร้เรี่ยวแรง/อัมพาตทางการลงมือทำ - Executive Paralysis)**
+* ในสภาวะนี้ สมองส่วนหน้า (Prefrontal Cortex) จะถูกตัดสัญญาณพลังงานทันที การสั่งให้ "ฝืนทำ" หรือส่งแจ้งเตือนสีแดงมีแต่จะยิ่งซ้ำเติมความเครียด
+
+### 2. ทางออกระดับปฏิวัติ: ห้องปรับสมดุลสรีรวิทยา 45 วินาที (The 45-Second Vagal Reset Chamber)
+ประยุกต์ใช้งานวิจัยของ **Dr. Andrew Huberman (Stanford Neuroscience)** และ **HeartMath Coherence**:
+* นำ **Cyclic Physiological Sigh (สูดหายใจเข้าทางจมูก 2 ครั้งติดกัน แล้วเป่าลมออกทางปากยาวๆ)** มากระตุ้น **Vagal Brake** ภายใน 45 วินาที เพื่อดึงระบบประสาทกลับสู่ **Ventral Vagal Safe & Social State**
+* เชื่อมโยงตัวกระตุ้นสรีรวิทยา 1 สัมผัสบนการ์ดนิสัยที่มีแรงต้านสูง ปลดล็อกการเริ่มลงมือทำอย่างลื่นไหลโดยไม่ต้องพึ่งความอดทน
+
+---
+
+### 3. แบบจำลองทางคณิตศาสตร์และดัชนีชี้วัด (Mathematical & Polyvagal Models)
+
+1. **Dynamic Vagal Tone Index ($V_{\text{tone}} \in [0, 1.0]$):**
+   $$V_{\text{tone}} = \text{clamp}\left(0.40 \cdot R_{\text{coherence}} + 0.35 \cdot (1.0 - \text{Friction}_{\text{somatic}}) + 0.25 \cdot \frac{N_{\text{resets}}}{5}, 0, 1.0\right)$$
+2. **Prefrontal Cortex Restoration Probability ($P_{\text{PFC}}$):**
+   $$P_{\text{PFC}} = \frac{1}{1 + e^{-\beta (V_{\text{tone}} - \theta_{\text{threshold}})}}$$
+   (โดย $\beta = 6.0$, $\theta = 0.45$)
+3. **Visceral Friction Defusion ($C_{\text{eff}}$):**
+   $$C_{\text{eff}} = C_{\text{baseline}} \times \left(1.0 - 0.55 \cdot V_{\text{tone}}\right)$$
+   (ลดแรงต้านในร่างกายลงได้สูงสุด $55\%$)
+4. **Somato-Resonance XP Engine ($\text{XP}_{\text{soma}}$):**
+   $$\text{XP}_{\text{soma}} = \text{Math.round}\left(\text{XP}_{\text{base}} \times (1.0 + 0.60 \cdot V_{\text{tone}}) + \text{Bonus}_{\text{protocol}}\right)$$
+
+---
+
+### 4. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 58 (Sprint 58 File Manifest)
+
+1. **Core Domain Model (`packages/core/src/somatoRegulation.ts`):**
+   * Polyvagal state classifier (`'sympathetic'`, `'dorsal_vagal'`, `'ventral_vagal'`)
+   * Somatic protocols: `physiological_sigh`, `bilateral_orienting`, `heart_coherence`
+   * Vagal tone index & PFC re-engagement probability math
+   * Friction reduction calculator & Somato XP reward engine
+2. **Unit Test Suite (`packages/core/test/somatoRegulation.test.ts`):**
+   * ทดสอบ Sigmoid PFC re-engagement, Vagal tone clamping, Friction defusion และ Protocol routing (ผ่าน 9/9 ข้อ)
+3. **Frontend Component (`apps/web/src/components/SomatoRegulationHub.tsx`):**
+   * 3-Tap Autonomic Self-Check (กระวนกระวาย 🔴, ตัวชาเฉื่อย 🔵, พร้อมลุย 🟢)
+   * 45-Second Animated Pacing Wave พร้อมไกด์การหายใจ 2-in-1-out
+   * Before/After Somatosensory Friction Slider
+   * ปุ่ม "🚀 เข้าสู่โหมดลงมือทำทันที (Launch Habit Now)"
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/36_sprint58_somato_behavioral_regulation.js`):**
+   * `somato_reset_logs` และ `somato_profile` collections
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 58)
+
+1. **👔 Habit Manager:**
+   * ชูวิสัยทัศน์: *"แอปสร้างนิสัยแรกที่ดูแลสรีรวิทยาและระบบประสาทของผู้ใช้งานก่อนเรียกร้องผลงาน (Body-First Habit Facilitation)"* RICE Score 1,520 คะแนน
+   * กำหนดกลยุทธ์ micro-intervention ไม่ให้รบกวนเวลาของผู้ใช้เกิน 45-60 วินาที
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบคอมโพเนนต์ `SomatoRegulationHub.tsx` ด้วยโทนสีบำบัดประสาท (Teal, Sage Green, Deep Cyan)
+   * ออกแบบแอนิเมชันคลื่นลมหายใจที่นุ่มนวล ผ่อนคลาย และรองรับ Haptic Feedback
+3. **⚙️ Habit Backend:**
+   * จัดทำ Migration PocketBase `36_sprint58_somato_behavioral_regulation.js` พร้อมตาราง `somato_reset_logs`
+   * เชื่อมโยงสถิติ Vagal Tone Index เข้ากับโปรไฟล์ผู้ใช้เพื่อการวิเคราะห์ระยะยาว
+4. **🧪 Habit QA Test:**
+   * พัฒนาชุดทดสอบสำหรับสูตรคำนวณ $V_{\text{tone}}$, $P_{\text{PFC}}$, และการคำนวณลดทอนแรงต้าน $C_{\text{eff}}$
+   * ทดสอบ Edge Case: Extreme friction, zero pacing accuracy, rapid re-triggering
+5. **🎮 Habit Gamification Lead:**
+   * แปลง Somato-Resonance XP ให้กลายเป็น "โอสถพลังปราณ (Prana Elixir)" เติมเต็มให้กับ Anima Sanctuary (Sprint 31)
+   * เพิ่มเหรียญตรา "Vagal Master", "Somatic Alchemist", และ "Equanimity Sovereign"
+6. **📋 Habit Tracker:**
+   * วางทางลัด "🌬️ ปรับคลื่นประสาท (45s Reset)" บนการ์ดนิสัยที่ถูกเลื่อนบ่อย (High-Friction Habits) ในหน้าหลัก Today
+
+> **Sprint 58 Verification Status:** ✅ **DELIVERED & 100% VERIFIED** (28 พ.ย. 2026, 22:08 BKK)  
+> - Core Engine: `packages/core/src/somatoRegulation.ts` (100% Type-Safe)  
+> - Unit Tests: `packages/core/test/somatoRegulation.test.ts` (9/9 ผ่านฉลุย รวม 431/431 ข้อ 100%)  
+> - Web Hub: `apps/web/src/components/SomatoRegulationHub.tsx`  
+> - Migration: `backend/pocketbase/pb_migrations/36_sprint58_somato_behavioral_regulation.js`  
+> - Production Vite Build: 100% Clean  
+
+---
+
 # 🚀 Sprint 59: Spaced Habit Maintenance, FSRS-Inspired Extinction Prevention & Cognitive Overload Decoupler (The "Interleaved Spaced Maintenance Matrix & Desirable Difficulty Prober" — SuperMemo FSRS-5, Anki, Duolingo Dynamic Spacing, Way of Life & Dr. Robert Bjork Benchmarks)
 
 > **Document Type:** Sprint Roadmap & Engineering Specification  
-> **Status:** Prioritized for Next Sprint (Sprint 59)  
-> **Target Timeline:** Sprint 59 Backlog  
+> **Status:** Prioritized for Next Sprint (Sprint 59) — Sprint Backlog Active  
+> **Target Timeline:** Sprint 59 Implementation & Execution  
 > **Priority:** P0 Critical (RICE Score: 1,560)  
 > **Lead Researcher:** Habit Competitor RE 🕵️‍♂️  
 > **Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
@@ -1555,76 +1631,8 @@ flowchart TD
    * ออกแบบเหรียญตรา "Eternal Habit Sovereign", "Memory Palace Architect", และ "Effortless Master"
    * เชื่อมโยงค่า Stability สูงสุดเพื่อผลิต "ศิลาแห่งความเสถียร (Pillar of Stability)" ประดับใน Arboretum และ Anima Sanctuary
 6. **📋 Habit Tracker:**
-   * เพิ่มปุ่ม "ย้ายเข้าสู่ Spaced Maintenance" บนนิสัยที่มี Streak เกิน 45 วันหรือ SRBAI > 80%  
+   * เพิ่มปุ่ม "ย้ายเข้าสู่ Spaced Maintenance" บนนิสัยที่มี Streak เกิน 45 วันหรือ SRBAI > 80%
 
----
-
-### 1. ปัญหาและโอกาสเชิงสรีรวิทยา (The Mind-Only Willpower Fallacy & Autonomic Hijack)
-แอปติดตามนิสัยเกือบทั้งหมดในตลาด (Habitica, Streaks, TickTick, Everyday, Loop) ทึกทักเอาเองว่าการลงมือทำนิสัยขึ้นอยู่กับ "ความตั้งใจและความคิด (Cognitive Willpower)" เพียงอย่างเดียว แต่หลักการทางประสาทสรีรวิทยาและ **Polyvagal Theory (Dr. Stephen Porges, 2011; Deb Dana, 2018)** พิสูจน์แล้วว่า:
-* เส้นประสาท Vagus Nerve ถึง **$80\%$ เป็นเส้นประสาทนำเข้าสัญญาณจากร่างกายขึ้นสู่สมอง (Afferent Bottom-Up Traffic)**
-* เมื่อผู้ใช้เกิดความเครียด ความกดดัน หรือความเฉื่อยชา ระบบประสาทอัตโนมัติจะตกอยู่ในสภาวะ **Sympathetic Hyper-Arousal (กระวนกระวาย/ใจสั่น/ฟุ้งซ่าน)** หรือ **Dorsal Vagal Hypo-Arousal (ตัวชา/ไร้เรี่ยวแรง/อัมพาตทางการลงมือทำ - Executive Paralysis)**
-* ในสภาวะนี้ สมองส่วนหน้า (Prefrontal Cortex) จะถูกตัดสัญญาณพลังงานทันที การสั่งให้ "ฝืนทำ" หรือส่งแจ้งเตือนสีแดงมีแต่จะยิ่งซ้ำเติมความเครียด
-
-### 2. ทางออกระดับปฏิวัติ: ห้องปรับสมดุลสรีรวิทยา 45 วินาที (The 45-Second Vagal Reset Chamber)
-ประยุกต์ใช้งานวิจัยของ **Dr. Andrew Huberman (Stanford Neuroscience)** และ **HeartMath Coherence**:
-* นำ **Cyclic Physiological Sigh (สูดหายใจเข้าทางจมูก 2 ครั้งติดกัน แล้วเป่าลมออกทางปากยาวๆ)** มากระตุ้น **Vagal Brake** ภายใน 45 วินาที เพื่อดึงระบบประสาทกลับสู่ **Ventral Vagal Safe & Social State**
-* เชื่อมโยงตัวกระตุ้นสรีรวิทยา 1 สัมผัสบนการ์ดนิสัยที่มีแรงต้านสูง ปลดล็อกการเริ่มลงมือทำอย่างลื่นไหลโดยไม่ต้องพึ่งความอดทน
-
----
-
-### 3. แบบจำลองทางคณิตศาสตร์และดัชนีชี้วัด (Mathematical & Polyvagal Models)
-
-1. **Dynamic Vagal Tone Index ($V_{\text{tone}} \in [0, 1.0]$):**
-   $$V_{\text{tone}} = \text{clamp}\left(0.40 \cdot R_{\text{coherence}} + 0.35 \cdot (1.0 - \text{Friction}_{\text{somatic}}) + 0.25 \cdot \frac{N_{\text{resets}}}{5}, 0, 1.0\right)$$
-2. **Prefrontal Cortex Restoration Probability ($P_{\text{PFC}}$):**
-   $$P_{\text{PFC}} = \frac{1}{1 + e^{-\beta (V_{\text{tone}} - \theta_{\text{threshold}})}}$$
-   (โดย $\beta = 6.0$, $\theta = 0.45$)
-3. **Visceral Friction Defusion ($C_{\text{eff}}$):**
-   $$C_{\text{eff}} = C_{\text{baseline}} \times \left(1.0 - 0.55 \cdot V_{\text{tone}}\right)$$
-   (ลดแรงต้านในร่างกายลงได้สูงสุด $55\%$)
-4. **Somato-Resonance XP Engine ($\text{XP}_{\text{soma}}$):**
-   $$\text{XP}_{\text{soma}} = \text{Math.round}\left(\text{XP}_{\text{base}} \times (1.0 + 0.60 \cdot V_{\text{tone}}) + \text{Bonus}_{\text{protocol}}\right)$$
-
----
-
-### 4. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 58 (Sprint 58 File Manifest)
-
-1. **Core Domain Model (`packages/core/src/somatoRegulation.ts`):**
-   * Polyvagal state classifier (`'sympathetic'`, `'dorsal_vagal'`, `'ventral_vagal'`)
-   * Somatic protocols: `physiological_sigh`, `bilateral_orienting`, `heart_coherence`
-   * Vagal tone index & PFC re-engagement probability math
-   * Friction reduction calculator & Somato XP reward engine
-2. **Unit Test Suite (`packages/core/test/somatoRegulation.test.ts`):**
-   * ทดสอบ Sigmoid PFC re-engagement, Vagal tone clamping, Friction defusion และ Protocol routing
-3. **Frontend Component (`apps/web/src/components/SomatoRegulationHub.tsx`):**
-   * 3-Tap Autonomic Self-Check (กระวนกระวาย 🔴, ตัวชาเฉื่อย 🔵, พร้อมลุย 🟢)
-   * 45-Second Animated Pacing Wave พร้อมไกด์การหายใจ 2-in-1-out
-   * Before/After Somatosensory Friction Slider
-   * ปุ่ม "🚀 เข้าสู่โหมดลงมือทำทันที (Launch Habit Now)"
-4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/36_sprint58_somato_behavioral_regulation.js`):**
-   * `somato_reset_logs` และ `somato_profile` collections
-
----
-
-## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 58)
-
-1. **👔 Habit Manager:**
-   * ชูวิสัยทัศน์: *"แอปสร้างนิสัยแรกที่ดูแลสรีรวิทยาและระบบประสาทของผู้ใช้งานก่อนเรียกร้องผลงาน (Body-First Habit Facilitation)"* RICE Score 1,520 คะแนน
-   * กำหนดกลยุทธ์ micro-intervention ไม่ให้รบกวนเวลาของผู้ใช้เกิน 45-60 วินาที
-2. **🎨 Habit Frontend / UXUI:**
-   * ออกแบบคอมโพเนนต์ `SomatoRegulationHub.tsx` ด้วยโทนสีบำบัดประสาท (Teal, Sage Green, Deep Cyan)
-   * ออกแบบแอนิเมชันคลื่นลมหายใจที่นุ่มนวล ผ่อนคลาย และรองรับ Haptic Feedback
-3. **⚙️ Habit Backend:**
-   * จัดทำ Migration PocketBase `36_sprint58_somato_behavioral_regulation.js` พร้อมตาราง `somato_reset_logs`
-   * เชื่อมโยงสถิติ Vagal Tone Index เข้ากับโปรไฟล์ผู้ใช้เพื่อการวิเคราะห์ระยะยาว
-4. **🧪 Habit QA Test:**
-   * พัฒนาชุดทดสอบสำหรับสูตรคำนวณ $V_{\text{tone}}$, $P_{\text{PFC}}$, และการคำนวณลดทอนแรงต้าน $C_{\text{eff}}$
-   * ทดสอบ Edge Case: Extreme friction, zero pacing accuracy, rapid re-triggering
-5. **🎮 Habit Gamification Lead:**
-   * แปลง Somato-Resonance XP ให้กลายเป็น "โอสถพลังปราณ (Prana Elixir)" เติมเต็มให้กับ Anima Sanctuary (Sprint 31)
-   * เพิ่มเหรียญตรา "Vagal Master", "Somatic Alchemist", และ "Equanimity Sovereign"
-6. **📋 Habit Tracker:**
-   * วางทางลัด "🌬️ ปรับคลื่นประสาท (45s Reset)" บนการ์ดนิสัยที่ถูกเลื่อนบ่อย (High-Friction Habits) ในหน้าหลัก Today
 
 
 
