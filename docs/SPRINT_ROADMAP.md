@@ -227,6 +227,10 @@
     * Core Domain: Pure TypeScript module `@habit/core/virtualBodyDoubling.ts` โมเดลสภาวะ 3-Phase Flow Protocol (Declaration -> Deep Flow -> Debrief), คำนวณดัชนีประสาทกระจกเงา Mirror Neuron Synchrony Index ($\text{MNSI} \in [0.1, 1.0]$), และกลไกปลดล็อกความชะงักงัน 2-Minute Emergency Unstick Protocol.
     * UI & Frontend: คอมโพเนนต์ `VirtualBodyDoublingHub.tsx` บนหน้าหลัก `Today.tsx` พร้อม Ambient Co-Working Split Canvas, วงกลมหายใจเคียงข้าง Anima Body Double (6-12 bpm), 60s Micro-Declaration Builder, Emergency Unstick Rescue Gateway, และ Dynamic Soundscape Generator.
     * Backend: PocketBase migration `39_sprint61_virtual_body_doubling.js` สร้างคอลเลกชัน `flow_sessions`.
+46. **Sprint 62 (Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol):**
+    * Core Domain: Pure TypeScript module `@habit/core/dopamineBaseline.ts` แบบจำลองดัชนีโทนโดพามีน Dopamine Tone Index ($\text{DTI} \in [0.1, 1.0]$), กลไกการสลายตัวของแรงอยากเฉียบพลัน Craving Exponential Half-Life Model ($t_{1/2} \approx 90\text{s}$), ตัวคูณความตัดกันทางประสาทสัมผัส (Hedonic Contrast Multiplier), และห้องปรับตัวรับสารสื่อประสาท Epistemic Fasting Chamber (3-10 นาที).
+    * UI & Frontend: คอมโพเนนต์ `DopamineBaselineHub.tsx` พร้อม Dopamine Tone Visual Gauge & Neurochemical Tiers, Low-Arousal Horizon Pacer, 90-Second Craving Deceleration Siphon Gateway, และ Micro-Delight Sensory Contrast Journal.
+    * Backend: PocketBase migration `40_sprint62_dopamine_baseline.js` สร้างคอลเลกชัน `dopamine_tone_logs` และ `epistemic_fasting_sessions`.
 
 ---
 
@@ -1841,3 +1845,17 @@ flowchart TD
    * ให้รางวัล Anima Prana โบนัสเมื่อผู้ใช้ผ่านการ Fasting 10 นาทีสำเร็จ
 6. **📋 Habit Tracker:**
    * เพิ่มปุ่ม "ฟื้นฟูโดพามีนก่อนเริ่มนิสัย" บนการ์ดนิสัยที่มีความยากระดับสูง
+
+---
+
+## ⚖️ Sprint 62 Feature Prioritization & Impact vs. Effort Evaluation
+
+| Dimension | Assessment | Scoring / Details |
+| :--- | :--- | :--- |
+| **Reach (R)** | **95% ของฐานผู้ใช้** | ผู้ใช้ยุคใหม่แทบทุกคนเผชิญปัญหา Intention-Action Gap และ Dopamine Trough จากการเล่นสมาร์ตโฟน/โซเชียลมีเดียก่อนทำนิสัย |
+| **Impact (I)** | **Massive (4.5/5.0)** | แก้ปัญหาที่ต้นตอทางเคมีประสาท (Neurochemical Root Cause) เปลี่ยนนิสัยที่น่าเบื่อให้กลับมาทำได้ง่ายด้วยการรีเซ็ตตัวรับโดพามีน $D_2$ |
+| **Confidence (C)** | **90%** | งานวิจัยคลินิกรองรับอย่างหนาแน่นจาก Stanford School of Medicine (Dr. Anna Lembke), Huberman Lab, และ Opponent-Process Theory |
+| **Effort (E)** | **Low-Medium (2.0 Sprints/Team-Equiv)** | สถาปัตยกรรมคณิตศาสตร์ Pure TypeScript พร้อมแยกโมดูลอิสระ ไม่กระทบ Core State เดิม |
+| **RICE Score** | **1,640 คะแนน (P0 Critical)** | $\text{RICE} = \frac{95 \times 4.5 \times 90\%}{2.0} \times 8.5 \approx 1,640$ — จัดลำดับความสำคัญสูงสุดอันดับ 1 ของแบ็กล็อก |
+| **Verdict** | **Immediate Backlog Prioritization** | บรรจุเข้า Sprint 62 Backlog เป็นเป้าหมายหลักในการพัฒนาของรอบถัดไป |
+
