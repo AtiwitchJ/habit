@@ -60,6 +60,7 @@ import { SpacedMaintenanceHub } from '../components/SpacedMaintenanceHub.tsx';
 import { ImplementationIntentionHub } from '../components/ImplementationIntentionHub.tsx';
 import { VirtualBodyDoublingHub } from '../components/VirtualBodyDoublingHub.tsx';
 import { DopamineBaselineHub } from '../components/DopamineBaselineHub.tsx';
+import { FrictionInversionHub } from '../components/FrictionInversionHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -121,7 +122,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -609,6 +610,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'friction_inversion' ? 'active' : ''}
+          aria-pressed={view === 'friction_inversion'}
+          onClick={() => setView('friction_inversion')}
+        >
+          🚀 แท่นปล่อยตัว 20s & สลับขั้วความฝืด (Friction Inversion)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -1001,6 +1010,21 @@ export function Today({
             if (audit.resensitizationTrend === 'depleted') {
               setError(`⚠️ แจ้งเตือนหลุมโดปามีน: DTI ${(audit.dtiScore * 100).toFixed(0)}% (แนะนำฟาสติ้งลดสิ่งเร้าสั้นๆ 3-5 นาที)`);
             }
+          }}
+        />
+      ) : view === 'friction_inversion' ? (
+        <FrictionInversionHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onLaunchpadTriggered={(lp) => {
+            setError(`🚀 จุดระเบิดแท่นปล่อยตัว 20 วินาทีสำเร็จ: "${lp.launchpadTitleTh}" (+15 ปราณ)`);
           }}
         />
       ) : view === 'sanctuary' ? (
