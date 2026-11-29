@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-29 02:15 (BKK / GMT+07:00)  
-> **QA Status:** 469/469 Unit Tests Passing (100% across 20 suites), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-29 10:15 (BKK / GMT+07:00)  
+> **QA Status:** 508/508 Unit Tests Passing (100% across 30 suites), Production Vite Build Clean  
 
 ---
 
@@ -75,11 +75,12 @@
 | **Sprint 62** | **Neurochemical Dopamine Resensitization & Hedonic Baseline Restoration Protocol** (The "Lembke Dopamine Tone Governor, Epistemic Fasting Chamber & Craving Deceleration Siphon" — Opal, One Sec, Freedom, ScreenZen, Dopamine Nation by Dr. Anna Lembke & Huberman Lab Dopamine Dynamics Benchmarks) | `docs/dopamine-baseline-epistemic-fasting-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 63** | **Contextual Friction Inversion, Sludge Eradication & Choice Architecture Saliency Lattice** (The "B.J. Fogg MAP Activation Threshold Optimizer, Thaler-Sunstein Sludge Siphon & Environmental Friction Inverter" — James Clear Atomic Habits, The Minimal Phone, Opal/One Sec Friction Inversion, Cass Sunstein Sludge Audit & Richard Thaler Nudge Behavioral Economics Benchmarks) | `docs/contextual-friction-inversion-choice-architecture-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 64** | **Chronobiological Ultradian Rhythm Synchronizer & Diurnal Habit Window Alignment** (The "Kleitman 90-Minute Basic Rest-Activity Cycle (BRAC) Engine, Ultradian Energy Wave Navigator & Circadian Phase Anchor" — Rise Science, Oura, Endel, Fabulous & Salk Institute Chronobiology Benchmarks) | `docs/chronobiological-ultradian-circadian-habit-windows-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
-| **Sprint 65** | **Acceptance & Commitment Therapy (ACT) Hexaflex Habit Engine: Values-Based Committed Action, Experiential Avoidance Dissolution & The Cognitive Defusion Airlock** (The "Steven Hayes Psychological Flexibility Dynamo, Values Compass & Discomfort-Willingness Dial" — Noom Cognitive Psychology, Fabulous Mental Toughness, Waking Up Metacognition & WHO ACT Benchmarks) | `docs/act-psychological-flexibility-values-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 65** | **Acceptance & Commitment Therapy (ACT) Hexaflex Habit Engine: Values-Based Committed Action, Experiential Avoidance Dissolution & The Cognitive Defusion Airlock** (The "Steven Hayes Psychological Flexibility Dynamo, Values Compass & Discomfort-Willingness Dial" — Noom Cognitive Psychology, Fabulous Mental Toughness, Waking Up Metacognition & WHO ACT Benchmarks) | `docs/act-psychological-flexibility-values-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 66** | **Allostatic Load Balancer & Neuro-Adaptive Recovery Buffer: Autonomic Equilibrium, Chronic Strain Buffering & The Adaptive Deload Protocol** (The "Sterling-Eyer Allostasis Engine, HRV Autonomic Resilience Governor & Burnout Immunization Shield" — Whoop 4.0 Strain Coach, Oura Ring Readiness Crown, Morpheus Training Zone Recovery, Apple Health Vitals & Athlytic Autonomic Fatigue Benchmarks) | `docs/allostatic-load-adaptive-recovery-buffer-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61, Sprint 62, Sprint 63, Sprint 64 & Sprint 65)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61, Sprint 62, Sprint 63, Sprint 64, Sprint 65 & Sprint 66)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
