@@ -2,8 +2,8 @@
 
 > **Lead:** Habit Manager 👔 (Product & Engineering Manager)  
 > **Repository:** `/Users/up-mac/wokrspace/mind/habit`  
-> **Last Synchronized:** 2026-11-29 10:15 (BKK / GMT+07:00)  
-> **QA Status:** 508/508 Unit Tests Passing (100% across 30 suites), Production Vite Build Clean  
+> **Last Synchronized:** 2026-11-29 11:15 (BKK / GMT+07:00)  
+> **QA Status:** 523/523 Unit Tests Passing (100% across 37 suites), Production Vite Build Clean  
 
 ---
 
@@ -76,11 +76,12 @@
 | **Sprint 63** | **Contextual Friction Inversion, Sludge Eradication & Choice Architecture Saliency Lattice** (The "B.J. Fogg MAP Activation Threshold Optimizer, Thaler-Sunstein Sludge Siphon & Environmental Friction Inverter" — James Clear Atomic Habits, The Minimal Phone, Opal/One Sec Friction Inversion, Cass Sunstein Sludge Audit & Richard Thaler Nudge Behavioral Economics Benchmarks) | `docs/contextual-friction-inversion-choice-architecture-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 64** | **Chronobiological Ultradian Rhythm Synchronizer & Diurnal Habit Window Alignment** (The "Kleitman 90-Minute Basic Rest-Activity Cycle (BRAC) Engine, Ultradian Energy Wave Navigator & Circadian Phase Anchor" — Rise Science, Oura, Endel, Fabulous & Salk Institute Chronobiology Benchmarks) | `docs/chronobiological-ultradian-circadian-habit-windows-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 65** | **Acceptance & Commitment Therapy (ACT) Hexaflex Habit Engine: Values-Based Committed Action, Experiential Avoidance Dissolution & The Cognitive Defusion Airlock** (The "Steven Hayes Psychological Flexibility Dynamo, Values Compass & Discomfort-Willingness Dial" — Noom Cognitive Psychology, Fabulous Mental Toughness, Waking Up Metacognition & WHO ACT Benchmarks) | `docs/act-psychological-flexibility-values-habit-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
-| **Sprint 66** | **Allostatic Load Balancer & Neuro-Adaptive Recovery Buffer: Autonomic Equilibrium, Chronic Strain Buffering & The Adaptive Deload Protocol** (The "Sterling-Eyer Allostasis Engine, HRV Autonomic Resilience Governor & Burnout Immunization Shield" — Whoop 4.0 Strain Coach, Oura Ring Readiness Crown, Morpheus Training Zone Recovery, Apple Health Vitals & Athlytic Autonomic Fatigue Benchmarks) | `docs/allostatic-load-adaptive-recovery-buffer-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
+| **Sprint 66** | **Allostatic Load Balancer & Neuro-Adaptive Recovery Buffer: Autonomic Equilibrium, Chronic Strain Buffering & The Adaptive Deload Protocol** (The "Sterling-Eyer Allostasis Engine, HRV Autonomic Resilience Governor & Burnout Immunization Shield" — Whoop 4.0 Strain Coach, Oura Ring Readiness Crown, Morpheus Training Zone Recovery, Apple Health Vitals & Athlytic Autonomic Fatigue Benchmarks) | `docs/allostatic-load-adaptive-recovery-buffer-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 67** | **Orbitofrontal Cortex (OFC) Reward Value Re-Weighting & Mindful Craving Disenchantment Engine** (The "Judson Brewer Bigger Better Offer (BBO) Matrix, Somatosensory Craving Disenchantment Dial & Habit Loop Neuro-Rewiring Dynamo" — Craving Mind, Eat Right Now, Unwinding Anxiety, Noom & Fabulous Behavioral Benchmarks) | `docs/ofc-reward-value-mindful-disenchantment-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Prioritized** |
 
 ---
 
-## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61, Sprint 62, Sprint 63, Sprint 64, Sprint 65 & Sprint 66)
+## 🎯 Immediate Tactical Execution Focus (Sprint 3, Sprint 17, Sprint 18, Sprint 19, Sprint 20, Sprint 21, Sprint 22, Sprint 23, Sprint 24, Sprint 25, Sprint 26, Sprint 27, Sprint 28, Sprint 29, Sprint 30, Sprint 31, Sprint 32, Sprint 33, Sprint 34, Sprint 35, Sprint 36, Sprint 37, Sprint 38, Sprint 39, Sprint 40, Sprint 41, Sprint 42, Sprint 43, Sprint 44, Sprint 45, Sprint 46, Sprint 47, Sprint 48, Sprint 49, Sprint 50, Sprint 51, Sprint 52, Sprint 53, Sprint 54, Sprint 55, Sprint 56, Sprint 57, Sprint 58, Sprint 59, Sprint 60, Sprint 61, Sprint 62, Sprint 63, Sprint 64, Sprint 65, Sprint 66 & Sprint 67)
 
 1. **Sprint 3 (Habit Stacking Engine):**
    * Data Model: `anchor_habit_id`, `stack_order`, `stack_delay_minutes` ใน `habits`.
@@ -248,6 +249,15 @@
     * Core Domain: Pure TypeScript module `@habit/core/psychologicalFlexibility.ts` แบบจำลองความยืดหยุ่นทางจิตวิทยา 6 มิติ (Hexaflex: Defusion, Acceptance, Present Moment, Self-as-Context, Values, Committed Action), ฟังก์ชันดัชนีความยินดีเผชิญความไม่สบายใจ Discomfort-Willingness Dial ($\Psi_{\text{willingness}} \in [0.05, 1.00]$), ดัชนีความสอดคล้องคุณค่าชีวิต Values Congruency Index ($\text{VCI} \in [0.10, 1.00]$), และสูตรความน่าจะเป็นในการลงมือทำ Committed Action Probability ($P(\text{Action}) = \sigma(\kappa[\text{VCI} \cdot \Psi_{\text{willingness}} - \text{FI}/5])$).
     * UI & Frontend: คอมโพเนนต์ `PsychologicalFlexibilityHub.tsx` แสดงผล Hexaflex Radar Chart 6 มิติ, 30-Second Cognitive Defusion Airlock (Leaves on Stream / Passengers on Bus Metaphors), สไลเดอร์ปรับความเต็มใจ Willingness Dial (0-10), และเข็มทิศคุณค่าชีวิต Values Compass Matrix.
     * Backend: PocketBase migration `43_sprint65_psychological_flexibility.js` สร้างคอลเลกชัน `values_commitments` และ `defusion_airlock_logs`.
+50. **Sprint 66 (Allostatic Load Balancer & Neuro-Adaptive Recovery Buffer: Autonomic Equilibrium, Chronic Strain Buffering & The Adaptive Deload Protocol):**
+    * Core Domain: Pure TypeScript module `@habit/core/allostaticLoad.ts` คำนวณดัชนีภาระความเครียดสะสม Allostatic Load Index ($\text{ALI} \in [0.00, 1.00]$), อัตราส่วนระบบประสาทอัตโนวัติ Autonomic Tone Ratio ($\Theta_{\text{autonomic}}$), กลไกลดระดับเป้าหมายอัตโนมัติ Adaptive Deload Scaling ($\delta_{\text{target}} \in [0.15, 1.00]$), และคลังเกราะพรานาสำรอง Prana Grace Shield Reservoir.
+    * UI & Frontend: คอมโพเนนต์ `AllostaticLoadHub.tsx` เกจวัดชีวภาพ ALI Biomorphic Gauge, สเกลสมดุล Autonomic Sympathetic vs Parasympathetic, เช็คอิน 1-คลิก Floor Target, และโปรโตคอลฟื้นฟู 5 นาที (Physiological Sigh, Somatic Release, Panoramic Vision).
+    * Backend: PocketBase migration `44_sprint66_allostatic_load.js` สร้างคอลเลกชัน `allostatic_profiles`, `habit_autonomic_configs`, และ `deload_execution_logs`.
+    * Unit Tests: `packages/core/test/allostaticLoad.test.ts` (15/15 tests passed, รวมทั้งระบบ 523/523 tests passed ใน 37 test suites, 100% pass rate).
+51. **Sprint 67 (Orbitofrontal Cortex (OFC) Reward Value Re-Weighting & Mindful Craving Disenchantment Engine):**
+    * Core Domain: แบบจำลองคณิตศาสตร์ OFC Behavioral Value Rating ($\text{BVR} \in [-10.0, +10.0]$), Somatosensory Body Awareness Penalty, The Bigger Better Offer (BBO) Dynamic Matcher, และ RAIN Craving Wave Surfer.
+    * UI & Frontend: คอมโพเนนต์ `RewardValueUpdatingHub.tsx` เกจวัดระดับความคุ้มค่า OFC Valuation Thermometer, โปรโตคอลสำรวจกายภาพ 60 วินาที Mindful Disenchantment Airlock, และตัวจับเวลาโต้คลื่นความอยาก RAIN Surfer.
+    * Backend: PocketBase migration `45_sprint67_reward_value_updating.js` สร้างคอลเลกชัน `ofc_reward_profiles`, `craving_disenchantment_logs`, และ `bbo_substitutions`.
 
 ---
 
@@ -2134,7 +2144,7 @@ Traditional habit trackers operate on mechanical stimulus-response assumptions (
 > **Document Type:** Sprint Backlog Prioritization, Architecture Specification & Handoff  
 > **Target Project:** Habit Tracker (`/Users/up-mac/wokrspace/mind/habit`)  
 > **Target Date:** Sprint 66 (P0 Critical / RICE Score: 1,755)  
-> **Status:** Prioritized for Next Sprint (Sprint 66) — Sprint Backlog Active  
+> **Status:** ✅ DELIVERED & MERGED (523/523 Tests Passing, 100% Clean Vite Build)  
 > **Blueprint Reference:** `docs/allostatic-load-adaptive-recovery-buffer-re-spec.md`  
 > **Author & Lead:** Habit Competitor RE 🕵️‍♂️  
 > **Cross-Functional Stakeholders:** Habit Manager 👔, Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋  
@@ -2249,6 +2259,24 @@ However, physiological medicine (Drs. Peter Sterling & Bruce McEwen, Allostasis 
 | **Effort (E)** | **Low-Medium (1.80 Sprints/Team-Equiv)** | โมเดลคำนวณ Pure TypeScript ใน Core Package พร้อม UI Mindful Disenchantment Hub |
 | **RICE Score** | **1,811 คะแนน (P0 Critical)** | $\text{RICE} = \frac{95 \times 4.8 \times 98\%}{1.80} \times 7.3 \approx 1,811$ — จัดลำดับความสำคัญสูงสุดอันดับ 1 ใน Sprint 67 Backlog |
 | **Verdict** | **Immediate Backlog Prioritization** | จัดทำพิมพ์เขียวสถาปัตยกรรมสมบูรณ์แบบพร้อมส่งมอบให้ทีมพัฒนาในรอบถัดไป |
+
+---
+
+## 🤝 Cross-Functional Handoff & Team Coordination Matrix (Sprint 67)
+
+1. **👔 Habit Manager:**
+   * สรุป Product Vision & RICE Prioritization (1,811 คะแนน, P0 Critical), ปักหมุดสถาปัตยกรรมปรับพฤติกรรมโดยไม่ง้อ Willpower ตามหลักประสาทวิทยาศาสตร์ Dr. Judson Brewer, และดูแลการส่งมอบรอบ Sprint 67
+2. **🎨 Habit Frontend / UXUI:**
+   * ออกแบบและพัฒนา `RewardValueUpdatingHub.tsx` ใน `apps/web/src/components/` พร้อม OFC Value Thermometer, 60s Mindful Disenchantment Protocol และ RAIN Craving Surfer Pulse
+3. **⚙️ Habit Backend:**
+   * จัดทำ PocketBase Migration Schema `45_sprint67_reward_value_updating.js` สำหรับ `ofc_reward_profiles`, `craving_disenchantment_logs`, และ `bbo_substitutions`
+4. **🧪 Habit QA Test:**
+   * พัฒนา Unit Test Suite `rewardValueUpdating.test.ts` ทดสอบ BVR Update Equations, Somatosensory Disenchantment Invariants, และ RAIN Surfing Completion Logic
+5. **🎮 Habit Gamification Lead:**
+   * ออกแบบระบบแต้มรางวัล Prana และ XP สำหรับการทำ Mindful Disenchantment และการโต้คลื่นความอยากโดยไม่ฝืนสู้
+6. **📋 Habit Platform Lead:**
+   * เชื่อมโยงระบบเข้ากับ Daily Habit Loop และ Hook แจ้งเตือนด่วนขณะเกิด Craving Spikes
+
 
 
 
