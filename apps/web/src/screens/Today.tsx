@@ -64,6 +64,7 @@ import { FrictionInversionHub } from '../components/FrictionInversionHub.tsx';
 import { UltradianRhythmHub } from '../components/UltradianRhythmHub.tsx';
 import { PsychologicalFlexibilityHub } from '../components/PsychologicalFlexibilityHub.tsx';
 import { AllostaticLoadHub } from '../components/AllostaticLoadHub.tsx';
+import { OFCRewardValueHub } from '../components/OFCRewardValueHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -125,7 +126,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'psychological_flexibility' | 'allostatic_load' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'psychological_flexibility' | 'allostatic_load' | 'ofc_reward_value' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -645,6 +646,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'ofc_reward_value' ? 'active' : ''}
+          aria-pressed={view === 'ofc_reward_value'}
+          onClick={() => setView('ofc_reward_value')}
+        >
+          🧠 คลายมนต์สะกด & BBO (OFC Rewiring)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -1082,6 +1091,19 @@ export function Today({
         />
       ) : view === 'allostatic_load' ? (
         <AllostaticLoadHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onSyncNotification={(msg) => setError(msg)}
+        />
+      ) : view === 'ofc_reward_value' ? (
+        <OFCRewardValueHub
           userPrana={familiar.prana}
           habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
           onAwardPrana={(amount) => {
