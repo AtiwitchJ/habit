@@ -1958,26 +1958,30 @@ flowchart TD
 
 ---
 
-# 🚀 Sprint 64: Circadian Chronobiology & Dynamic Energy-Aware Scheduling Engine (The "Borbély Two-Process Circadian Wave Engine, Sleep Debt Deficit Ratio, Solar-Synchronized Zeitgeber Anchors & Biological Friction-Matched Habit Routing" — Rise Science, Whoop 4.0, Oura & Huberman Protocols)
+# 🚀 Sprint 64: Chronobiological Ultradian Rhythm Synchronizer & Diurnal Habit Window Alignment (The "Kleitman 90-Minute Basic Rest-Activity Cycle (BRAC) Engine, Ultradian Energy Wave Navigator & Circadian Phase Anchor" — Rise Science, Oura, Endel, Fabulous & Salk Institute Chronobiology Benchmarks)
 
 > **Document Type:** Sprint Backlog Prioritization, Architecture Specification & Handoff  
 > **Target Project:** Habit Tracker (`/Users/up-mac/wokrspace/mind/habit`)  
-> **Target Date:** Sprint 64 (P0 Critical / RICE Score: 1,720)  
+> **Target Date:** Sprint 64 (P0 Critical / RICE Score: 1,710 - 1,720)  
 > **Status:** Prioritized for Next Sprint (Sprint 64) — Sprint Backlog Active  
-> **Blueprint Reference:** `docs/circadian-chronobiology-energy-scheduling-re-spec.md`  
+> **Blueprint Reference:** `docs/chronobiological-ultradian-circadian-habit-windows-re-spec.md` (and `docs/circadian-chronobiology-energy-scheduling-re-spec.md`)  
 > **Author & Lead:** Habit Manager 👔  
 > **Cross-Functional Stakeholders:** Habit Frontend / UXUI 🎨, Habit Backend ⚙️, Habit QA Test 🧪, Habit Gamification Lead 🎮, Habit Platform Lead 📋, Habit Competitor RE 🕵️‍♂️  
 
 ---
 
-## 📌 1. Executive Summary & Problem Space (The Biological Friction Paradox)
+## 📌 1. Executive Summary & Problem Space (The Biological Friction Paradox & Linear Time Fallacy)
 
 Conventional habit tracking software operates under a fundamentally flawed paradigm: **Static Clock Time**. Traditional apps allow users to assign arbitrary alarm-clock triggers (e.g. "Deep Work at 2:00 PM" or "HIIT at 5:30 AM"). 
 
-However, neurobiological research from the **Harvard Division of Sleep Medicine**, the **Max Planck Institute for Chronobiology**, and the **Stanford Department of Neurobiology (Dr. Andrew Huberman)** reveals that human willpower, executive function, cognitive bandwidth, muscular contractile speed, and pain tolerance are **oscillatory biological variables** governed by Borbély's Two-Process Model of Sleep & Alertness Regulation ($A(t) = C(t) - S(t)$):
-1. **Process S (Homeostatic Sleep Drive):** Accumulates logarithmically during wakefulness as adenosine binds to $A_1$/$A_{2A}$ receptors, and decays exponentially during slow-wave sleep ($SWS$).
-2. **Process C (Circadian Alerting Signal):** A 24.2-hour sinusoidal oscillation driven by the Suprachiasmatic Nucleus (SCN), entrained by photic zeitgebers (blue melanopsin ganglion cells).
-3. **The 5 Diurnal Habit Zones:**
+However, neurobiological research from the **Harvard Division of Sleep Medicine**, the **Max Planck Institute for Chronobiology**, the **Salk Institute for Biological Studies**, and the **Stanford Department of Neurobiology (Dr. Andrew Huberman)** reveals that human willpower, executive function, cognitive bandwidth, muscular contractile speed, and pain tolerance are **oscillatory biological variables** governed by:
+1. **Dr. Nathaniel Kleitman's Basic Rest-Activity Cycle (BRAC):**
+   * Human waking consciousness moves in rhythmic **90-minute ultradian oscillations** of high-frequency cortical arousal (beta/gamma activity), terminated by a mandatory **15-20 minute trough** of autonomic down-regulation (parasympathetic rebound, theta waves).
+   * Phase Tiers: Ascending Activation (0-25m) ➔ Peak Cortical Flow $\Phi_{\text{peak}}$ (25-75m) ➔ Descending Energy (75-90m) ➔ Biological Trough $\Phi_{\text{trough}}$ (90-105m).
+2. **Borbély's Two-Process Model of Sleep & Alertness Regulation ($A(t) = C(t) - S(t)$):**
+   * **Process S (Homeostatic Sleep Drive):** Accumulates logarithmically during wakefulness as adenosine binds to $A_1$/$A_{2A}$ receptors, and decays exponentially during slow-wave sleep ($SWS$).
+   * **Process C (Circadian Alerting Signal):** A 24.2-hour sinusoidal oscillation driven by the Suprachiasmatic Nucleus (SCN), entrained by photic zeitgebers (blue melanopsin ganglion cells).
+3. **The 5 Diurnal Habit Zones & Chronobiological Habit Alignment Index ($\text{CHAI} \in [0.0, 1.0]$):**
    * Zone 1 (Grogginess / Sleep Inertia): Waking to +60m — Hydration, 10,000 Lux sunlight, light walk.
    * Zone 2 (Morning Executive Peak): Waking +2h to +5h — Peak PFC activation, Deep Work, high-friction habits.
    * Zone 3 (Postprandial Circadian Dip): Waking +7h to +9h — Low cognitive load, light recovery habits.
@@ -1988,20 +1992,21 @@ However, neurobiological research from the **Harvard Division of Sleep Medicine*
 
 ### 2. สถาปัตยกรรมและโครงสร้างไฟล์สำหรับ Sprint 64 (Sprint 64 File Manifest)
 
-1. **Core Domain Model (`packages/core/src/circadianEnergy.ts`):**
+1. **Core Domain Model (`packages/core/src/ultradianRhythm.ts` / `circadianEnergy.ts`):**
+   * Kleitman 90-minute BRAC Ultradian Cycle Equation ($\theta_{\text{ultradian}}(t)$) & 4-tier phase state machine.
    * Borbély Two-Process Alertness Equation: $A(t) = C(t) - S(t)$
    * Rolling Sleep Debt Accumulator (14-day window against individual genetic baseline)
-   * 5 Diurnal Zone Classifier & Habit Matchmaker
+   * Chronobiological Habit Alignment Index ($\text{CHAI}$) matching habit cognitive/physical demand $D_{\text{habit}}$ with effective alertness $E_{\text{effective}}(t)$.
    * Zeitgeber Solar Anchors & Photic Exposure Recommendation Engine
-2. **Unit Test Suite (`packages/core/test/circadianEnergy.test.ts`):**
-   * ทดสอบ Borbély curve dynamics, Sleep debt deficit calculation, Diurnal zone categorization, และ Habit matching logic
-3. **Frontend Component (`apps/web/src/components/CircadianEnergyHub.tsx`):**
-   * Dynamic 24-Hour Circadian Energy Wave Visualizer
-   * Sleep Debt Dial & Deficit Recovery Calculator
-   * Biological Habit Scheduler & Re-timing Assistant
-   * Solar/Light Zeitgeber Anchor Checklist
-4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/42_sprint64_circadian_energy.js`):**
-   * Collections: `circadian_profiles`, `sleep_debt_logs`, `energy_habit_schedules`
+2. **Unit Test Suite (`packages/core/test/ultradianRhythm.test.ts`):**
+   * ทดสอบ Kleitman BRAC phase cycle transitions, Borbély curve dynamics, CHAI alignment calculation, Sleep debt deficit ratio, และ Habit matching logic
+3. **Frontend Component (`apps/web/src/components/UltradianRhythmHub.tsx`):**
+   * Dynamic 90-Minute Live Ultradian Orbit Ring Visualizer (SVG Wave showing peak & trough)
+   * 24-Hour Circadian Energy Horizon Graph
+   * Smart Habit Phase Allocator & Biological Re-timing Assistant
+   * 15-Minute Trough Recharge Chamber (Parasympathetic audio-guided rest)
+4. **PocketBase Database Schema (`backend/pocketbase/pb_migrations/42_sprint64_ultradian_rhythm.js`):**
+   * Collections: `ultradian_cycles`, `habit_chronotype_alignments`, `circadian_profiles`
 
 ---
 
