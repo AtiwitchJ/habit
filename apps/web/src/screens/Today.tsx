@@ -61,6 +61,7 @@ import { ImplementationIntentionHub } from '../components/ImplementationIntentio
 import { VirtualBodyDoublingHub } from '../components/VirtualBodyDoublingHub.tsx';
 import { DopamineBaselineHub } from '../components/DopamineBaselineHub.tsx';
 import { FrictionInversionHub } from '../components/FrictionInversionHub.tsx';
+import { UltradianRhythmHub } from '../components/UltradianRhythmHub.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -122,7 +123,7 @@ export function Today({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
@@ -618,6 +619,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'ultradian_rhythm' ? 'active' : ''}
+          aria-pressed={view === 'ultradian_rhythm'}
+          onClick={() => setView('ultradian_rhythm')}
+        >
+          🌊 วงรอบคลื่น 90m & ชีววิทยา (Ultradian Rhythm)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -1026,6 +1035,19 @@ export function Today({
           onLaunchpadTriggered={(lp) => {
             setError(`🚀 จุดระเบิดแท่นปล่อยตัว 20 วินาทีสำเร็จ: "${lp.launchpadTitleTh}" (+15 ปราณ)`);
           }}
+        />
+      ) : view === 'ultradian_rhythm' ? (
+        <UltradianRhythmHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onSyncNotification={(msg) => setError(msg)}
         />
       ) : view === 'sanctuary' ? (
         <AnimaSanctuaryCanvas
