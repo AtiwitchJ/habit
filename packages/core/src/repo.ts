@@ -70,6 +70,19 @@ export interface BadgeRecord extends BadgeAward {
   deletedAt?: string | null;
 }
 
+export const DEFAULT_PLAYER_PROFILE_ID = 'default';
+
+export interface PlayerProfileRecord {
+  id: string; // deterministic singleton ('default'): cross-device sync converges on one profile
+  streakShields: number;
+  lastFreezeUsedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt?: string | null;
+}
+
+export type PlayerProfilePatch = Partial<Pick<PlayerProfileRecord, 'streakShields' | 'lastFreezeUsedAt'>>;
+
 export type NewTask = Pick<TaskRecord, 'title' | 'dueDate'>;
 export type TaskPatch = Partial<Pick<TaskRecord, 'title' | 'dueDate' | 'doneAt'>>;
 
@@ -111,6 +124,8 @@ export interface HabitRepo {
   listBadges(): Promise<BadgeRecord[]>;
   addBadge(input: Pick<BadgeAward, 'id' | 'habitId' | 'badgeId' | 'earnedAt' | 'streakAt'>): Promise<BadgeRecord>;
   removeBadge(id: string): Promise<void>;
+  getPlayerProfile(): Promise<PlayerProfileRecord | null>;
+  savePlayerProfile(patch: PlayerProfilePatch): Promise<PlayerProfileRecord>;
   listTasks(): Promise<TaskRecord[]>;
   addTask(input: NewTask): Promise<TaskRecord>;
   updateTask(id: string, patch: TaskPatch): Promise<TaskRecord>;
@@ -123,12 +138,13 @@ export interface RepoState {
   tasks?: TaskRecord[]; // absent in state saved before tasks existed
   rewards?: RewardRecord[];
   badges?: BadgeRecord[]; // absent in state saved before milestone badges existed
+  playerProfiles?: PlayerProfileRecord[]; // absent in state saved before freeze profile sync existed
 }
 
-export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards' | 'badges';
+export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards' | 'badges' | 'player_profiles';
 export interface SyncItem {
   entity: SyncEntity;
-  record: HabitRecord | LogRecord | TaskRecord | RewardRecord | BadgeRecord;
+  record: HabitRecord | LogRecord | TaskRecord | RewardRecord | BadgeRecord | PlayerProfileRecord;
 }
 
 // Last-write-wins version of a record. A tombstone later than the last update is the version.
@@ -155,6 +171,14 @@ function isValidItem(item: SyncItem): boolean {
   if (item.entity === 'habit_logs') return typeof record.habitId === 'string' && typeof record.logicalDate === 'string';
   if (item.entity === 'rewards') return typeof record.logId === 'string' && typeof record.xp === 'number' && typeof record.gold === 'number';
   if (item.entity === 'badges') return typeof record.habitId === 'string' && typeof record.badgeId === 'string' && typeof record.earnedAt === 'string' && typeof record.streakAt === 'number';
+  if (item.entity === 'player_profiles') {
+    return (
+      typeof record.streakShields === 'number' &&
+      Number.isInteger(record.streakShields) &&
+      record.streakShields >= 0 &&
+      (record.lastFreezeUsedAt === null || record.lastFreezeUsedAt === undefined || typeof record.lastFreezeUsedAt === 'string')
+    );
+  }
   return false;
 }
 
@@ -174,11 +198,12 @@ export interface MemoryRepoOptions {
 export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
   const now = options.now ?? (() => new Date());
   const seed = options.seed ? structuredClone(options.seed) : { habits: [], logs: [] };
-  const state: RepoState & { tasks: TaskRecord[]; rewards: RewardRecord[]; badges: BadgeRecord[] } = {
+  const state: RepoState & { tasks: TaskRecord[]; rewards: RewardRecord[]; badges: BadgeRecord[]; playerProfiles: PlayerProfileRecord[] } = {
     ...seed,
     tasks: seed.tasks ?? [],
     rewards: seed.rewards ?? [],
     badges: seed.badges ?? [],
+    playerProfiles: seed.playerProfiles ?? [],
   };
   const listeners = new Set<() => void>();
   const save = () => {
@@ -282,6 +307,30 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
       badge.deletedAt = badge.updatedAt = at;
       save();
     },
+    async getPlayerProfile() {
+      const profile = state.playerProfiles.find((item) => item.id === DEFAULT_PLAYER_PROFILE_ID && !item.deletedAt);
+      return profile ? { ...profile, lastFreezeUsedAt: profile.lastFreezeUsedAt ?? null } : null;
+    },
+    async savePlayerProfile(patch) {
+      if (patch.streakShields !== undefined && (!Number.isInteger(patch.streakShields) || patch.streakShields < 0)) {
+        throw new RangeError('streakShields must be a non-negative integer');
+      }
+      const existing = state.playerProfiles.find((item) => item.id === DEFAULT_PLAYER_PROFILE_ID);
+      const live = existing && !existing.deletedAt ? existing : undefined;
+      const at = now().toISOString();
+      const profile: PlayerProfileRecord = {
+        id: DEFAULT_PLAYER_PROFILE_ID,
+        streakShields: patch.streakShields ?? live?.streakShields ?? 0,
+        lastFreezeUsedAt: patch.lastFreezeUsedAt !== undefined ? patch.lastFreezeUsedAt : (live?.lastFreezeUsedAt ?? null),
+        createdAt: existing?.createdAt ?? at,
+        updatedAt: at,
+        deletedAt: null,
+      };
+      if (existing) Object.assign(existing, profile);
+      else state.playerProfiles.push(profile);
+      save();
+      return { ...profile };
+    },
     async listTasks() {
       return state.tasks.filter((t) => !t.deletedAt).map((t) => ({ ...t }));
     },
@@ -310,13 +359,26 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
         ...state.tasks.map((record) => ({ entity: 'tasks' as const, record: structuredClone(record) })),
         ...state.rewards.map((record) => ({ entity: 'rewards' as const, record: structuredClone(record) })),
         ...state.badges.map((record) => ({ entity: 'badges' as const, record: structuredClone(record) })),
+        ...state.playerProfiles.map((record) => ({ entity: 'player_profiles' as const, record: structuredClone(record) })),
       ];
     },
     merge(items) {
       let applied = 0;
       for (const item of items) {
         if (!isValidItem(item)) continue;
-        const list = (item.entity === 'habits' ? state.habits : item.entity === 'tasks' ? state.tasks : item.entity === 'rewards' ? state.rewards : item.entity === 'badges' ? state.badges : state.logs) as SyncItem['record'][];
+        const list = (
+          item.entity === 'habits'
+            ? state.habits
+            : item.entity === 'tasks'
+              ? state.tasks
+              : item.entity === 'rewards'
+                ? state.rewards
+                : item.entity === 'badges'
+                  ? state.badges
+                  : item.entity === 'player_profiles'
+                    ? state.playerProfiles
+                    : state.logs
+        ) as SyncItem['record'][];
         const index = list.findIndex((r) => r.id === item.record.id);
         if (index === -1) {
           list.push(structuredClone(item.record));

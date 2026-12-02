@@ -116,6 +116,33 @@ test('badges: add (idempotent), list, remove (tombstone), and persist across sto
   await assert.rejects(() => reloaded.removeBadge(input.id), RangeError);
 });
 
+test('playerProfile: get, save singleton freeze state, validate shields, and persist across storage', async () => {
+  const storage = stubStorage();
+  let tick = 0;
+  const repo = createStorageRepo(storage, () => new Date(NOW.getTime() + (++tick) * 1000));
+  assert.equal(await repo.getPlayerProfile(), null);
+
+  const earned = await repo.savePlayerProfile({ streakShields: 2 });
+  assert.equal(earned.id, 'default');
+  assert.equal(earned.streakShields, 2);
+  assert.equal(earned.lastFreezeUsedAt, null);
+
+  const usedAt = '2026-10-30T10:05:00.000Z';
+  const afterFreeze = await repo.savePlayerProfile({ streakShields: 1, lastFreezeUsedAt: usedAt });
+  assert.equal(afterFreeze.id, 'default');
+  assert.equal(afterFreeze.streakShields, 1);
+  assert.equal(afterFreeze.lastFreezeUsedAt, usedAt);
+  assert.equal(afterFreeze.createdAt, earned.createdAt);
+  assert.ok(afterFreeze.updatedAt > earned.updatedAt);
+
+  const reloaded = createStorageRepo(storage, () => NOW);
+  assert.deepEqual(await reloaded.getPlayerProfile(), afterFreeze);
+  assert.ok(reloaded.snapshot().some((item) => item.entity === 'player_profiles' && item.record.id === 'default'));
+
+  await assert.rejects(() => reloaded.savePlayerProfile({ streakShields: -1 }), RangeError);
+  await assert.rejects(() => reloaded.savePlayerProfile({ streakShields: 1.5 }), RangeError);
+});
+
 test('storage repo starts empty on corrupt or wrong-shape data', async () => {
   for (const bad of ['{not json', '"hello"', '{"habits":1,"logs":[]}']) {
     const repo = createStorageRepo(stubStorage({ 'habit:v1': bad }), () => NOW);

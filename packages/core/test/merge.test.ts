@@ -85,6 +85,36 @@ test('merge: badges LWW and tombstone wins on version tie', async () => {
   assert.equal(repo.merge([{ entity: 'badges', record: { id: 'bad', createdAt: T1.toISOString() } as never }]), 0);
 });
 
+test('merge: player_profiles LWW converges, tombstone wins on tie, malformed rejected', async () => {
+  const repo = createMemoryRepo();
+  const profile = {
+    id: 'default',
+    streakShields: 2,
+    lastFreezeUsedAt: null as string | null,
+    createdAt: T1.toISOString(),
+    updatedAt: T1.toISOString(),
+    deletedAt: null as string | null,
+  };
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: profile }]), 1);
+  assert.equal((await repo.getPlayerProfile())?.streakShields, 2);
+
+  const newer = { ...profile, streakShields: 1, lastFreezeUsedAt: T2.toISOString(), updatedAt: T2.toISOString() };
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: newer }]), 1);
+  assert.deepEqual(await repo.getPlayerProfile(), newer);
+  // Older profile must not overwrite newer freeze cooldown
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: profile }]), 0);
+  assert.equal((await repo.getPlayerProfile())?.lastFreezeUsedAt, T2.toISOString());
+
+  // Tombstone wins on version tie
+  const tomb = { ...newer, deletedAt: T2.toISOString() };
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: tomb }]), 1);
+  assert.equal(await repo.getPlayerProfile(), null);
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: newer }]), 0);
+
+  // Malformed negative shields rejected
+  assert.equal(repo.merge([{ entity: 'player_profiles', record: { ...newer, id: 'bad', streakShields: -1 } }]), 0);
+});
+
 test('merge skips malformed items', async () => {
   const repo = createMemoryRepo();
   const bad = [

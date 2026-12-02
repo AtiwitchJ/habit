@@ -21,6 +21,7 @@ export interface PlayerProfile {
   gold: number;
   attributes: PlayerAttributes;
   streakShields: number;
+  lastFreezeUsedAt?: string | null; // เวลาที่ใช้ฟรีซกันสตรีคครั้งล่าสุด (ISO-8601)
   createdAt: string;
   updatedAt: string;
 }

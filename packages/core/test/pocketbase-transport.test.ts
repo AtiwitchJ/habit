@@ -163,6 +163,39 @@ test('badges push, pull, and tombstone sync across devices through PocketBase', 
   assert.deepEqual(await b.repo.listBadges(), []);
 });
 
+test('player_profiles and freeze/skip habit_logs converge across devices through PocketBase', async () => {
+  const pb = new FakePb();
+  let t = 1;
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => new Date(1_700_000_000_000 + (++t) * 1000) });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+  const h = await a.repo.addHabit(water);
+  const freezeAt = '2026-10-30T10:00:00.000Z';
+  const freezeLog = await a.repo.addLog({ habitId: h.id, logicalDate: '2026-10-30', kind: 'freeze', value: 0, occurredAt: freezeAt, isRetroactive: false });
+  await a.repo.addLog({ habitId: h.id, logicalDate: '2026-10-31', kind: 'skip', value: 0, occurredAt: '2026-10-31T10:00:00.000Z', isRetroactive: false });
+  await a.repo.savePlayerProfile({ streakShields: 1, lastFreezeUsedAt: freezeAt });
+
+  await a.engine.sync();
+  await b.engine.sync();
+
+  const bLogs = await b.repo.listLogs(h.id);
+  assert.deepEqual(bLogs.map((l) => l.kind), ['freeze', 'skip']);
+  const bProfile = await b.repo.getPlayerProfile();
+  assert.equal(bProfile?.streakShields, 1);
+  assert.equal(bProfile?.lastFreezeUsedAt, freezeAt);
+  assert.ok(pb.rows.some((r) => r.entity === 'player_profiles' && r.cid === 'default'));
+
+  // Deleting a freeze log propagates tombstone across devices
+  await a.repo.removeLog(freezeLog.id);
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.deepEqual((await b.repo.listLogs(h.id)).map((l) => l.kind), ['skip']);
+});
+
 test('two devices converge through the PocketBase transport', async () => {
   const pb = new FakePb();
   const mk = (t: number) => {
