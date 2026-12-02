@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { currentLogicalDate, safeBoundary } from '@habit/core/logical-date';
+import { currentLogicalDate, safeBoundary, type DayBoundary } from '@habit/core/logical-date';
 import type { HabitRecord } from '@habit/core/repo';
 import { AccountBar } from './components/AccountBar.tsx';
 import { claimDevice, isGuest, pb, setGuest } from './cloud.ts';
@@ -120,6 +120,7 @@ export function App() {
       ) : screen === 'today' ? (
         <Today
           today={today}
+          boundary={boundary}
           onAdd={() => setScreen('add')}
           onEdit={(habit) => {
             setEditingHabit(habit);

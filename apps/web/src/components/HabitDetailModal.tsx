@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { heatmapLevels } from '@habit/core/heatmap';
 import { addDays, startOfIsoWeek, type LogicalDate } from '@habit/core/logical-date';
 import type { HabitRecord, LogRecord } from '@habit/core/repo';
@@ -29,7 +29,9 @@ interface Props {
   onFreeze(note?: string): void;
   onClearExcused(): void;
   onArchive(): void;
+  onPin(): void;
   onDelete(): void;
+  confirmDeleteOnOpen?: boolean;
 }
 
 export function HabitDetailModal({
@@ -47,11 +49,15 @@ export function HabitDetailModal({
   onFreeze,
   onClearExcused,
   onArchive,
+  onPin,
   onDelete,
+  confirmDeleteOnOpen = false,
 }: Props) {
   const [note, setNote] = useState('');
   const [showNoteInput, setShowNoteInput] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => setConfirmDelete(confirmDeleteOnOpen), [habit.id, confirmDeleteOnOpen]);
 
   const stats: HabitDetailStats = useMemo(
     () => computeHabitStats(habit, logs, today),
@@ -426,9 +432,12 @@ export function HabitDetailModal({
           <button type="button" className="secondary" onClick={onArchive}>
             {habit.archivedAt ? '📂 Unarchive habit' : '📦 Archive habit'}
           </button>
+          {!habit.archivedAt && <button type="button" className="secondary" aria-pressed={!!habit.pinnedAt} onClick={onPin}>
+            {habit.pinnedAt ? '📌 Unpin from Today' : '📍 Pin to Today'}
+          </button>}
           {confirmDelete ? (
             <div className="confirm-delete-box">
-              <span>Are you sure?</span>
+              <span>ลบ “{habit.name}” ออกจากรายการใช่ไหม? ประวัติ การ์ดรางวัล และ XP จะยังเก็บไว้</span>
               <button
                 type="button"
                 className="danger"
@@ -437,10 +446,10 @@ export function HabitDetailModal({
                   onClose();
                 }}
               >
-                Yes, Delete
+                ลบ habit นี้
               </button>
               <button type="button" onClick={() => setConfirmDelete(false)}>
-                Cancel
+                ยกเลิก
               </button>
             </div>
           ) : (
@@ -449,7 +458,7 @@ export function HabitDetailModal({
               className="danger"
               onClick={() => setConfirmDelete(true)}
             >
-              🗑️ Delete
+              🗑️ ลบ habit
             </button>
           )}
         </div>

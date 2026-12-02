@@ -1,6 +1,12 @@
 import type { HabitRecord } from '@habit/core/repo';
 import type { HabitSummary } from '@habit/core/summary';
 import { streakUnit } from '@habit/core/streak';
+import type { BadgeProgress } from '@habit/core/badge';
+import { MilestoneBanner } from './MilestoneBanner.tsx';
+import type { ProgressRingResult, TwoDayRuleState } from '@habit/core/streakVisuals';
+import { ProgressRing } from './ProgressRing.tsx';
+import { TwoDayRuleBanner } from './TwoDayRuleBanner.tsx';
+import { HabitOverflowMenu } from './HabitOverflowMenu.tsx';
 
 interface Props {
   habit: HabitRecord;
@@ -9,11 +15,19 @@ interface Props {
   selected: boolean;
   isSkipped?: boolean;
   isFrozen?: boolean;
+  badgeProgress?: BadgeProgress;
+  progressRing?: ProgressRingResult;
+  twoDayRule?: TwoDayRuleState;
+  onTogglePin?(): void;
+  onEdit?(): void;
+  onArchive?(): void;
+  onDelete?(): void;
   onSelect(): void;
   onOpenDetail(): void;
   onToggle(): void;
   onPlus(): void;
   onMinus(): void;
+  onProtect?(): void;
 }
 
 export function HabitRow({
@@ -23,11 +37,19 @@ export function HabitRow({
   selected,
   isSkipped,
   isFrozen,
+  badgeProgress,
+  progressRing,
+  twoDayRule,
+  onTogglePin,
+  onEdit,
+  onArchive,
+  onDelete,
   onSelect,
   onOpenDetail,
   onToggle,
   onPlus,
   onMinus,
+  onProtect,
 }: Props) {
   const unit = streakUnit(habit.schedule);
   const isQuantitative = habit.kind === 'quantitative';
@@ -49,7 +71,7 @@ export function HabitRow({
         }}
         style={{ cursor: 'pointer' }}
       >
-        {habit.icon || '✨'}
+        {progressRing ? <ProgressRing result={progressRing} color={habit.color} size={52} /> : (habit.icon || '✨')}
       </div>
 
       {/* Main Details */}
@@ -62,8 +84,9 @@ export function HabitRow({
         }}
       >
         <div className="habit-title">
-          {habit.name}
+          {habit.icon || '✨'} {habit.name}
           {habit.archivedAt && <span style={{ opacity: 0.6, fontSize: '0.8rem', marginLeft: '6px' }}>(Archived)</span>}
+          {habit.archivedAt && habit.pinnedAt && <span style={{ color: 'var(--accent)', fontSize: '.78rem', marginLeft: 6 }}>📌 จะกลับมาปักหมุดเมื่อกู้คืน</span>}
         </div>
 
         <div className="habit-meta-row">
@@ -100,6 +123,14 @@ export function HabitRow({
           </div>
         )}
       </button>
+
+      {onTogglePin && <button type="button" aria-pressed={!!habit.pinnedAt} aria-label={habit.pinnedAt ? `เลิกปักหมุด ${habit.name}` : `ปักหมุด ${habit.name}`} title={habit.pinnedAt ? 'เลิกปักหมุด' : 'ปักหมุดไว้ด้านบน'} onClick={onTogglePin} style={{ width: 42, height: 42, padding: 0, flex: 'none', borderColor: habit.pinnedAt ? 'var(--accent)' : 'var(--border)', background: habit.pinnedAt ? 'var(--accent-soft)' : 'var(--surface)', color: habit.pinnedAt ? 'var(--accent-text)' : 'var(--muted)' }}>{habit.pinnedAt ? '📌' : '📍'}</button>}
+
+      {onEdit && onArchive && onDelete && <HabitOverflowMenu habit={habit} onEdit={onEdit} onArchive={onArchive} onDelete={onDelete} />}
+
+      {onProtect && !summary.done && !isSkipped && !isFrozen && (
+        <button type="button" className="excused-tag" title={`Protect ${habit.name}'s streak`} aria-label={`Protect ${habit.name}'s streak`} onClick={onProtect} style={{ padding: '8px 10px' }}>🛡️</button>
+      )}
 
       {/* Action Controls */}
       {isSkipped || isFrozen ? (
@@ -152,6 +183,8 @@ export function HabitRow({
           </button>
         </div>
       )}
+      {badgeProgress?.nextBadge && <div className={`hue-${habit.color ?? 'green'}`} style={{ gridColumn: '1 / -1', margin: '0 4px 8px' }}><MilestoneBanner progress={badgeProgress} habitColor={habit.color} /></div>}
+      {twoDayRule && <div style={{ gridColumn: '1 / -1', margin: '0 4px 8px' }}><TwoDayRuleBanner state={twoDayRule} habitName={habit.name} /></div>}
     </li>
   );
 }

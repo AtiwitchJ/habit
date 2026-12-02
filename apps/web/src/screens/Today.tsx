@@ -15,6 +15,10 @@ import { heatmapLevels } from '@habit/core/heatmap';
 import { addDays, startOfIsoWeek, type LogicalDate } from '@habit/core/logical-date';
 import type { HabitRecord, LogRecord } from '@habit/core/repo';
 import { applyXp, createDefaultPlayerProfile } from '@habit/core/gamification';
+import { evaluateBadges, getBadgeDefinition, ruleOf, type BadgeAward } from '@habit/core/badge';
+import { evaluateStreak } from '@habit/core/streak';
+import { awardFreeze, DEFAULT_FREEZE_CONFIG, evaluateFreezeDay, gracePeriodActive, useFreeze, type FreezeDecision } from '@habit/core/freeze';
+import type { DayBoundary } from '@habit/core/logical-date';
 import {
   createInitialFamiliar,
   petFamiliar,
@@ -69,11 +73,42 @@ import { StriatalChunkingHub } from '../components/StriatalChunkingHub.tsx';
 import { MemoryReconsolidationHub } from '../components/MemoryReconsolidationHub.tsx';
 import { PhasicDopamineRPEHub } from '../components/PhasicDopamineRPEHub.tsx';
 import { SomaticMarkerHub } from '../components/SomaticMarkerHub.tsx';
+import { SelfDeterminationHub } from '../components/SelfDeterminationHub.tsx';
+import { BadgeShelf } from '../components/BadgeShelf.tsx';
+import { BadgeToast } from '../components/BadgeToast.tsx';
+import { ShieldIndicator } from '../components/ShieldIndicator.tsx';
+import { FreezeConfirmDialog } from '../components/FreezeConfirmDialog.tsx';
+import { FreezeToast } from '../components/FreezeToast.tsx';
+import { GraceBanner } from '../components/GraceBanner.tsx';
+import { SkipToggle } from '../components/SkipToggle.tsx';
+import { StatisticsScreen } from '../components/StatisticsScreen.tsx';
+import { computeProgressRing, evaluateTwoDayRule } from '@habit/core/streakVisuals';
+import { HabitRingList } from '../components/HabitRingList.tsx';
+import { HapticToast } from '../components/HapticToast.tsx';
+import { useHaptic } from '../hooks/useHaptic.ts';
+import { HabitReorderDialog } from '../components/HabitReorderDialog.tsx';
+import { HabitManageScreen } from '../components/HabitManageScreen.tsx';
+import { UndoToast } from '../components/UndoToast.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
 const FAMILIAR_KEY = 'habit_anima_familiar_v1';
+const FREEZE_PROFILE_KEY = 'habit:freeze-profile';
+const FREEZE_SKIP_KEY = 'habit:skip-days-enabled';
 
+function loadFreezeProfile(): { streakShields: number; lastFreezeUsedAt: string | null } {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FREEZE_PROFILE_KEY) ?? 'null');
+    return {
+      streakShields: Number.isInteger(parsed?.streakShields) && parsed.streakShields >= 0 ? parsed.streakShields : 0,
+      lastFreezeUsedAt: typeof parsed?.lastFreezeUsedAt === 'string' ? parsed.lastFreezeUsedAt : null,
+    };
+  } catch { return { streakShields: 0, lastFreezeUsedAt: null }; }
+}
+
+function loadSkipDaysEnabled(): boolean {
+  try { return localStorage.getItem(FREEZE_SKIP_KEY) !== 'false'; } catch { return true; }
+}
 function loadStoredFamiliar(): AnimaFamiliar {
   try {
     const raw = localStorage.getItem(FAMILIAR_KEY);
@@ -114,37 +149,75 @@ function getHabitSlot(habit: HabitRecord): 'morning' | 'afternoon' | 'evening' |
 
 export function Today({
   today,
+  boundary,
   onAdd,
   onEdit,
 }: {
   today: LogicalDate;
+  boundary: DayBoundary;
   onAdd(): void;
   onEdit?(habit: HabitRecord): void;
 }) {
   const [habits, setHabits] = useState<HabitRecord[]>([]);
   const [logs, setLogs] = useState<Record<string, LogRecord[]>>({});
   const [rewards, setRewards] = useState<{ xp: number; gold: number }[]>([]);
+  const [badgeAwards, setBadgeAwards] = useState<BadgeAward[]>([]);
+  const [freshBadges, setFreshBadges] = useState<BadgeAward[]>([]);
+  const [freezeProfile, setFreezeProfile] = useState(loadFreezeProfile);
+  const [skipDaysEnabled, setSkipDaysEnabled] = useState(loadSkipDaysEnabled);
+  const [freezePrompt, setFreezePrompt] = useState<{ habit: HabitRecord; date: LogicalDate; decision: FreezeDecision } | null>(null);
+  const [freezeToast, setFreezeToast] = useState('');
+  const [freezeToastTitle, setFreezeToastTitle] = useState('❄️ สตรีคได้รับการคุ้มครอง');
   const [rewardMessage, setRewardMessage] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [offset, setOffset] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
+  const [deletePromptHabitId, setDeletePromptHabitId] = useState<string | null>(null);
+  const [undoHabit, setUndoHabit] = useState<{ id: string; name: string } | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
-  const [view, setView] = useState<'habits' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'psychological_flexibility' | 'allostatic_load' | 'ofc_reward_value' | 'striatal_chunking' | 'memory_reconsolidation' | 'phasic_dopamine' | 'somatic_marker' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
+  const [reorderOpen, setReorderOpen] = useState(false);
+  const [view, setView] = useState<'habits' | 'manage_habits' | 'badges' | 'statistics' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'psychological_flexibility' | 'allostatic_load' | 'ofc_reward_value' | 'striatal_chunking' | 'memory_reconsolidation' | 'phasic_dopamine' | 'somatic_marker' | 'self_determination' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
   const [familiar, setFamiliar] = useState<AnimaFamiliar>(loadStoredFamiliar);
+  const { trigger: triggerHaptic, soundEnabled, setSoundEnabled } = useHaptic();
+  const freezeConfig = { ...DEFAULT_FREEZE_CONFIG, skipDaysEnabled };
+  const isGraceWindow = gracePeriodActive(boundary, freezeConfig.gracePeriodMinutes, new Date());
 
   const running = useRef(false);
+  const previousToday = useRef(today);
   const date = addDays(today, -offset);
+  const totalXp = rewards.reduce((sum, reward) => sum + reward.xp, 0);
+  const totalGold = rewards.reduce((sum, reward) => sum + reward.gold, 0);
+  const player = { ...applyXp(createDefaultPlayerProfile('local-player'), totalXp).updatedPlayer, gold: totalGold, ...freezeProfile };
+  const badgeResult = useMemo(() => evaluateBadges({
+    habits,
+    getLogs: (habitId) => logs[habitId] ?? [],
+    today,
+    awarded: badgeAwards,
+  }), [habits, logs, today, badgeAwards]);
 
   const reload = useCallback(async () => {
-    const list = await repo.listHabits();
+    const list = await repo.listHabits({ includeArchived: true });
     const entries = await Promise.all(list.map(async (habit) => [habit.id, await repo.listLogs(habit.id)] as const));
+    const storedProfile = await repo.getPlayerProfile();
+    let profile = storedProfile;
+    if (!profile) {
+      const legacyProfile = loadFreezeProfile();
+      if (legacyProfile.streakShields > 0 || legacyProfile.lastFreezeUsedAt !== null) {
+        profile = await repo.savePlayerProfile(legacyProfile);
+        try { localStorage.removeItem(FREEZE_PROFILE_KEY); } catch {}
+      }
+    }
     setHabits(list);
     setLogs(Object.fromEntries(entries));
+    setBadgeAwards(await repo.listBadges());
     setRewards(await repo.listRewards());
+    setFreezeProfile(profile
+      ? { streakShields: profile.streakShields, lastFreezeUsedAt: profile.lastFreezeUsedAt }
+      : { streakShields: 0, lastFreezeUsedAt: null });
     setLoaded(true);
   }, []);
 
@@ -168,9 +241,59 @@ export function Today({
     }
   };
 
+  const evaluateAndSaveBadges = async () => {
+    const currentHabits = await repo.listHabits();
+    const currentEntries = await Promise.all(currentHabits.map(async (habit) => [habit.id, await repo.listLogs(habit.id)] as const));
+    const currentLogs = Object.fromEntries(currentEntries);
+    const storedAwards = await repo.listBadges();
+    const result = evaluateBadges({
+      habits: currentHabits,
+      getLogs: (habitId) => currentLogs[habitId] ?? [],
+      today,
+      awarded: storedAwards,
+    });
+    for (const award of result.newlyAwarded) {
+      await repo.addBadge(award);
+      const definition = getBadgeDefinition(award.badgeId);
+      if (definition) await repo.addReward({ logId: award.id, xp: definition.xpBonus, gold: definition.goldBonus });
+    }
+    setBadgeAwards(await repo.listBadges());
+    if (result.newlyAwarded.length > 0) setFreshBadges(result.newlyAwarded);
+  };
+
+  const completeWithShieldTracking = async (habit: HabitRecord, logicalDate: LogicalDate, note?: string, amount?: number) => {
+    const beforeLogs = await repo.listLogs(habit.id);
+    const streakBefore = evaluateStreak(ruleOf(habit), beforeLogs, today).current;
+    const reward = await checkInWithReward(repo, habit, logicalDate, today, new Date(), note, amount);
+    if (!reward) return reward;
+    const afterLogs = await repo.listLogs(habit.id);
+    const streakAfter = evaluateStreak(ruleOf(habit), afterLogs, today).current;
+    const shieldsEarned = Math.max(0,
+      Math.floor(streakAfter / freezeConfig.earnShieldEveryDays) - Math.floor(streakBefore / freezeConfig.earnShieldEveryDays),
+    );
+    if (shieldsEarned > 0) {
+      const updated = awardFreeze({ ...player, ...freezeProfile }, shieldsEarned, freezeConfig);
+      if (updated.streakShields > freezeProfile.streakShields) {
+        const next = { streakShields: updated.streakShields, lastFreezeUsedAt: freezeProfile.lastFreezeUsedAt };
+        const saved = await repo.savePlayerProfile(next);
+        setFreezeProfile({ streakShields: saved.streakShields, lastFreezeUsedAt: saved.lastFreezeUsedAt });
+        setFreezeToastTitle('🛡️ ได้รับโล่คุ้มครองเพิ่ม');
+        setFreezeToast(`รักษาสตรีคครบ ${freezeConfig.earnShieldEveryDays} วัน · ได้รับโล่เพิ่ม ${updated.streakShields - freezeProfile.streakShields} อัน`);
+      }
+    }
+    return reward;
+  };
+
+  useEffect(() => {
+    if (previousToday.current === today) return;
+    previousToday.current = today;
+    void evaluateAndSaveBadges().catch((cause) => setError(cause instanceof Error ? cause.message : String(cause)));
+  }, [today]);
+
   const rewardedCheckIn = async (habit: HabitRecord, note?: string, amount?: number) => {
-    const reward = await checkInWithReward(repo, habit, date, today, new Date(), note, amount);
+    const reward = await completeWithShieldTracking(habit, date, note, amount);
     if (reward) {
+      triggerHaptic();
       setRewardMessage(`✨ ได้รับ ${reward.xp} XP และ 🪙 ${reward.gold} Gold!`);
       setFamiliar((prev) => {
         const next = {
@@ -180,6 +303,7 @@ export function Today({
         saveStoredFamiliar(next);
         return next;
       });
+      await evaluateAndSaveBadges();
     }
   };
 
@@ -188,6 +312,57 @@ export function Today({
     setFamiliar(res.updatedFamiliar);
     saveStoredFamiliar(res.updatedFamiliar);
     setRewardMessage(res.result.message);
+  };
+
+  const handleSkipSetting = (enabled: boolean) => {
+    setSkipDaysEnabled(enabled);
+    try { localStorage.setItem(FREEZE_SKIP_KEY, String(enabled)); } catch {}
+  };
+
+  const handleProtectHabit = (habit: HabitRecord) => {
+    const targetDate = isGraceWindow ? addDays(today, -1) : date;
+    const targetSummary = summarize(habit, logs[habit.id] ?? [], targetDate, today);
+    const alreadyExcused = (logs[habit.id] ?? []).some((log) => !log.deletedAt && (log.kind === 'skip' || log.kind === 'freeze') && log.logicalDate === targetDate);
+    const decision = evaluateFreezeDay({
+      profile: { ...player, ...freezeProfile },
+      config: freezeConfig,
+      today: targetDate,
+      now: new Date(),
+      boundary,
+      todayDone: targetSummary.done,
+      todayExcused: alreadyExcused,
+    });
+    if (decision.mode === 'grace') {
+      setOffset(1);
+      setView('habits');
+      setSelectedId(habit.id);
+      return;
+    }
+    setFreezePrompt({ habit, date: targetDate, decision });
+  };
+
+  const confirmFreezeAction = async () => {
+    if (!freezePrompt) return;
+    const { habit, date: targetDate, decision } = freezePrompt;
+    if (decision.mode === 'freeze') {
+      const result = useFreeze({ ...player, ...freezeProfile }, freezeConfig, targetDate, new Date());
+      if (!result.success) {
+        setError(result.reason);
+        setFreezePrompt(null);
+        return;
+      }
+      await freezeDay(repo, habit, targetDate, today, undefined, new Date());
+      const next = { streakShields: result.updatedProfile.streakShields, lastFreezeUsedAt: result.updatedProfile.lastFreezeUsedAt ?? null };
+      const saved = await repo.savePlayerProfile(next);
+      setFreezeProfile({ streakShields: saved.streakShields, lastFreezeUsedAt: saved.lastFreezeUsedAt });
+      setFreezeToastTitle('❄️ สตรีคได้รับการคุ้มครอง');
+      setFreezeToast(`ใช้ฟรีซปกป้อง ${habit.name} แล้ว · เหลือโล่ ${next.streakShields} อัน`);
+    } else if (decision.mode === 'skip') {
+      await skipDay(repo, habit, targetDate, today);
+      setFreezeToastTitle('⏭️ ข้ามวันนี้แล้ว');
+      setFreezeToast(`ข้าม ${habit.name} วันนี้โดยเจตนาแล้ว · ไม่ใช้โล่`);
+    }
+    setFreezePrompt(null);
   };
 
   const handleDispatchExpedition = () => {
@@ -217,12 +392,15 @@ export function Today({
     awardedXP: number
   ) => {
     try {
+      let didCheckIn = false;
       for (const c of checkins) {
         const habit = habits.find((h) => h.id === c.habitId);
         if (habit) {
-          await checkInWithReward(repo, habit, date, today, new Date(), 'Routine Flow Complete', c.value);
+          const reward = await completeWithShieldTracking(habit, c.date as LogicalDate, 'Routine Flow Complete', c.value);
+          didCheckIn ||= !!reward;
         }
       }
+      if (didCheckIn) await evaluateAndSaveBadges();
       setFamiliar((prev) => {
         const next = {
           ...prev,
@@ -270,10 +448,6 @@ export function Today({
     void reload();
   };
 
-  const totalXp = rewards.reduce((sum, reward) => sum + reward.xp, 0);
-  const totalGold = rewards.reduce((sum, reward) => sum + reward.gold, 0);
-  const player = { ...applyXp(createDefaultPlayerProfile('local-player'), totalXp).updatedPlayer, gold: totalGold };
-
   const activeHabits = useMemo(() => habits.filter((h) => !h.archivedAt), [habits]);
   const archivedHabits = useMemo(() => habits.filter((h) => !!h.archivedAt), [habits]);
   const displayedHabits = viewArchived ? archivedHabits : activeHabits;
@@ -287,6 +461,13 @@ export function Today({
     () => displayedHabits.map((habit) => ({ habit, summary: summarize(habit, logs[habit.id] ?? [], date, today) })),
     [displayedHabits, logs, date, today],
   );
+
+  const graceDate = addDays(today, -1);
+  const hasGraceCandidate = isGraceWindow && habits.some((habit) => {
+    const previousSummary = summarize(habit, logs[habit.id] ?? [], graceDate, today);
+    const excused = (logs[habit.id] ?? []).some((log) => !log.deletedAt && (log.kind === 'skip' || log.kind === 'freeze') && log.logicalDate === graceDate);
+    return previousSummary.due && !previousSummary.done && !excused;
+  });
 
   const supplementRows = viewArchived ? [] : rows.filter((row) => row.habit.group === 'supplements');
   const dueRows = rows.filter((row) => (viewArchived || row.habit.group !== 'supplements') && row.summary.due);
@@ -327,6 +508,11 @@ export function Today({
     const habitLogs = logs[habit.id] ?? [];
     const isSkipped = habitLogs.some((l) => !l.deletedAt && l.kind === 'skip' && l.logicalDate === date);
     const isFrozen = habitLogs.some((l) => !l.deletedAt && l.kind === 'freeze' && l.logicalDate === date);
+    const graceSummary = summarize(habit, habitLogs, graceDate, today);
+    const graceExcused = habitLogs.some((l) => !l.deletedAt && (l.kind === 'skip' || l.kind === 'freeze') && l.logicalDate === graceDate);
+    const canProtect = date === today && !viewArchived && (isGraceWindow
+      ? graceSummary.due && !graceSummary.done && !graceExcused
+      : summary.due && !summary.done && !isSkipped && !isFrozen);
 
     return (
       <HabitRow
@@ -337,6 +523,26 @@ export function Today({
         selected={habit.id === selected?.id}
         isSkipped={isSkipped}
         isFrozen={isFrozen}
+        badgeProgress={badgeResult.progress.find((progress) => progress.habitId === habit.id)}
+        progressRing={computeProgressRing(ruleOf(habit), habitLogs, startOfIsoWeek(today), today, today, habit.id)}
+        twoDayRule={evaluateTwoDayRule(ruleOf(habit), habitLogs, today)}
+        onTogglePin={!viewArchived ? () => run(async () => {
+          if (habit.pinnedAt) await repo.unpinHabit(habit.id);
+          else await repo.pinHabit(habit.id);
+        }) : undefined}
+        onEdit={() => {
+          if (onEdit) onEdit(habit);
+          else setDetailHabit(habit);
+        }}
+        onArchive={() => run(async () => {
+          if (habit.archivedAt) await repo.unarchiveHabit(habit.id);
+          else await repo.archiveHabit(habit.id);
+        })}
+        onDelete={() => {
+          setDeletePromptHabitId(habit.id);
+          setDetailHabit(habit);
+        }}
+        onProtect={canProtect ? () => handleProtectHabit(habit) : undefined}
         onSelect={() => setSelectedId(habit.id)}
         onOpenDetail={() => setDetailHabit(habit)}
         onToggle={() => run(() => (habit.quit
@@ -352,43 +558,22 @@ export function Today({
     <>
       <PlayerHud player={player} />
 
-      {rewardMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          style={{
-            margin: '12px 0',
-            padding: '10px 16px',
-            borderRadius: '999px',
-            background: 'linear-gradient(135deg, var(--accent) 0%, #059669 100%)',
-            color: '#fff',
-            fontWeight: 700,
-            fontSize: '0.9rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            boxShadow: '0 4px 16px var(--accent-glow)',
-            animation: 'springPop 0.3s ease',
-          }}
-        >
-          <span>{rewardMessage}</span>
-          <button
-            type="button"
-            onClick={() => setRewardMessage('')}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#fff',
-              padding: '0 4px',
-              fontSize: '1rem',
-              cursor: 'pointer',
-              boxShadow: 'none',
-            }}
-          >
-            ✕
-          </button>
-        </div>
-      )}
+      <ShieldIndicator player={player} config={freezeConfig} today={today} />
+      <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', margin: '12px 0' }}>
+        <span style={{ fontWeight: 600 }}>การดูแลสตรีค</span>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '.9rem', cursor: 'pointer' }}><input type="checkbox" checked={soundEnabled} onChange={(event) => setSoundEnabled(event.target.checked)} />เสียงตอบรับ</label>
+        <SkipToggle enabled={skipDaysEnabled} onChange={handleSkipSetting} />
+      </div>
+      {hasGraceCandidate && <GraceBanner onCheckIn={() => { setOffset(1); setView('habits'); }} />}
+
+      {view === 'habits' && !viewArchived && <HabitRingList habits={habits} logs={logs} today={today} onSelect={(habit) => { setSelectedId(habit.id); setDetailHabit(habit); }} />}
+
+      {freshBadges.length > 0 && <BadgeToast awards={freshBadges} onDismiss={() => setFreshBadges([])} />}
+      {undoHabit && <UndoToast habitName={undoHabit.name} onDismiss={() => setUndoHabit(null)} onUndo={() => void run(async () => { await repo.restoreHabit(undoHabit.id); setUndoHabit(null); })} />}
+      {reorderOpen && <HabitReorderDialog habits={activeHabits} onClose={() => setReorderOpen(false)} onSave={async (orderedIds) => { await repo.reorderHabits(orderedIds); await reload(); }} />}
+      {freezeToast && <FreezeToast message={freezeToast} title={freezeToastTitle} onDismiss={() => setFreezeToast('')} />}
+      {freezePrompt && <FreezeConfirmDialog habit={freezePrompt.habit} decision={freezePrompt.decision} onCancel={() => setFreezePrompt(null)} onConfirm={() => void run(confirmFreezeAction)} />}
+      {rewardMessage && <HapticToast message={rewardMessage} onDismiss={() => setRewardMessage('')} />}
 
       {/* Main Tab Navigation */}
       <nav className="view-toggle" aria-label="Habit views" style={{ marginTop: '14px', marginBottom: '14px' }}>
@@ -399,6 +584,30 @@ export function Today({
           onClick={() => setView('habits')}
         >
           ⚡ นิสัย (Habits)
+        </button>
+        <button
+          type="button"
+          className={view === 'badges' ? 'active' : ''}
+          aria-pressed={view === 'badges'}
+          onClick={() => setView('badges')}
+        >
+          🏅 ตราสะสม ({badgeResult.allAwarded.length})
+        </button>
+        <button
+          type="button"
+          className={view === 'statistics' ? 'active' : ''}
+          aria-pressed={view === 'statistics'}
+          onClick={() => setView('statistics')}
+        >
+          📊 สถิติ
+        </button>
+        <button
+          type="button"
+          className={view === 'manage_habits' ? 'active' : ''}
+          aria-pressed={view === 'manage_habits'}
+          onClick={() => setView('manage_habits')}
+        >
+          ⚙️ จัดการนิสัย
         </button>
         <button
           type="button"
@@ -690,6 +899,14 @@ export function Today({
         </button>
         <button
           type="button"
+          className={view === 'self_determination' ? 'active' : ''}
+          aria-pressed={view === 'self_determination'}
+          onClick={() => setView('self_determination')}
+        >
+          🌱 เจตจำนงอิสระ (Self-Determination)
+        </button>
+        <button
+          type="button"
           className={view === 'sanctuary' ? 'active' : ''}
           aria-pressed={view === 'sanctuary'}
           onClick={() => setView('sanctuary')}
@@ -722,7 +939,21 @@ export function Today({
         </button>
       </nav>
 
-      {view === 'everyday' ? (
+      {view === 'manage_habits' ? (
+        <HabitManageScreen
+          habits={archivedHabits}
+          onRestore={(habit) => void run(async () => { await repo.unarchiveHabit(habit.id); })}
+          onEdit={(habit) => { setDetailHabit(habit); setView('habits'); }}
+          onDelete={(habit) => void run(async () => {
+            await repo.removeHabit(habit.id);
+            setUndoHabit({ id: habit.id, name: habit.name });
+          })}
+        />
+      ) : view === 'badges' ? (
+        <BadgeShelf progress={badgeResult.progress} awards={badgeResult.allAwarded} habits={habits} />
+      ) : view === 'statistics' ? (
+        <StatisticsScreen habits={habits} logs={logs} today={today} onSelectHabit={(habit) => setDetailHabit(habit)} />
+      ) : view === 'everyday' ? (
         <EverydayBoard
           habits={displayedHabits}
           logs={logs}
@@ -1203,6 +1434,19 @@ export function Today({
           }}
           onSyncNotification={(msg) => setError(msg)}
         />
+      ) : view === 'self_determination' ? (
+        <SelfDeterminationHub
+          userPrana={familiar.prana}
+          habits={habits.map((h) => ({ id: h.id, name: h.name, icon: h.icon }))}
+          onAwardPrana={(amount) => {
+            setFamiliar((prev) => {
+              const updated = { ...prev, prana: Math.min(prev.maxPrana, prev.prana + amount) };
+              saveStoredFamiliar(updated);
+              return updated;
+            });
+          }}
+          onSyncNotification={(msg) => setError(msg)}
+        />
       ) : view === 'sanctuary' ? (
         <AnimaSanctuaryCanvas
           familiar={familiar}
@@ -1449,6 +1693,9 @@ export function Today({
               </button>
             </div>
           )}
+          {!viewArchived && activeHabits.length > 1 && <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '8px 0' }}>
+            <button type="button" onClick={() => setReorderOpen(true)} aria-haspopup="dialog">↕️ จัดเรียงนิสัย</button>
+          </div>}
 
           {error && <p className="error">{error}</p>}
 
@@ -1520,9 +1767,10 @@ export function Today({
               logs={logs[detailHabit.id] ?? []}
               today={today}
               selectedDate={date}
-              onClose={() => setDetailHabit(null)}
+              onClose={() => { setDetailHabit(null); setDeletePromptHabitId(null); }}
               onEdit={(h) => {
                 setDetailHabit(null);
+                setDeletePromptHabitId(null);
                 onEdit?.(h);
               }}
               onToggle={(note) =>
@@ -1546,18 +1794,26 @@ export function Today({
               onClearExcused={() => run(() => removeExcusedDay(repo, detailHabit, date))}
               onArchive={() =>
                 run(async () => {
-                  await repo.updateHabit(detailHabit.id, {
-                    archivedAt: detailHabit.archivedAt ? null : new Date().toISOString(),
-                  });
+                  if (detailHabit.archivedAt) await repo.unarchiveHabit(detailHabit.id);
+                  else await repo.archiveHabit(detailHabit.id);
                   setDetailHabit(null);
                 })
               }
+              onPin={() => run(async () => {
+                const updated = detailHabit.pinnedAt
+                  ? await repo.unpinHabit(detailHabit.id)
+                  : await repo.pinHabit(detailHabit.id);
+                setDetailHabit(updated);
+              })}
               onDelete={() =>
                 run(async () => {
                   await repo.removeHabit(detailHabit.id);
+                  setUndoHabit({ id: detailHabit.id, name: detailHabit.name });
                   setDetailHabit(null);
+                  setDeletePromptHabitId(null);
                 })
               }
+              confirmDeleteOnOpen={deletePromptHabitId === detailHabit.id}
             />
           )}
         </>

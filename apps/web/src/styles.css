@@ -372,6 +372,71 @@ select:focus, input:focus {
   box-shadow: 0 0 0 2px var(--accent-glow), var(--shadow-elevated);
 }
 
+.habit-overflow { position: relative; flex: none; }
+.habit-overflow > summary {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.habit-overflow > summary::-webkit-details-marker { display: none; }
+.habit-overflow[open] > summary { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
+.habit-overflow-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 7px);
+  right: 0;
+  width: 188px;
+  padding: 6px;
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-elevated);
+}
+.habit-overflow-menu button { justify-content: flex-start; border: 0; border-radius: 11px; background: transparent; padding: 9px 10px; font-size: .9rem; }
+.habit-overflow-menu button.danger { color: var(--danger); margin-left: 0; }
+.habit-overflow-menu button:hover { background: var(--accent-soft); box-shadow: none; }
+
+.habit-manage-screen { display: grid; gap: 14px; }
+.habit-manage-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.habit-manage-header h2 { margin: 0; }
+.habit-manage-header p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.habit-manage-count { flex: none; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-text); font-size: .82rem; font-weight: 700; }
+.habit-manage-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.habit-manage-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.habit-manage-identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.habit-manage-icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--accent-soft); color: var(--accent-text); font-size: 1.25rem; }
+.habit-manage-identity strong, .habit-manage-identity small { display: block; }
+.habit-manage-identity strong { overflow-wrap: anywhere; }
+.habit-manage-identity small { margin-top: 2px; color: var(--muted); font-size: .78rem; }
+.habit-manage-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.habit-manage-actions button { padding: 7px 11px; font-size: .86rem; }
+.habit-manage-actions .danger { margin-left: 0; }
+.habit-manage-screen .modal-content { width: min(430px, 100%); }
+.habit-manage-screen .modal-content h2 { margin-bottom: 8px; }
+.habit-manage-screen .modal-content p { color: var(--muted); }
+.habit-undo-toast { position: fixed; z-index: 80; left: 50%; bottom: max(22px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(540px, calc(100vw - 28px)); display: flex; align-items: center; gap: 12px; padding: 11px 12px 11px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-elevated); animation: springPop .22s ease-out; }
+.habit-undo-toast span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.habit-undo-toast button { color: var(--accent-text); background: var(--accent-soft); border: 0; padding: 8px 13px; }
+.habit-undo-toast .habit-undo-dismiss { width: 34px; height: 34px; padding: 0; color: var(--muted); background: transparent; }
+
+@media (max-width: 560px) {
+  .habit-manage-header, .habit-manage-item { align-items: flex-start; }
+  .habit-manage-item { flex-direction: column; }
+  .habit-manage-actions { justify-content: flex-start; width: 100%; }
+  .habit-manage-count { font-size: .74rem; }
+}
+
 /* Habit Icon Box */
 .habit-icon-box {
   width: 48px;
