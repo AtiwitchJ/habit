@@ -115,6 +115,58 @@ test('merge: player_profiles LWW converges, tombstone wins on tie, malformed rej
   assert.equal(repo.merge([{ entity: 'player_profiles', record: { ...newer, id: 'bad', streakShields: -1 } }]), 0);
 });
 
+test('merge: habits tombstone wins on equal version tie and never resurrects', async () => {
+  const repo = createMemoryRepo();
+  const live = habit();
+  assert.equal(repo.merge([{ entity: 'habits', record: live }]), 1);
+  const tomb = habit({ deletedAt: T1.toISOString(), updatedAt: T1.toISOString() });
+  assert.equal(repo.merge([{ entity: 'habits', record: tomb }]), 1);
+  assert.deepEqual(await repo.listHabits(), []);
+  assert.equal(repo.merge([{ entity: 'habits', record: live }]), 0);
+  assert.deepEqual(await repo.listHabits(), []);
+});
+
+test('merge: habits LWW converges edit, archive/unarchive, pin/unpin, and order', async () => {
+  const repo = createMemoryRepo();
+  const T3 = new Date('2026-10-30T12:00:00Z');
+  repo.merge([{ entity: 'habits', record: habit({ name: 'v1', order: 2, archivedAt: null, pinnedAt: null }) }]);
+  assert.equal(
+    repo.merge([{ entity: 'habits', record: habit({ name: 'v2', order: 0, archivedAt: T2.toISOString(), pinnedAt: T2.toISOString(), updatedAt: T2.toISOString() }) }]),
+    1,
+  );
+  // Stale write ignored
+  assert.equal(repo.merge([{ entity: 'habits', record: habit({ name: 'stale', order: 9, updatedAt: T1.toISOString() }) }]), 0);
+  let [current] = await repo.listHabits();
+  assert.equal(current.name, 'v2');
+  assert.equal(current.order, 0);
+  assert.equal(current.archivedAt, T2.toISOString());
+  assert.equal(current.pinnedAt, T2.toISOString());
+
+  // Newer unarchive & unpin wins
+  assert.equal(
+    repo.merge([{ entity: 'habits', record: habit({ name: 'v2', order: 1, archivedAt: null, pinnedAt: null, updatedAt: T3.toISOString() }) }]),
+    1,
+  );
+  [current] = await repo.listHabits();
+  assert.equal(current.archivedAt, null);
+  assert.equal(current.pinnedAt, null);
+  assert.equal(current.order, 1);
+});
+
+test('merge: habits accepts legacy records and rejects malformed lifecycle fields', async () => {
+  const repo = createMemoryRepo();
+  const legacy = habit();
+  delete (legacy as Partial<HabitRecord>).archivedAt;
+  delete (legacy as Partial<HabitRecord>).order;
+  assert.equal(repo.merge([{ entity: 'habits', record: legacy }]), 1);
+
+  assert.equal(repo.merge([{ entity: 'habits', record: habit({ id: 'bad-order', order: Number.NaN }) }]), 0);
+  assert.equal(repo.merge([{ entity: 'habits', record: habit({ id: 'bad-color', color: 'neon' as never }) }]), 0);
+  assert.equal(repo.merge([{ entity: 'habits', record: habit({ id: 'bad-arch', archivedAt: 123 as never }) }]), 0);
+  assert.equal(repo.merge([{ entity: 'habits', record: habit({ id: 'bad-pin', pinnedAt: true as never }) }]), 0);
+  assert.equal((await repo.listHabits()).length, 1);
+});
+
 test('merge skips malformed items', async () => {
   const repo = createMemoryRepo();
   const bad = [

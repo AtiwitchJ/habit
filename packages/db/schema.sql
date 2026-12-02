@@ -58,6 +58,7 @@ CREATE TABLE habits (
   sort_order      REAL NOT NULL DEFAULT 0,
   group_name      TEXT CHECK (group_name IS NULL OR group_name = 'supplements'),
   archived_at     TEXT,
+  pinned_at       TEXT,
   field_hlc       TEXT NOT NULL DEFAULT '{}',
   hlc             TEXT NOT NULL,
   device_id       TEXT NOT NULL REFERENCES devices (id),

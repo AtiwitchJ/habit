@@ -23,6 +23,7 @@ export interface HabitRecord {
   color?: Hue; // unset = green
   step?: number; // amount one tap adds (quantitative); unset = about a tenth of target
   archivedAt?: string | null;
+  pinnedAt?: string | null;
   order?: number;
   group?: 'supplements';
   createdAt: string;
@@ -104,16 +105,69 @@ export type HabitPatch = Partial<
     | 'color'
     | 'step'
     | 'archivedAt'
+    | 'pinnedAt'
     | 'order'
     | 'group'
   >
 >;
 
+export interface ListHabitsOptions {
+  includeArchived?: boolean;
+}
+
+// Deterministic ordering across devices: active before archived, pinned first, then order/pinnedAt/createdAt/id.
+export function sortHabits(habits: readonly HabitRecord[]): HabitRecord[] {
+  return [...habits].sort((a, b) => {
+    const archDiff = Number(Boolean(a.archivedAt)) - Number(Boolean(b.archivedAt));
+    if (archDiff !== 0) return archDiff;
+    if (!a.archivedAt) {
+      const pinDiff = Number(Boolean(b.pinnedAt)) - Number(Boolean(a.pinnedAt));
+      if (pinDiff !== 0) return pinDiff;
+    }
+    const orderDiff = (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER);
+    if (orderDiff !== 0) return orderDiff;
+    const pinTimeDiff = (a.pinnedAt ?? '').localeCompare(b.pinnedAt ?? '');
+    if (pinTimeDiff !== 0) return pinTimeDiff;
+    const createdDiff = a.createdAt.localeCompare(b.createdAt);
+    if (createdDiff !== 0) return createdDiff;
+    return a.id.localeCompare(b.id);
+  });
+}
+
+function validateHabitFields(fields: Partial<HabitRecord>): void {
+  if (fields.name !== undefined && (typeof fields.name !== 'string' || fields.name.trim().length === 0)) {
+    throw new RangeError('Habit name must be a non-empty string');
+  }
+  if (fields.target !== undefined && (typeof fields.target !== 'number' || !Number.isFinite(fields.target) || fields.target <= 0)) {
+    throw new RangeError('Habit target must be > 0');
+  }
+  if (fields.step !== undefined && (typeof fields.step !== 'number' || !Number.isFinite(fields.step) || fields.step <= 0)) {
+    throw new RangeError('Habit step must be > 0');
+  }
+  if (fields.color !== undefined && !HUES.includes(fields.color)) {
+    throw new RangeError(`Unsupported habit color: ${String(fields.color)}`);
+  }
+  if (fields.order !== undefined && (typeof fields.order !== 'number' || !Number.isFinite(fields.order))) {
+    throw new RangeError('Habit order must be a finite number');
+  }
+  if (fields.archivedAt !== undefined && fields.archivedAt !== null && typeof fields.archivedAt !== 'string') {
+    throw new RangeError('Habit archivedAt must be an ISO string or null');
+  }
+  if (fields.pinnedAt !== undefined && fields.pinnedAt !== null && typeof fields.pinnedAt !== 'string') {
+    throw new RangeError('Habit pinnedAt must be an ISO string or null');
+  }
+}
+
 // Async so a SQLite-backed repo can replace the in-memory one without touching the UI.
 export interface HabitRepo {
-  listHabits(): Promise<HabitRecord[]>;
+  listHabits(options?: ListHabitsOptions): Promise<HabitRecord[]>;
   addHabit(input: NewHabit): Promise<HabitRecord>;
   updateHabit(id: string, patch: HabitPatch): Promise<HabitRecord>;
+  archiveHabit(id: string): Promise<HabitRecord>;
+  unarchiveHabit(id: string): Promise<HabitRecord>;
+  pinHabit(id: string): Promise<HabitRecord>;
+  unpinHabit(id: string): Promise<HabitRecord>;
+  reorderHabits(orderedIds: string[]): Promise<HabitRecord[]>;
   removeHabit(id: string): Promise<void>;
   listLogs(habitId: string): Promise<LogRecord[]>;
   addLog(input: NewLog): Promise<LogRecord>;
@@ -166,7 +220,17 @@ export type LocalRepo = HabitRepo & SyncAccess;
 function isValidItem(item: SyncItem): boolean {
   const record = item?.record as unknown as Record<string, unknown> | undefined;
   if (!record || typeof record.id !== 'string' || !record.id || typeof record.createdAt !== 'string') return false;
-  if (item.entity === 'habits') return typeof record.name === 'string' && (record.group === undefined || record.group === 'supplements');
+  if (item.entity === 'habits') {
+    return (
+      typeof record.name === 'string' &&
+      record.name.trim().length > 0 &&
+      (record.group === undefined || record.group === 'supplements') &&
+      (record.color === undefined || HUES.includes(record.color as Hue)) &&
+      (record.order === undefined || (typeof record.order === 'number' && Number.isFinite(record.order))) &&
+      (record.archivedAt === undefined || record.archivedAt === null || typeof record.archivedAt === 'string') &&
+      (record.pinnedAt === undefined || record.pinnedAt === null || typeof record.pinnedAt === 'string')
+    );
+  }
   if (item.entity === 'tasks') return typeof record.title === 'string';
   if (item.entity === 'habit_logs') return typeof record.habitId === 'string' && typeof record.logicalDate === 'string';
   if (item.entity === 'rewards') return typeof record.logId === 'string' && typeof record.xp === 'number' && typeof record.gold === 'number';
@@ -224,21 +288,92 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
   };
 
   return {
-    async listHabits() {
-      return state.habits.filter((h) => !h.deletedAt).map((h) => ({ ...h }));
+    async listHabits(options) {
+      const includeArchived = options?.includeArchived ?? true;
+      const live = state.habits.filter((h) => !h.deletedAt && (includeArchived || !h.archivedAt));
+      return sortHabits(live).map((h) => ({ ...h }));
     },
     async addHabit(input) {
+      validateHabitFields(input);
       const at = now();
-      const habit: HabitRecord = { ...input, id: uuidv7(at.getTime()), createdAt: at.toISOString(), updatedAt: at.toISOString(), deletedAt: null };
+      const liveOrders = state.habits.filter((h) => !h.deletedAt && typeof h.order === 'number' && Number.isFinite(h.order)).map((h) => h.order as number);
+      const nextOrder = liveOrders.length > 0 ? Math.max(...liveOrders) + 1 : state.habits.filter((h) => !h.deletedAt).length;
+      const habit: HabitRecord = {
+        ...input,
+        order: input.order ?? nextOrder,
+        archivedAt: input.archivedAt ?? null,
+        pinnedAt: input.pinnedAt ?? null,
+        id: uuidv7(at.getTime()),
+        createdAt: at.toISOString(),
+        updatedAt: at.toISOString(),
+        deletedAt: null,
+      };
       state.habits.push(habit);
       save();
       return { ...habit };
     },
     async updateHabit(id, patch) {
+      validateHabitFields(patch);
       const habit = liveHabit(id);
       Object.assign(habit, patch, { updatedAt: now().toISOString() });
       save();
       return { ...habit };
+    },
+    async archiveHabit(id) {
+      const habit = liveHabit(id);
+      if (habit.archivedAt) return { ...habit };
+      const at = now().toISOString();
+      habit.archivedAt = at;
+      habit.updatedAt = at;
+      save();
+      return { ...habit };
+    },
+    async unarchiveHabit(id) {
+      const habit = liveHabit(id);
+      if (!habit.archivedAt) return { ...habit };
+      habit.archivedAt = null;
+      habit.updatedAt = now().toISOString();
+      save();
+      return { ...habit };
+    },
+    async pinHabit(id) {
+      const habit = liveHabit(id);
+      if (habit.pinnedAt) return { ...habit };
+      const at = now().toISOString();
+      habit.pinnedAt = at;
+      habit.updatedAt = at;
+      save();
+      return { ...habit };
+    },
+    async unpinHabit(id) {
+      const habit = liveHabit(id);
+      if (!habit.pinnedAt) return { ...habit };
+      habit.pinnedAt = null;
+      habit.updatedAt = now().toISOString();
+      save();
+      return { ...habit };
+    },
+    async reorderHabits(orderedIds) {
+      const seen = new Set<string>();
+      const ordered: HabitRecord[] = [];
+      for (const id of orderedIds) {
+        if (seen.has(id)) continue;
+        seen.add(id);
+        ordered.push(liveHabit(id));
+      }
+      const rest = sortHabits(state.habits.filter((h) => !h.deletedAt && !seen.has(h.id)));
+      const fullOrder = [...ordered, ...rest];
+      const at = now().toISOString();
+      let changed = false;
+      fullOrder.forEach((habit, index) => {
+        if (habit.order !== index) {
+          habit.order = index;
+          habit.updatedAt = at;
+          changed = true;
+        }
+      });
+      if (changed) save();
+      return sortHabits(state.habits.filter((h) => !h.deletedAt)).map((h) => ({ ...h }));
     },
     async removeHabit(id) {
       const habit = liveHabit(id);

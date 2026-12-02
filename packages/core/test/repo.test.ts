@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createMemoryRepo, createStorageRepo, tryStorage, type NewHabit, type StorageLike } from '../src/repo.ts';
+import { createMemoryRepo, createStorageRepo, sortHabits, tryStorage, type NewHabit, type StorageLike } from '../src/repo.ts';
 
 const NOW = new Date('2026-10-30T10:00:00Z');
 const water: NewHabit = { name: 'Drink water', kind: 'quantitative', target: 2000, unit: 'ml', schedule: { type: 'daily' }, startDate: '2026-10-29' };
@@ -141,6 +141,121 @@ test('playerProfile: get, save singleton freeze state, validate shields, and per
 
   await assert.rejects(() => reloaded.savePlayerProfile({ streakShields: -1 }), RangeError);
   await assert.rejects(() => reloaded.savePlayerProfile({ streakShields: 1.5 }), RangeError);
+});
+
+test('habits: updateHabit edits fields, bumps updatedAt, and rejects invalid patches', async () => {
+  let tick = 0;
+  const repo = createMemoryRepo({ now: () => new Date(NOW.getTime() + (++tick) * 1000) });
+  const habit = await repo.addHabit(water);
+
+  const edited = await repo.updateHabit(habit.id, {
+    name: 'Hydrate',
+    target: 2500,
+    unit: 'ml',
+    color: 'teal',
+    icon: '💧',
+    schedule: { type: 'weekdays', days: [1, 3, 5] },
+  });
+  assert.equal(edited.name, 'Hydrate');
+  assert.equal(edited.target, 2500);
+  assert.equal(edited.color, 'teal');
+  assert.equal(edited.icon, '💧');
+  assert.deepEqual(edited.schedule, { type: 'weekdays', days: [1, 3, 5] });
+  assert.ok(edited.updatedAt > habit.updatedAt);
+
+  await assert.rejects(() => repo.updateHabit(habit.id, { name: '   ' }), RangeError);
+  await assert.rejects(() => repo.updateHabit(habit.id, { target: 0 }), RangeError);
+  await assert.rejects(() => repo.updateHabit(habit.id, { step: -1 }), RangeError);
+  await assert.rejects(() => repo.updateHabit(habit.id, { color: 'magenta' as never }), RangeError);
+  await assert.rejects(() => repo.updateHabit(habit.id, { order: Number.NaN }), RangeError);
+});
+
+test('habits: archiveHabit & unarchiveHabit preserve logs and pinnedAt, includeArchived filters', async () => {
+  let tick = 0;
+  const repo = createMemoryRepo({ now: () => new Date(NOW.getTime() + (++tick) * 1000) });
+  const habit = await repo.addHabit(water);
+  await repo.addLog(logInput(habit.id));
+  const pinned = await repo.pinHabit(habit.id);
+  assert.ok(pinned.pinnedAt);
+
+  const archived = await repo.archiveHabit(habit.id);
+  assert.ok(archived.archivedAt);
+  assert.equal(archived.pinnedAt, pinned.pinnedAt);
+  assert.deepEqual(await repo.listHabits({ includeArchived: false }), []);
+  assert.equal((await repo.listHabits()).length, 1);
+  assert.equal((await repo.listLogs(habit.id)).length, 1);
+
+  const restored = await repo.unarchiveHabit(habit.id);
+  assert.equal(restored.archivedAt, null);
+  assert.equal(restored.pinnedAt, pinned.pinnedAt);
+  assert.equal((await repo.listHabits({ includeArchived: false })).length, 1);
+});
+
+test('habits: pinHabit & unpinHabit toggle pinnedAt and sortHabits orders deterministically', async () => {
+  let tick = 0;
+  const repo = createMemoryRepo({ now: () => new Date(NOW.getTime() + (++tick) * 1000) });
+  const a = await repo.addHabit({ ...water, name: 'A' });
+  const b = await repo.addHabit({ ...water, name: 'B' });
+  const c = await repo.addHabit({ ...water, name: 'C' });
+
+  await repo.pinHabit(c.id);
+  assert.deepEqual((await repo.listHabits()).map((h) => h.name), ['C', 'A', 'B']);
+
+  await repo.archiveHabit(a.id);
+  assert.deepEqual((await repo.listHabits()).map((h) => h.name), ['C', 'B', 'A']);
+  assert.deepEqual(sortHabits(await repo.listHabits()).map((h) => h.name), ['C', 'B', 'A']);
+
+  const unpinned = await repo.unpinHabit(c.id);
+  assert.equal(unpinned.pinnedAt, null);
+  assert.deepEqual((await repo.listHabits({ includeArchived: false })).map((h) => h.name), ['B', 'C']);
+});
+
+test('habits: reorderHabits updates changed orders atomically in one save and persists across storage', async () => {
+  const storage = stubStorage();
+  let tick = 0;
+  let saves = 0;
+  const mem = createMemoryRepo({
+    now: () => new Date(NOW.getTime() + (++tick) * 1000),
+    onChange: () => { saves++; },
+  });
+  const a = await mem.addHabit({ ...water, name: 'A' });
+  const b = await mem.addHabit({ ...water, name: 'B' });
+  const c = await mem.addHabit({ ...water, name: 'C' });
+  const savesBefore = saves;
+
+  const reordered = await mem.reorderHabits([c.id, a.id, b.id]);
+  assert.equal(saves, savesBefore + 1);
+  assert.deepEqual(reordered.map((h) => [h.name, h.order]), [['C', 0], ['A', 1], ['B', 2]]);
+  // Repeating identical order should not bump updatedAt or trigger another save
+  const updatedA = reordered.find((h) => h.id === a.id)!.updatedAt;
+  const savesAfterFirst = saves;
+  const noop = await mem.reorderHabits([c.id, a.id, b.id]);
+  assert.equal(saves, savesAfterFirst);
+  assert.equal(noop.find((h) => h.id === a.id)!.updatedAt, updatedA);
+  await assert.rejects(() => mem.reorderHabits(['missing-id']), RangeError);
+
+  const persisted = createStorageRepo(storage, () => new Date(NOW.getTime() + (++tick) * 1000));
+  const s1 = await persisted.addHabit({ ...water, name: 'First' });
+  const s2 = await persisted.addHabit({ ...water, name: 'Second' });
+  await persisted.reorderHabits([s2.id, s1.id]);
+  const reloaded = createStorageRepo(storage, () => NOW);
+  assert.deepEqual((await reloaded.listHabits()).map((h) => h.name), ['Second', 'First']);
+});
+
+test('habits: removeHabit tombstones only the habit (Option A preserves logs/rewards/badges) across reload', async () => {
+  const storage = stubStorage();
+  const repo = createStorageRepo(storage, () => NOW);
+  const habit = await repo.addHabit(water);
+  const { log } = await repo.addCompletionWithReward(logInput(habit.id), { xp: 15, gold: 5 });
+  await repo.addBadge({ id: `badge:${habit.id}:streak_3`, habitId: habit.id, badgeId: 'streak_3', earnedAt: NOW.toISOString(), streakAt: 3 });
+
+  await repo.removeHabit(habit.id);
+  const reloaded = createStorageRepo(storage, () => NOW);
+  assert.deepEqual(await reloaded.listHabits(), []);
+  assert.equal(reloaded.snapshot().find((i) => i.entity === 'habits' && i.record.id === habit.id)?.record.deletedAt, NOW.toISOString());
+  assert.equal((await reloaded.listLogs(habit.id)).length, 1);
+  assert.equal((await reloaded.listRewards()).some((r) => r.logId === log.id), true);
+  assert.equal((await reloaded.listBadges()).length, 1);
 });
 
 test('storage repo starts empty on corrupt or wrong-shape data', async () => {

@@ -196,6 +196,47 @@ test('player_profiles and freeze/skip habit_logs converge across devices through
   assert.deepEqual((await b.repo.listLogs(h.id)).map((l) => l.kind), ['skip']);
 });
 
+test('habits lifecycle (edit, archive/unarchive, pin/unpin, reorder, tombstone delete) converges across devices through PocketBase', async () => {
+  const pb = new FakePb();
+  let t = 1;
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => new Date(1_700_000_000_000 + (++t) * 1000) });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+  const h1 = await a.repo.addHabit({ ...water, name: 'Water' });
+  const h2 = await a.repo.addHabit({ ...water, name: 'Walk' });
+  await a.repo.updateHabit(h1.id, { name: 'Hydrate', color: 'blue', icon: '💧', target: 2500 });
+  await a.repo.pinHabit(h2.id);
+  await a.repo.reorderHabits([h2.id, h1.id]);
+  await a.engine.sync();
+  await b.engine.sync();
+
+  const bList1 = await b.repo.listHabits();
+  assert.deepEqual(bList1.map((h) => h.name), ['Walk', 'Hydrate']);
+  assert.ok(bList1[0].pinnedAt);
+  assert.equal(bList1[1].color, 'blue');
+  assert.equal(bList1[1].target, 2500);
+
+  await b.repo.archiveHabit(h2.id);
+  await b.engine.sync();
+  await a.engine.sync();
+  assert.deepEqual((await a.repo.listHabits({ includeArchived: false })).map((h) => h.name), ['Hydrate']);
+  const aArchived = (await a.repo.listHabits()).find((h) => h.id === h2.id)!;
+  assert.ok(aArchived.archivedAt);
+  assert.ok(aArchived.pinnedAt);
+
+  await a.repo.unarchiveHabit(h2.id);
+  await a.repo.removeHabit(h1.id);
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.deepEqual((await b.repo.listHabits()).map((h) => h.name), ['Walk']);
+  assert.equal((await b.repo.listHabits())[0].archivedAt, null);
+  assert.ok((await b.repo.listHabits())[0].pinnedAt);
+});
+
 test('two devices converge through the PocketBase transport', async () => {
   const pb = new FakePb();
   const mk = (t: number) => {
