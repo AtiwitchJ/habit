@@ -48,7 +48,7 @@ export function startOfIsoWeek(date: LogicalDate): LogicalDate {
   return addDays(date, 1 - isoWeekday(date));
 }
 
-function wallClock(instant: Date, timeZone: string): { date: LogicalDate; minutes: number } {
+export function wallClock(instant: Date, timeZone: string): { date: LogicalDate; minutes: number } {
   let formatter = partsFormatters.get(timeZone);
   if (!formatter) {
     // Throws RangeError on an unknown timeZone, which is the behavior we want.

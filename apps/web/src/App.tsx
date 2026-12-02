@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { currentLogicalDate, safeBoundary, type DayBoundary } from '@habit/core/logical-date';
-import type { HabitRecord } from '@habit/core/repo';
+import { repo } from './repo-local.ts';
+import type { HabitPatch, HabitRecord } from '@habit/core/repo';
 import { AccountBar } from './components/AccountBar.tsx';
+import { SyncStatusBadge } from './components/SyncStatusBadge.tsx';
+import { SyncConflictDialog } from './components/SyncConflictDialog.tsx';
+import { PwaInstallButton } from './components/PwaInstallButton.tsx';
 import { claimDevice, isGuest, pb, setGuest } from './cloud.ts';
 import { persistent, storage } from './repo-local.ts';
 import { AddHabit } from './screens/AddHabit.tsx';
@@ -10,7 +14,7 @@ import { Login } from './screens/Login.tsx';
 import { Today } from './screens/Today.tsx';
 import { startReminders } from './reminders.ts';
 import { browserTimeZone, loadRolloverMinutes, saveRolloverMinutes } from './settings.ts';
-import { startSync, type SyncStatus } from './sync-runner.ts';
+import { startSync, type SyncConflict, type SyncStatus } from './sync-runner.ts';
 
 function greeting(hour: number): { text: string; icon: string } {
   if (hour < 12) return { text: 'อรุณสวัสดิ์! ก้าวเล็กๆ ที่สม่ำเสมอสร้างผลลัพธ์ที่ยิ่งใหญ่', icon: '🌅' };
@@ -25,6 +29,7 @@ export function App() {
   const [user, setUser] = useState(() => (pb?.authStore.isValid ? pb.authStore.record : null));
   const [guest, setGuestState] = useState(isGuest);
   const [status, setStatus] = useState<SyncStatus>({ state: 'syncing' });
+  const [syncConflicts, setSyncConflicts] = useState<SyncConflict[]>([]);
   const [notificationPermission, setNotificationPermission] = useState(() => 'Notification' in window ? Notification.permission : 'unsupported');
   const [, tick] = useState(0);
 
@@ -44,7 +49,10 @@ export function App() {
   useEffect(() => {
     if (!pb || !userId) return;
     if (!claimDevice(userId)) return; // page is reloading with local data cleared
-    return startSync(pb, userId, setStatus);
+    return startSync(pb, userId, setStatus, (conflicts) => setSyncConflicts((current) => {
+      const incoming = new Map(conflicts.map((conflict) => [conflict.habitId, conflict]));
+      return [...current.filter((conflict) => !incoming.has(conflict.habitId)), ...conflicts];
+    }));
   }, [userId]);
 
   const { boundary, warning } = useMemo(() => safeBoundary(browserTimeZone(), rolloverMinutes), [rolloverMinutes]);
@@ -61,6 +69,34 @@ export function App() {
     setGuestState(value);
   };
 
+  const resolveConflict = async (conflict: SyncConflict, version: 'local' | 'remote') => {
+    const chosen = version === 'local' ? conflict.local : conflict.remote;
+    const patch: HabitPatch = {
+      name: chosen.name,
+      kind: chosen.kind,
+      quit: chosen.quit,
+      target: chosen.target,
+      unit: chosen.unit,
+      schedule: chosen.schedule,
+      startDate: chosen.startDate,
+      reminderTime: chosen.reminderTime,
+      reminderTimes: chosen.reminderTimes,
+      icon: chosen.icon,
+      color: chosen.color,
+      step: chosen.step,
+      archivedAt: chosen.archivedAt,
+      pinnedAt: chosen.pinnedAt,
+      order: chosen.order,
+      group: chosen.group,
+    };
+    try {
+      await repo.updateHabit(conflict.habitId, patch);
+      setSyncConflicts((current) => current.filter((item) => item.habitId !== conflict.habitId));
+    } catch (cause) {
+      setStatus((current) => ({ ...current, state: 'error', error: cause instanceof Error ? cause.message : String(cause) }));
+    }
+  };
+
   return (
     <main>
       <div className="topbar">
@@ -70,6 +106,7 @@ export function App() {
             Habits
           </h1>
         </div>
+        <PwaInstallButton />
         <label>
           เริ่มวันใหม่
           <select
@@ -97,6 +134,7 @@ export function App() {
           </p>
         );
       })()}
+      <SyncStatusBadge status={status} syncEnabled={Boolean(pb && user)} />
       {(!pb || !needsLogin) && (
         <p className="banner">
           Reminders work while this app is open. Set a reminder time when editing a habit.{' '}
@@ -109,6 +147,7 @@ export function App() {
       {!persistent && <p className="banner">Storage is unavailable. Your data will not persist after you close this tab.</p>}
       {warning && <p className="banner">{warning}</p>}
       {pb && user && <AccountBar pb={pb} userId={user.id} email={String(user.email ?? '')} status={status} />}
+      {syncConflicts[0] && <SyncConflictDialog conflict={syncConflicts[0]} onChoose={(version) => void resolveConflict(syncConflicts[0], version)} onDismiss={() => setSyncConflicts((current) => current.slice(1))} />}
       {pb && !user && guest && (
         <p className="account">
           Not signed in. Your habits are stored on this device only.

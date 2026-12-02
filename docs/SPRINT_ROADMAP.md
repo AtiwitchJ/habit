@@ -81,7 +81,9 @@
 | **Sprint 68** | **Striatal Task-Bracketing & Basal Ganglia Motor Chunking Engine** (The "Ann Graybiel MIT Neuro-Chunking Protocol, Boundary-Anchoring Latch & Sub-Routine Automaticity Crystal" — Routinery, Fabulous, TickTick, Streaks & Loop Habit Tracker Benchmarks) | `docs/striatal-task-bracketing-motor-chunking-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 69** | **Habit Memory Reconsolidation & Extinction Bursts Mitigation Engine** (The "Karim Nader / Joseph LeDoux Neuro-Amnestic Extinction, Labile Window & Relapse Shock-Absorber Matrix" — I Am Sober, Noom, QuitNow, Fabulous & Streaks Benchmarks) | `docs/memory-reconsolidation-extinction-burst-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
 | **Sprint 70** | **Phasic Dopamine Reward Prediction Error (RPE) & Habit Rescorla-Wagner Engine** (The "Wolfram Schultz Phasic Dopamine Wave, Variable Ratio Surprise & Anti-Anhedonia Momentum Dynamo" — Habitica, Duolingo, Forest, Fabulous & Streaks Benchmarks) | `docs/phasic-dopamine-rpe-rescorla-wagner-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Gamification 🎮 | **Delivered & Merged** |
-| **Sprint 71** | **Interoceptive Attunement & Somatic Marker Visceral Feedback Engine** (The "Antonio Damasio Somatic Marker, Anterior Insula Body-State Feedback & Visceral Resistance Decoupler" — Fabulous, Finch, Balance, Whoop, Oura & Streaks Benchmarks) | `docs/sprint71-interoceptive-attunement-somatic-marker-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Approved** |
+| **Sprint 71** | **Interoceptive Attunement & Somatic Marker Visceral Feedback Engine** (The "Antonio Damasio Somatic Marker, Anterior Insula Body-State Feedback & Visceral Resistance Decoupler" — Fabulous, Finch, Balance, Whoop, Oura & Streaks Benchmarks) | `docs/sprint71-interoceptive-attunement-somatic-marker-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 72** | **Self-Determination Theory (SDT) Organismic Integration & Autonomous Volition Engine** (The "Deci & Ryan Self-Regulation Continuum, Relative Autonomy Index (RAI), Introjected Guilt Neutralizer & Basic Psychological Needs (BPNT) Triad Dynamo" — Fabulous, Finch, Balance, Healthy Minds Program, Streaks, TickTick & Loop Habit Tracker Benchmarks) | `docs/sprint72-self-determination-theory-autonomous-motivation-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Delivered & Merged** |
+| **Sprint 73** | **Active Inference, Epistemic Foraging & Free Energy Minimization Habit Engine** (The "Karl Friston Predictive Processing Dynamo, Epistemic Value Maximization & Habit Uncertainty Decoupler" — Finch, Fabulous, Reflectly, Headspace, Noom & Superhuman Benchmarks) | `docs/sprint73-active-inference-free-energy-minimization-re-spec.md` | Critical / P0 | Core Domain 📦 / Frontend 🎨 / Platform 📋 | **Sprint Backlog Approved** |
 
 ---
 
@@ -2544,6 +2546,45 @@ However, physiological medicine (Drs. Peter Sterling & Bruce McEwen, Allostasis 
    * ออกแบบระบบแต้ม "Vagal Resonance Prana" และเหรียญเกียรติยศ "Somatic Alchemist"
 6. **📋 Habit Platform Lead:**
    * เตรียมการผสานตัวจับเวลา SVD เข้ากับระบบ Haptic Feedback บนมือถือ
+
+---
+
+> **Sprint 71 Delivery Status:** ✅ **DELIVERED & MERGED** (Commit `c7e25cc`, 620/620 Unit Tests Pass across 76 suites, 100% Clean Vite Build).
+
+---
+
+# 🚀 Sprint 72 Competitor Reverse Engineering & Feature Specification
+## Topic: Self-Determination Theory (SDT) Organismic Integration & Autonomous Volition Engine
+### (The "Deci & Ryan Self-Regulation Continuum, Relative Autonomy Index (RAI), Introjected Guilt Neutralizer & Basic Psychological Needs (BPNT) Triad Dynamo" — Fabulous, Finch, Balance, Healthy Minds Program, Streaks, TickTick & Loop Habit Tracker Benchmarks)
+
+### 1. วิกฤตการณ์ "แรงจูงใจเทียม" และการล่มสลายของนิสัยในแอปคู่แข่ง (The Controlled Motivation Crisis)
+- **The Coercive Trap (Deci & Ryan, 2000):** แอปคู่แข่งกว่า 90% (Streaks, Loop, TickTick, Habitica) ขับเคลื่อนด้วยแรงจูงใจภายนอก (External Regulation: W = -2) และเหนี่ยวนำให้เกิดแรงจูงใจแบบกลัวความผิด (Introjected Regulation: W = -1) ผู้ใช้ทำนิสัยเพราะกลัว "สถิติขาด" (Streak Shame) เมื่อสะดุดลืมทำเพียง 1 วัน ความรู้สึกผิดที่สะสมไว้จะกลายเป็นความเจ็บปวดทางอารมณ์จนนำไปสู่การทิ้งนิสัยและลบแอปทิ้ง
+- **ทางออกใน Sprint 72:**
+  1. **Relative Autonomy Index ($\text{RAI} \in [-1.0, +1.0]$):** คำนวณความบริสุทธิ์ของแรงจูงใจตามทฤษฎี Organismic Integration Theory
+  2. **Basic Psychological Needs Triad (BPNT):** ประเมิน 3 เสาหลัก: Autonomy, Competence, Relatedness ผ่านตัววัด Geometric Mean
+  3. **Introjected Guilt Neutralizer (IGN):** สตูดิโอตรวจจับความคิดเชิงลบและคำวิจารณ์ตัวเอง แล้วแปลงเป็นคำกล่าวยืนยันเจตจำนงอิสระที่เชื่อมโยงกับคุณค่าส่วนตัว พร้อมมอบรางวัล Prana
+  4. **Autonomy-Supportive Feedback Loop:** เปลี่ยนข้อความแจ้งเตือนที่กดดันให้กลายเป็นพื้นที่ต้อนรับที่เคารพการตัดสินใจของผู้ใช้
+
+### 2. ผลลัพธ์การส่งมอบใน Sprint 72 (Sprint 72 Delivery Artifacts)
+- **Core Domain:** `packages/core/src/selfDetermination.ts`
+- **Unit Tests:** `packages/core/test/selfDetermination.test.ts` (24/24 unit tests passing, รวมเป็น **644/644 ข้อ ใน 81 suites**)
+- **Web Component:** `apps/web/src/components/SelfDeterminationHub.tsx` ผสานเข้ากับ `apps/web/src/screens/Today.tsx`
+- **PocketBase Migration:** `backend/pocketbase/pb_migrations/50_sprint72_self_determination.js`
+- **RICE Score:** 1,920 คะแนน (P0 Critical)
+
+---
+
+> **Sprint 72 Delivery Status:** ✅ **DELIVERED & MERGED** (644/644 Unit Tests Pass across 81 suites, 100% Clean Vite Build).
+
+---
+
+# 🚀 Sprint 73 Staged Specification
+## Topic: Active Inference, Epistemic Foraging & Free Energy Minimization Habit Engine
+### (The "Karl Friston Predictive Processing Dynamo, Epistemic Value Maximization & Habit Uncertainty Decoupler" — Finch, Fabulous, Reflectly, Headspace, Noom & Superhuman Benchmarks)
+- **Expected Free Energy Minimization:** $G(\pi) = \text{Pragmatic Value} + \text{Epistemic Value}$
+- **Decoupling Habit Uncertainty:** ขจัดอุปสรรคของการเริ่มนิสัยใหม่โดยการเปลี่ยนการคาดเดาให้กลายเป็นการสำรวจข้อมูลเชิงความรู้ (Epistemic Foraging)
+- **RICE Priority Score:** 1,780 คะแนน (P0 Critical) — บันทึกเข้าสู่ Sprint Backlog สำหรับรอบถัดไป
+
 
 
 

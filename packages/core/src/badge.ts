@@ -4,7 +4,7 @@
 // No UI, no I/O, no browser globals. Safe under `node --experimental-strip-types`.
 
 import { type LogicalDate } from './logical-date.ts';
-import { evaluateStreak, type HabitRule, type LogRow } from './streak.ts';
+import { evaluateStreak, type HabitRule, type LogRow, type Schedule } from './streak.ts';
 import type { HabitRecord } from './repo.ts';
 import { uuidv7 } from './ids.ts';
 

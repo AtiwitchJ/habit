@@ -22,6 +22,7 @@ interface Props {
   onEdit?(): void;
   onArchive?(): void;
   onDelete?(): void;
+  floatingReward?: { id: number; xp: number; gold: number };
   onSelect(): void;
   onOpenDetail(): void;
   onToggle(): void;
@@ -44,6 +45,7 @@ export function HabitRow({
   onEdit,
   onArchive,
   onDelete,
+  floatingReward,
   onSelect,
   onOpenDetail,
   onToggle,
@@ -61,6 +63,7 @@ export function HabitRow({
 
   return (
     <li className={`row hue-${habit.color ?? 'green'}${selected ? ' selected' : ''}`}>
+      {floatingReward && <span key={floatingReward.id} className="floating-reward" aria-live="polite">✨ +{floatingReward.xp} XP · 🪙 +{floatingReward.gold} Gold</span>}
       {/* Icon Box */}
       <div
         className="habit-icon-box"

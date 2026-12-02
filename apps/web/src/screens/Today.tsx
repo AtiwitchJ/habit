@@ -14,7 +14,14 @@ import {
 import { heatmapLevels } from '@habit/core/heatmap';
 import { addDays, startOfIsoWeek, type LogicalDate } from '@habit/core/logical-date';
 import type { HabitRecord, LogRecord } from '@habit/core/repo';
-import { applyXp, createDefaultPlayerProfile } from '@habit/core/gamification';
+import {
+  applyBossDamage,
+  applyXp,
+  calculateHabitDamageToBoss,
+  createDefaultPlayerProfile,
+  type BossRecord,
+  type LevelUpResult,
+} from '@habit/core/gamification';
 import { evaluateBadges, getBadgeDefinition, ruleOf, type BadgeAward } from '@habit/core/badge';
 import { evaluateStreak } from '@habit/core/streak';
 import { awardFreeze, DEFAULT_FREEZE_CONFIG, evaluateFreezeDay, gracePeriodActive, useFreeze, type FreezeDecision } from '@habit/core/freeze';
@@ -89,12 +96,60 @@ import { useHaptic } from '../hooks/useHaptic.ts';
 import { HabitReorderDialog } from '../components/HabitReorderDialog.tsx';
 import { HabitManageScreen } from '../components/HabitManageScreen.tsx';
 import { UndoToast } from '../components/UndoToast.tsx';
+import { BossBattleCard } from '../components/BossBattleCard.tsx';
+import { LevelUpModal } from '../components/LevelUpModal.tsx';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
 const FAMILIAR_KEY = 'habit_anima_familiar_v1';
 const FREEZE_PROFILE_KEY = 'habit:freeze-profile';
 const FREEZE_SKIP_KEY = 'habit:skip-days-enabled';
+const RPG_MODE_KEY = 'habit:rpg-mode-enabled-v1';
+const RPG_BOSS_KEY = 'habit:rpg-boss-state-v1';
+
+interface RpgBossState {
+  boss: BossRecord;
+  damageDate: LogicalDate;
+  damageToday: number;
+}
+
+function createDefaultBossState(today: LogicalDate): RpgBossState {
+  const now = new Date().toISOString();
+  return {
+    boss: {
+      id: 'habit-first-boss',
+      name: 'หมอกผัดวันประกันพรุ่ง',
+      description: 'ทุกก้าวเล็ก ๆ ช่วยให้หมอกจางลง',
+      maxHp: 500,
+      currentHp: 500,
+      attackPower: 0,
+      rewards: { xp: 50, gold: 20 },
+      status: 'active',
+      createdAt: now,
+      updatedAt: now,
+    },
+    damageDate: today,
+    damageToday: 0,
+  };
+}
+
+function loadRpgEnabled(): boolean {
+  try { return localStorage.getItem(RPG_MODE_KEY) !== 'false'; } catch { return true; }
+}
+
+function loadRpgBoss(today: LogicalDate): RpgBossState {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(RPG_BOSS_KEY) ?? 'null') as RpgBossState | null;
+    if (parsed?.boss?.id && Number.isFinite(parsed.boss.currentHp) && Number.isFinite(parsed.boss.maxHp)) {
+      return { ...parsed, damageDate: today, damageToday: parsed.damageDate === today ? Math.max(0, parsed.damageToday || 0) : 0 };
+    }
+  } catch { /* Use a fresh local boss if storage is unavailable or malformed. */ }
+  return createDefaultBossState(today);
+}
+
+function saveRpgBoss(state: RpgBossState): void {
+  try { localStorage.setItem(RPG_BOSS_KEY, JSON.stringify(state)); } catch { /* Boss progress stays available for this session. */ }
+}
 
 function loadFreezeProfile(): { streakShields: number; lastFreezeUsedAt: string | null } {
   try {
@@ -165,6 +220,11 @@ export function Today({
   const [freshBadges, setFreshBadges] = useState<BadgeAward[]>([]);
   const [freezeProfile, setFreezeProfile] = useState(loadFreezeProfile);
   const [skipDaysEnabled, setSkipDaysEnabled] = useState(loadSkipDaysEnabled);
+  const [rpgEnabled, setRpgEnabled] = useState(loadRpgEnabled);
+  const [levelUpResult, setLevelUpResult] = useState<LevelUpResult | null>(null);
+  const [floatingReward, setFloatingReward] = useState<{ id: number; habitId: string; xp: number; gold: number } | null>(null);
+  const [rpgBossState, setRpgBossState] = useState<RpgBossState>(() => loadRpgBoss(today));
+  const rpgBossRef = useRef(rpgBossState);
   const [freezePrompt, setFreezePrompt] = useState<{ habit: HabitRecord; date: LogicalDate; decision: FreezeDecision } | null>(null);
   const [freezeToast, setFreezeToast] = useState('');
   const [freezeToastTitle, setFreezeToastTitle] = useState('❄️ สตรีคได้รับการคุ้มครอง');
@@ -185,6 +245,21 @@ export function Today({
   const { trigger: triggerHaptic, soundEnabled, setSoundEnabled } = useHaptic();
   const freezeConfig = { ...DEFAULT_FREEZE_CONFIG, skipDaysEnabled };
   const isGraceWindow = gracePeriodActive(boundary, freezeConfig.gracePeriodMinutes, new Date());
+
+  useEffect(() => {
+    rpgBossRef.current = rpgBossState;
+    if (rpgBossState.damageDate === today) return;
+    const next = { ...rpgBossState, damageDate: today, damageToday: 0 };
+    rpgBossRef.current = next;
+    setRpgBossState(next);
+    saveRpgBoss(next);
+  }, [today, rpgBossState]);
+
+  useEffect(() => {
+    if (!floatingReward) return;
+    const timeout = window.setTimeout(() => setFloatingReward((current) => current?.id === floatingReward.id ? null : current), 1500);
+    return () => window.clearTimeout(timeout);
+  }, [floatingReward]);
 
   const running = useRef(false);
   const previousToday = useRef(today);
@@ -295,6 +370,27 @@ export function Today({
     if (reward) {
       triggerHaptic();
       setRewardMessage(`✨ ได้รับ ${reward.xp} XP และ 🪙 ${reward.gold} Gold!`);
+      if (rpgEnabled) {
+        setFloatingReward({ id: Date.now(), habitId: habit.id, xp: reward.xp, gold: reward.gold });
+        const levelResult = applyXp(player, reward.xp).levelUpResult;
+        if (levelResult.leveledUp) setLevelUpResult(levelResult);
+
+        const currentBossState = rpgBossRef.current;
+        if (currentBossState.boss.status === 'active') {
+          const habitLogs = await repo.listLogs(habit.id);
+          const currentStreak = evaluateStreak(ruleOf(habit), habitLogs, today).current;
+          const damage = calculateHabitDamageToBoss('medium', currentStreak, player.attributes.str);
+          const damageResult = applyBossDamage(currentBossState.boss, damage);
+          const nextBossState: RpgBossState = {
+            boss: damageResult.boss,
+            damageDate: today,
+            damageToday: (currentBossState.damageDate === today ? currentBossState.damageToday : 0) + damageResult.damageDealt,
+          };
+          rpgBossRef.current = nextBossState;
+          setRpgBossState(nextBossState);
+          saveRpgBoss(nextBossState);
+        }
+      }
       setFamiliar((prev) => {
         const next = {
           ...prev,
@@ -542,6 +638,7 @@ export function Today({
           setDeletePromptHabitId(habit.id);
           setDetailHabit(habit);
         }}
+        floatingReward={rpgEnabled && floatingReward?.habitId === habit.id ? floatingReward : undefined}
         onProtect={canProtect ? () => handleProtectHabit(habit) : undefined}
         onSelect={() => setSelectedId(habit.id)}
         onOpenDetail={() => setDetailHabit(habit)}
@@ -556,24 +653,32 @@ export function Today({
 
   return (
     <>
-      <PlayerHud player={player} />
+      {rpgEnabled && <PlayerHud player={player} />}
+      {rpgEnabled && <BossBattleCard boss={rpgBossState.boss} damage={rpgBossState.damageDate === today ? rpgBossState.damageToday : 0} />}
 
       <ShieldIndicator player={player} config={freezeConfig} today={today} />
       <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', margin: '12px 0' }}>
         <span style={{ fontWeight: 600 }}>การดูแลสตรีค</span>
         <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '.9rem', cursor: 'pointer' }}><input type="checkbox" checked={soundEnabled} onChange={(event) => setSoundEnabled(event.target.checked)} />เสียงตอบรับ</label>
+        <label className="rpg-mode-toggle"><input type="checkbox" checked={rpgEnabled} onChange={(event) => {
+          const enabled = event.target.checked;
+          setRpgEnabled(enabled);
+          try { localStorage.setItem(RPG_MODE_KEY, String(enabled)); } catch { /* Keep the current preference for this session. */ }
+          if (!enabled) { setLevelUpResult(null); setFloatingReward(null); setRewardMessage(''); }
+        }} /> แสดงองค์ประกอบเกม RPG</label>
         <SkipToggle enabled={skipDaysEnabled} onChange={handleSkipSetting} />
       </div>
       {hasGraceCandidate && <GraceBanner onCheckIn={() => { setOffset(1); setView('habits'); }} />}
 
       {view === 'habits' && !viewArchived && <HabitRingList habits={habits} logs={logs} today={today} onSelect={(habit) => { setSelectedId(habit.id); setDetailHabit(habit); }} />}
 
-      {freshBadges.length > 0 && <BadgeToast awards={freshBadges} onDismiss={() => setFreshBadges([])} />}
+      {rpgEnabled && freshBadges.length > 0 && <BadgeToast awards={freshBadges} onDismiss={() => setFreshBadges([])} />}
       {undoHabit && <UndoToast habitName={undoHabit.name} onDismiss={() => setUndoHabit(null)} onUndo={() => void run(async () => { await repo.restoreHabit(undoHabit.id); setUndoHabit(null); })} />}
       {reorderOpen && <HabitReorderDialog habits={activeHabits} onClose={() => setReorderOpen(false)} onSave={async (orderedIds) => { await repo.reorderHabits(orderedIds); await reload(); }} />}
       {freezeToast && <FreezeToast message={freezeToast} title={freezeToastTitle} onDismiss={() => setFreezeToast('')} />}
       {freezePrompt && <FreezeConfirmDialog habit={freezePrompt.habit} decision={freezePrompt.decision} onCancel={() => setFreezePrompt(null)} onConfirm={() => void run(confirmFreezeAction)} />}
-      {rewardMessage && <HapticToast message={rewardMessage} onDismiss={() => setRewardMessage('')} />}
+      {rpgEnabled && rewardMessage && <HapticToast message={rewardMessage} onDismiss={() => setRewardMessage('')} />}
+      {rpgEnabled && levelUpResult && <LevelUpModal result={levelUpResult} soundEnabled={soundEnabled} onClose={() => setLevelUpResult(null)} />}
 
       {/* Main Tab Navigation */}
       <nav className="view-toggle" aria-label="Habit views" style={{ marginTop: '14px', marginBottom: '14px' }}>
