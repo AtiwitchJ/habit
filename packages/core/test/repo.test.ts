@@ -258,6 +258,37 @@ test('habits: removeHabit tombstones only the habit (Option A preserves logs/rew
   assert.equal((await reloaded.listBadges()).length, 1);
 });
 
+test('habits: restoreHabit clears tombstone for active and archived habits, persists, and rejects unknown id', async () => {
+  const storage = stubStorage();
+  const repo = createStorageRepo(storage, () => NOW);
+  const active = await repo.addHabit({ ...water, name: 'Active' });
+  const archived = await repo.addHabit({ ...water, name: 'Archived' });
+  await repo.pinHabit(archived.id);
+  const archivedSnap = await repo.archiveHabit(archived.id);
+
+  await repo.removeHabit(active.id);
+  await repo.removeHabit(archived.id);
+  assert.deepEqual(await repo.listHabits(), []);
+
+  // Same-clock restore must still advance updatedAt strictly past deletedAt
+  const restoredActive = await repo.restoreHabit(active.id);
+  assert.equal(restoredActive.deletedAt, null);
+  assert.ok(restoredActive.updatedAt > NOW.toISOString());
+
+  const restoredArchived = await repo.restoreHabit(archived.id);
+  assert.equal(restoredArchived.deletedAt, null);
+  assert.equal(restoredArchived.archivedAt, archivedSnap.archivedAt);
+  assert.equal(restoredArchived.pinnedAt, archivedSnap.pinnedAt);
+
+  // Restoring an already-live habit is idempotent
+  assert.deepEqual(await repo.restoreHabit(active.id), restoredActive);
+  await assert.rejects(() => repo.restoreHabit('missing-habit'), RangeError);
+
+  const reloaded = createStorageRepo(storage, () => NOW);
+  assert.deepEqual((await reloaded.listHabits()).map((h) => h.name), ['Active', 'Archived']);
+  assert.deepEqual((await reloaded.listHabits({ includeArchived: false })).map((h) => h.name), ['Active']);
+});
+
 test('storage repo starts empty on corrupt or wrong-shape data', async () => {
   for (const bad of ['{not json', '"hello"', '{"habits":1,"logs":[]}']) {
     const repo = createStorageRepo(stubStorage({ 'habit:v1': bad }), () => NOW);

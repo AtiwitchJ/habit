@@ -237,6 +237,43 @@ test('habits lifecycle (edit, archive/unarchive, pin/unpin, reorder, tombstone d
   assert.ok((await b.repo.listHabits())[0].pinnedAt);
 });
 
+test('restoreHabit syncs across two devices through PocketBase without tombstone conflict', async () => {
+  const pb = new FakePb();
+  let currentTime = new Date('2026-11-01T10:00:00.000Z');
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => currentTime });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+
+  const h = await a.repo.addHabit({ ...water, name: 'Meditate' });
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.equal((await b.repo.listHabits()).length, 1);
+
+  // Delete on A at T+1s and propagate tombstone to B
+  currentTime = new Date('2026-11-01T10:00:01.000Z');
+  await a.repo.removeHabit(h.id);
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.deepEqual(await b.repo.listHabits(), []);
+
+  // Undo delete (restoreHabit) on A even at the exact same clock tick and propagate to B
+  const restored = await a.repo.restoreHabit(h.id);
+  assert.equal(restored.deletedAt, null);
+  assert.ok(restored.updatedAt > currentTime.toISOString());
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.deepEqual((await b.repo.listHabits()).map((item) => item.name), ['Meditate']);
+
+  // B syncing back must not resurrect the old tombstone
+  await b.engine.sync();
+  await a.engine.sync();
+  assert.deepEqual((await a.repo.listHabits()).map((item) => item.name), ['Meditate']);
+});
+
 test('two devices converge through the PocketBase transport', async () => {
   const pb = new FakePb();
   const mk = (t: number) => {

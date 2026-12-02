@@ -169,6 +169,7 @@ export interface HabitRepo {
   unpinHabit(id: string): Promise<HabitRecord>;
   reorderHabits(orderedIds: string[]): Promise<HabitRecord[]>;
   removeHabit(id: string): Promise<void>;
+  restoreHabit(id: string): Promise<HabitRecord>;
   listLogs(habitId: string): Promise<LogRecord[]>;
   addLog(input: NewLog): Promise<LogRecord>;
   removeLog(id: string): Promise<void>;
@@ -379,6 +380,18 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
       const habit = liveHabit(id);
       habit.deletedAt = habit.updatedAt = now().toISOString();
       save();
+    },
+    async restoreHabit(id) {
+      const habit = state.habits.find((h) => h.id === id);
+      if (!habit) throw new RangeError(`Unknown habit: ${id}`);
+      if (!habit.deletedAt) return { ...habit };
+      const prevVersion = versionOf(habit);
+      const at = now().toISOString();
+      const prevMs = Date.parse(prevVersion);
+      habit.deletedAt = null;
+      habit.updatedAt = at > prevVersion ? at : Number.isFinite(prevMs) ? new Date(prevMs + 1).toISOString() : at;
+      save();
+      return { ...habit };
     },
     async listLogs(habitId) {
       return state.logs.filter((l) => l.habitId === habitId && !l.deletedAt).map((l) => ({ ...l }));

@@ -167,6 +167,27 @@ test('merge: habits accepts legacy records and rejects malformed lifecycle field
   assert.equal((await repo.listHabits()).length, 1);
 });
 
+test('merge: restored habit versionOf uses updatedAt > deletedAt, beats older tombstone, still loses equal/newer tombstone', async () => {
+  const repo = createMemoryRepo();
+  const deleted = habit({ deletedAt: T1.toISOString(), updatedAt: T1.toISOString() });
+  assert.equal(repo.merge([{ entity: 'habits', record: deleted }]), 1);
+  assert.deepEqual(await repo.listHabits(), []);
+
+  const restored = habit({ deletedAt: null, updatedAt: T2.toISOString() });
+  assert.equal(versionOf(restored), T2.toISOString());
+  assert.equal(repo.merge([{ entity: 'habits', record: restored }]), 1);
+  assert.equal((await repo.listHabits()).length, 1);
+
+  // Older tombstone must not re-delete restored habit
+  assert.equal(repo.merge([{ entity: 'habits', record: deleted }]), 0);
+  assert.equal((await repo.listHabits()).length, 1);
+
+  // Equal-version tombstone still wins on tie
+  const equalTomb = habit({ deletedAt: T2.toISOString(), updatedAt: T2.toISOString() });
+  assert.equal(repo.merge([{ entity: 'habits', record: equalTomb }]), 1);
+  assert.deepEqual(await repo.listHabits(), []);
+});
+
 test('merge skips malformed items', async () => {
   const repo = createMemoryRepo();
   const bad = [
