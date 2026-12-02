@@ -97,6 +97,25 @@ test('syncing an undone completion tombstones its reward too', async () => {
   assert.deepEqual(await target.listRewards(), []);
 });
 
+test('badges: add (idempotent), list, remove (tombstone), and persist across storage instances', async () => {
+  const storage = stubStorage();
+  const repo = createStorageRepo(storage, () => NOW);
+  const input = { id: 'badge:h1:streak_7', habitId: 'h1', badgeId: 'streak_7', earnedAt: NOW.toISOString(), streakAt: 7 };
+  const first = await repo.addBadge(input);
+  const duplicate = await repo.addBadge(input);
+  assert.deepEqual(duplicate, first);
+  assert.deepEqual(await repo.listBadges(), [first]);
+  assert.ok(repo.snapshot().some((item) => item.entity === 'badges' && item.record.id === input.id));
+
+  const reloaded = createStorageRepo(storage, () => NOW);
+  assert.deepEqual(await reloaded.listBadges(), [first]);
+
+  await reloaded.removeBadge(input.id);
+  assert.deepEqual(await reloaded.listBadges(), []);
+  assert.equal(reloaded.snapshot().find((item) => item.entity === 'badges')?.record.deletedAt, NOW.toISOString());
+  await assert.rejects(() => reloaded.removeBadge(input.id), RangeError);
+});
+
 test('storage repo starts empty on corrupt or wrong-shape data', async () => {
   for (const bad of ['{not json', '"hello"', '{"habits":1,"logs":[]}']) {
     const repo = createStorageRepo(stubStorage({ 'habit:v1': bad }), () => NOW);

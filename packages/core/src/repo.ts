@@ -1,6 +1,7 @@
 import { uuidv7 } from './ids.ts';
 import type { LogicalDate } from './logical-date.ts';
 import type { Schedule } from './streak.ts';
+import type { BadgeAward } from './badge.ts';
 
 // Fixed palette so every color has light and dark variants in the web styles.
 export const HUES = ['green', 'teal', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow'] as const;
@@ -63,6 +64,12 @@ export interface RewardRecord {
   deletedAt?: string | null;
 }
 
+export interface BadgeRecord extends BadgeAward {
+  createdAt: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
+}
+
 export type NewTask = Pick<TaskRecord, 'title' | 'dueDate'>;
 export type TaskPatch = Partial<Pick<TaskRecord, 'title' | 'dueDate' | 'doneAt'>>;
 
@@ -101,6 +108,9 @@ export interface HabitRepo {
   listRewards(): Promise<RewardRecord[]>;
   addReward(input: Pick<RewardRecord, 'logId' | 'xp' | 'gold'>): Promise<RewardRecord>;
   addCompletionWithReward(log: NewLog, reward: Pick<RewardRecord, 'xp' | 'gold'>): Promise<{ log: LogRecord; reward: RewardRecord }>;
+  listBadges(): Promise<BadgeRecord[]>;
+  addBadge(input: Pick<BadgeAward, 'id' | 'habitId' | 'badgeId' | 'earnedAt' | 'streakAt'>): Promise<BadgeRecord>;
+  removeBadge(id: string): Promise<void>;
   listTasks(): Promise<TaskRecord[]>;
   addTask(input: NewTask): Promise<TaskRecord>;
   updateTask(id: string, patch: TaskPatch): Promise<TaskRecord>;
@@ -112,12 +122,13 @@ export interface RepoState {
   logs: LogRecord[];
   tasks?: TaskRecord[]; // absent in state saved before tasks existed
   rewards?: RewardRecord[];
+  badges?: BadgeRecord[]; // absent in state saved before milestone badges existed
 }
 
-export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards';
+export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards' | 'badges';
 export interface SyncItem {
   entity: SyncEntity;
-  record: HabitRecord | LogRecord | TaskRecord | RewardRecord;
+  record: HabitRecord | LogRecord | TaskRecord | RewardRecord | BadgeRecord;
 }
 
 // Last-write-wins version of a record. A tombstone later than the last update is the version.
@@ -143,6 +154,7 @@ function isValidItem(item: SyncItem): boolean {
   if (item.entity === 'tasks') return typeof record.title === 'string';
   if (item.entity === 'habit_logs') return typeof record.habitId === 'string' && typeof record.logicalDate === 'string';
   if (item.entity === 'rewards') return typeof record.logId === 'string' && typeof record.xp === 'number' && typeof record.gold === 'number';
+  if (item.entity === 'badges') return typeof record.habitId === 'string' && typeof record.badgeId === 'string' && typeof record.earnedAt === 'string' && typeof record.streakAt === 'number';
   return false;
 }
 
@@ -161,7 +173,13 @@ export interface MemoryRepoOptions {
 
 export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
   const now = options.now ?? (() => new Date());
-  const state: RepoState & { tasks: TaskRecord[]; rewards: RewardRecord[] } = { tasks: [], rewards: [], ...(options.seed ? structuredClone(options.seed) : { habits: [], logs: [] }) };
+  const seed = options.seed ? structuredClone(options.seed) : { habits: [], logs: [] };
+  const state: RepoState & { tasks: TaskRecord[]; rewards: RewardRecord[]; badges: BadgeRecord[] } = {
+    ...seed,
+    tasks: seed.tasks ?? [],
+    rewards: seed.rewards ?? [],
+    badges: seed.badges ?? [],
+  };
   const listeners = new Set<() => void>();
   const save = () => {
     options.onChange?.(state);
@@ -244,6 +262,26 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
       save();
       return { log: { ...log }, reward: { ...reward } };
     },
+    async listBadges() {
+      return state.badges.filter((badge) => !badge.deletedAt).map((badge) => ({ ...badge }));
+    },
+    async addBadge(input) {
+      const existing = state.badges.find((badge) => badge.id === input.id);
+      if (existing && !existing.deletedAt) return { ...existing };
+      const at = now().toISOString();
+      const badge: BadgeRecord = { ...input, createdAt: existing?.createdAt ?? at, updatedAt: at, deletedAt: null };
+      if (existing) Object.assign(existing, badge);
+      else state.badges.push(badge);
+      save();
+      return { ...badge };
+    },
+    async removeBadge(id) {
+      const badge = state.badges.find((item) => item.id === id && !item.deletedAt);
+      if (!badge) throw new RangeError(`Unknown badge: ${id}`);
+      const at = now().toISOString();
+      badge.deletedAt = badge.updatedAt = at;
+      save();
+    },
     async listTasks() {
       return state.tasks.filter((t) => !t.deletedAt).map((t) => ({ ...t }));
     },
@@ -271,13 +309,14 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
         ...state.logs.map((record) => ({ entity: 'habit_logs' as const, record: structuredClone(record) })),
         ...state.tasks.map((record) => ({ entity: 'tasks' as const, record: structuredClone(record) })),
         ...state.rewards.map((record) => ({ entity: 'rewards' as const, record: structuredClone(record) })),
+        ...state.badges.map((record) => ({ entity: 'badges' as const, record: structuredClone(record) })),
       ];
     },
     merge(items) {
       let applied = 0;
       for (const item of items) {
         if (!isValidItem(item)) continue;
-        const list = (item.entity === 'habits' ? state.habits : item.entity === 'tasks' ? state.tasks : item.entity === 'rewards' ? state.rewards : state.logs) as SyncItem['record'][];
+        const list = (item.entity === 'habits' ? state.habits : item.entity === 'tasks' ? state.tasks : item.entity === 'rewards' ? state.rewards : item.entity === 'badges' ? state.badges : state.logs) as SyncItem['record'][];
         const index = list.findIndex((r) => r.id === item.record.id);
         if (index === -1) {
           list.push(structuredClone(item.record));

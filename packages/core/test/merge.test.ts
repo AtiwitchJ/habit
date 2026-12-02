@@ -61,6 +61,30 @@ test('merge: tombstone wins a version tie, and hides the record', async () => {
   assert.equal(repo.merge([{ entity: 'habit_logs', record: log() }]), 0);
 });
 
+test('merge: badges LWW and tombstone wins on version tie', async () => {
+  const repo = createMemoryRepo();
+  const badge = {
+    id: 'badge:h1:streak_7',
+    habitId: 'h1',
+    badgeId: 'streak_7',
+    earnedAt: T1.toISOString(),
+    streakAt: 7,
+    createdAt: T1.toISOString(),
+    updatedAt: T1.toISOString(),
+    deletedAt: null,
+  };
+  assert.equal(repo.merge([{ entity: 'badges', record: badge }]), 1);
+  assert.equal((await repo.listBadges()).length, 1);
+
+  const tomb = { ...badge, deletedAt: T1.toISOString() };
+  assert.equal(repo.merge([{ entity: 'badges', record: tomb }]), 1);
+  assert.deepEqual(await repo.listBadges(), []);
+  // Live copy with equal version must not resurrect deleted badge
+  assert.equal(repo.merge([{ entity: 'badges', record: badge }]), 0);
+  // Malformed badge is ignored
+  assert.equal(repo.merge([{ entity: 'badges', record: { id: 'bad', createdAt: T1.toISOString() } as never }]), 0);
+});
+
 test('merge skips malformed items', async () => {
   const repo = createMemoryRepo();
   const bad = [

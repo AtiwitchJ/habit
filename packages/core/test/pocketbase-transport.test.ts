@@ -140,6 +140,29 @@ test('pull returns valid rows with server cursor and skips malformed ones', asyn
   assert.equal(pb.filters.at(-1), 'updated >= "2026-11-01 10:00:01.000Z"');
 });
 
+test('badges push, pull, and tombstone sync across devices through PocketBase', async () => {
+  const pb = new FakePb();
+  let t = 1;
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => new Date(1_700_000_000_000 + (++t) * 1000) });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+  const award = { id: 'badge:h1:streak_7', habitId: 'h1', badgeId: 'streak_7', earnedAt: '2026-10-30T10:00:00.000Z', streakAt: 7 };
+  await a.repo.addBadge(award);
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.equal((await b.repo.listBadges()).length, 1);
+  assert.equal(pb.rows[0].entity, 'badges');
+
+  await a.repo.removeBadge(award.id);
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.deepEqual(await b.repo.listBadges(), []);
+});
+
 test('two devices converge through the PocketBase transport', async () => {
   const pb = new FakePb();
   const mk = (t: number) => {
