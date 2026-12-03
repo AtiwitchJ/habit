@@ -505,3 +505,91 @@ export function computeDailyMomentumIndex(
     trendDirection,
   };
 }
+
+export interface HabitAnalyticsSummary {
+  habitId: string;
+  from: LogicalDate;
+  to: LogicalDate;
+  momentumTier: MomentumTier;
+  averageScore: number;
+  perfectDaysCount: number;
+  trendDirection: DailyMomentumSummary['trendDirection'];
+  topVulnerableWeekday: WeekdayStat | null;
+  weekdayStats: WeekdayStat[];
+  streakLedger: StreakLedger;
+}
+
+/**
+ * Pure single-habit analytics summary combining daily momentum tier/trend,
+ * weekday vulnerability insight, and streak ledger for detail cards and AI insights.
+ * Bounds evaluation window to `today` so future dates/logs never skew metrics.
+ */
+export function habitAnalyticsSummary(
+  habit: HabitRecord,
+  logs: LogRecord[],
+  from: LogicalDate,
+  to: LogicalDate,
+  today: LogicalDate,
+  topLimit = 5,
+): HabitAnalyticsSummary {
+  const effectiveTo: LogicalDate = to <= today ? to : today;
+  const scopedLogs = logs.filter(
+    (l) => l.habitId === habit.id && !l.deletedAt && l.logicalDate <= today,
+  );
+
+  const rule: HabitRule = {
+    startDate: habit.startDate,
+    target: habit.target,
+    schedule: habit.schedule,
+    quit: habit.quit,
+  };
+
+  const momentum = computeDailyMomentumIndex(
+    [habit],
+    { [habit.id]: scopedLogs },
+    from,
+    effectiveTo,
+    today,
+  );
+
+  const evaluatedDays = momentum.days.filter((d) => d.tier !== 'rest');
+  let momentumTier: MomentumTier = 'rest';
+  if (evaluatedDays.length > 0) {
+    if (momentum.averageScore >= 100) {
+      momentumTier = 'perfect';
+    } else if (momentum.averageScore >= 80) {
+      momentumTier = 'high';
+    } else if (momentum.averageScore >= 50) {
+      momentumTier = 'moderate';
+    } else {
+      momentumTier = 'slip_warning';
+    }
+  }
+
+  const weekdayStats = computeWeekdayVulnerability(rule, scopedLogs, from, effectiveTo);
+  const dueWeekdays = weekdayStats.filter((w) => w.dueCount > 0);
+  const topVulnerableWeekday =
+    dueWeekdays.length === 0
+      ? null
+      : [...dueWeekdays].sort((a, b) => {
+          if (a.isVulnerable !== b.isVulnerable) return a.isVulnerable ? -1 : 1;
+          if (a.successRate !== b.successRate) return a.successRate - b.successRate;
+          if (a.dueCount !== b.dueCount) return b.dueCount - a.dueCount;
+          return a.weekday - b.weekday;
+        })[0];
+
+  const streakLedger = evaluateStreakLedger(rule, scopedLogs, today, topLimit);
+
+  return {
+    habitId: habit.id,
+    from,
+    to: effectiveTo,
+    momentumTier,
+    averageScore: momentum.averageScore,
+    perfectDaysCount: momentum.perfectDaysCount,
+    trendDirection: momentum.trendDirection,
+    topVulnerableWeekday,
+    weekdayStats,
+    streakLedger,
+  };
+}
