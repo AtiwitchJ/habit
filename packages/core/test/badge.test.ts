@@ -60,10 +60,11 @@ function toLogs(inputs: LogRowInput[]) {
 
 const getNow = () => new Date('2026-12-01T00:00:00Z');
 
-test('BADGE_CATALOG contains streak milestones 3, 7, 21, 30, 100, 365', () => {
+test('BADGE_CATALOG contains streak milestones 1, 3, 7, 21, 30, 100, 365 and perfect week/month badges', () => {
   const streaks = BADGE_CATALOG.filter((b) => b.kind === 'streak').map((b) => b.threshold);
-  assert.deepEqual(streaks, [3, 7, 21, 30, 100, 365]);
+  assert.deepEqual(streaks, [1, 3, 7, 21, 30, 100, 365]);
   assert.deepEqual(STREAK_MILESTONES.map((b) => b.id), [
+    'streak_1',
     'streak_3',
     'streak_7',
     'streak_21',
@@ -71,6 +72,27 @@ test('BADGE_CATALOG contains streak milestones 3, 7, 21, 30, 100, 365', () => {
     'streak_100',
     'streak_365',
   ]);
+  const perfectWeek = BADGE_CATALOG.find((b) => b.id === 'perfect_week');
+  const perfectMonth = BADGE_CATALOG.find((b) => b.id === 'perfect_month');
+  assert.equal(perfectWeek?.kind, 'perfect_week');
+  assert.equal(perfectWeek?.threshold, 7);
+  assert.equal(perfectMonth?.kind, 'perfect_month');
+  assert.equal(perfectMonth?.threshold, 30);
+});
+
+test('awards streak_1 immediately on day 1 completion', () => {
+  const habit = dailyHabit('h1', '2026-12-01');
+  const oneDay = toLogs(logsOn(['2026-12-01'], habit.id));
+  const res = evaluateBadges({
+    habits: [habit],
+    getLogs: () => oneDay,
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.deepEqual(res.newlyAwarded.map((a) => a.badgeId), ['streak_1']);
+  assert.equal(res.newlyAwarded[0].streakAt, 1);
+  assert.equal(res.progress[0].nextBadge?.id, 'streak_3');
 });
 
 test('awards streak_3 when streak reaches 3 consecutive days, not before', () => {
@@ -84,11 +106,12 @@ test('awards streak_3 when streak reaches 3 consecutive days, not before', () =>
     now: getNow,
   });
   const ids = res.newlyAwarded.map((a) => a.badgeId);
+  assert.ok(ids.includes('streak_1'));
   assert.ok(ids.includes('streak_3'));
-  assert.equal(res.newlyAwarded[0].streakAt, 3);
+  assert.equal(res.newlyAwarded.find((a) => a.badgeId === 'streak_3')?.streakAt, 3);
 });
 
-test('does not award streak_3 with only a 2-day streak', () => {
+test('does not award streak_3 with only a 2-day streak (only streak_1)', () => {
   const habit = dailyHabit('h1');
   const twoDays = toLogs(logsOn(['2026-11-30', '2026-12-01'], habit.id));
   const res = evaluateBadges({
@@ -98,10 +121,10 @@ test('does not award streak_3 with only a 2-day streak', () => {
     awarded: [],
     now: getNow,
   });
-  assert.deepEqual(res.newlyAwarded, []);
+  assert.deepEqual(res.newlyAwarded.map((a) => a.badgeId), ['streak_1']);
 });
 
-test('awards higher milestones (7, 21) at once when streak jumps to 21', () => {
+test('awards higher milestones (7, 21) and perfect_week at once when streak jumps to 21', () => {
   const habit = dailyHabit('h1');
   const dates: LogicalDate[] = [];
   for (let i = 20; i >= 0; i--) dates.push(addDays(today, -i));
@@ -114,12 +137,14 @@ test('awards higher milestones (7, 21) at once when streak jumps to 21', () => {
     now: getNow,
   });
   const ids = res.newlyAwarded.map((a) => a.badgeId);
+  assert.ok(ids.includes('streak_1'));
   assert.ok(ids.includes('streak_3'));
   assert.ok(ids.includes('streak_7'));
   assert.ok(ids.includes('streak_21'));
-  // 21 completions also trips the checkins_10 milestone
+  // 21 completions also trips checkins_10 and perfect_week
   assert.ok(ids.includes('checkins_10'));
-  assert.equal(res.newlyAwarded.length, 4);
+  assert.ok(ids.includes('perfect_week'));
+  assert.equal(res.newlyAwarded.length, 6);
 });
 
 test('does not re-award one-time badges already in awarded', () => {
@@ -178,7 +203,7 @@ test('ignores deleted and future logs', () => {
     awarded: [],
     now: getNow,
   });
-  assert.deepEqual(res.newlyAwarded, []);
+  assert.deepEqual(res.newlyAwarded.map((a) => a.badgeId), ['streak_1']);
 });
 
 test('progress reports next streak badge and percent', () => {
@@ -205,17 +230,13 @@ test('progress shows 100% when all streak milestones earned', () => {
   const dates: LogicalDate[] = [];
   for (let i = 364; i >= 0; i--) dates.push(addDays(today, -i));
   const logs = toLogs(logsOn(dates, habit.id));
-  const all: BadgeAward[] = [
-    ...STREAK_MILESTONES.map((b, i) => ({
-      id: `award-${i}`,
-      habitId: 'h1',
-      badgeId: b.id,
-      earnedAt: '2026-11-01T00:00:00Z',
-      streakAt: b.threshold,
-    })),
-    { id: 'award-c10', habitId: 'h1', badgeId: 'checkins_10', earnedAt: '2026-11-01T00:00:00Z', streakAt: 365 },
-    { id: 'award-c100', habitId: 'h1', badgeId: 'checkins_100', earnedAt: '2026-11-01T00:00:00Z', streakAt: 365 },
-  ];
+  const all: BadgeAward[] = BADGE_CATALOG.map((b, i) => ({
+    id: `award-${i}`,
+    habitId: 'h1',
+    badgeId: b.id,
+    earnedAt: '2026-11-01T00:00:00Z',
+    streakAt: b.threshold,
+  }));
   const res = evaluateBadges({
     habits: [habit],
     getLogs: () => logs,
@@ -240,9 +261,103 @@ test('multiple habits evaluated independently', () => {
     awarded: [],
     now: getNow,
   });
-  assert.equal(res.newlyAwarded.length, 1);
-  assert.equal(res.newlyAwarded[0].habitId, h1.id);
+  const h1Badges = res.newlyAwarded.filter((a) => a.habitId === h1.id).map((a) => a.badgeId);
+  const h2Badges = res.newlyAwarded.filter((a) => a.habitId === h2.id).map((a) => a.badgeId);
+  assert.deepEqual(h1Badges, ['streak_1', 'streak_3']);
+  assert.deepEqual(h2Badges, ['streak_1']);
   assert.equal(res.progress.length, 2);
+});
+
+test('awards perfect_week for full 7-day completion (daily and weekdays), not when missed, skipped, or started mid-window', () => {
+  // 1) Daily habit: 7/7 completed => earns perfect_week
+  const daily = dailyHabit('h-daily', '2026-11-25');
+  const weekDates: LogicalDate[] = [];
+  for (let i = 6; i >= 0; i--) weekDates.push(addDays(today, -i));
+  const dailyRes = evaluateBadges({
+    habits: [daily],
+    getLogs: () => toLogs(logsOn(weekDates, daily.id)),
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.ok(dailyRes.newlyAwarded.some((a) => a.badgeId === 'perfect_week'));
+  assert.ok(!dailyRes.newlyAwarded.some((a) => a.badgeId === 'perfect_month'));
+
+  // 2) Weekdays habit (Mon/Wed/Fri): all 3 due days in 2026-11-25..2026-12-01 completed => earns perfect_week
+  // 2026-11-25 = Wed (3), 2026-11-27 = Fri (5), 2026-11-30 = Mon (1)
+  const mwf: HabitRecord = { ...dailyHabit('h-mwf', '2026-11-20'), schedule: { type: 'weekdays', days: [1, 3, 5] } };
+  const mwfRes = evaluateBadges({
+    habits: [mwf],
+    getLogs: () => toLogs(logsOn(['2026-11-25', '2026-11-27', '2026-11-30'], mwf.id)),
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.ok(mwfRes.newlyAwarded.some((a) => a.badgeId === 'perfect_week'));
+
+  // 3) Skipped day breaks perfection (6 complete + 1 skip => no perfect_week)
+  const skippedLogs = toLogs([
+    ...logsOn(weekDates.slice(0, 6), daily.id),
+    { habitId: daily.id, logicalDate: weekDates[6], kind: 'skip', value: 0 },
+  ]);
+  const skippedRes = evaluateBadges({
+    habits: [daily],
+    getLogs: () => skippedLogs,
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.ok(!skippedRes.newlyAwarded.some((a) => a.badgeId === 'perfect_week'));
+
+  // 4) Started mid-window (2026-11-28 > 2026-11-25) => not eligible yet
+  const lateStart = dailyHabit('h-late', '2026-11-28');
+  const lateRes = evaluateBadges({
+    habits: [lateStart],
+    getLogs: () => toLogs(logsOn(['2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01'], lateStart.id)),
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.ok(!lateRes.newlyAwarded.some((a) => a.badgeId === 'perfect_week'));
+});
+
+test('awards perfect_month for full 30-day completion, respects deduplication, and rejects missed days', () => {
+  const habit = dailyHabit('h-month', '2026-11-01');
+  const monthDates: LogicalDate[] = [];
+  for (let i = 29; i >= 0; i--) monthDates.push(addDays(today, -i));
+  const fullLogs = toLogs(logsOn(monthDates, habit.id));
+
+  const res = evaluateBadges({
+    habits: [habit],
+    getLogs: () => fullLogs,
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  const ids = res.newlyAwarded.map((a) => a.badgeId);
+  assert.ok(ids.includes('perfect_week'));
+  assert.ok(ids.includes('perfect_month'));
+
+  // Re-evaluating with already awarded badges does not duplicate perfect_week or perfect_month
+  const replay = evaluateBadges({
+    habits: [habit],
+    getLogs: () => fullLogs,
+    today,
+    awarded: res.allAwarded,
+    now: getNow,
+  });
+  assert.deepEqual(replay.newlyAwarded, []);
+
+  // Deleting one log inside the 30-day window prevents perfect_month
+  const missingOne = fullLogs.map((l, idx) => (idx === 10 ? { ...l, deletedAt: '2026-12-01T00:00:00Z' } : l));
+  const partialRes = evaluateBadges({
+    habits: [habit],
+    getLogs: () => missingOne,
+    today,
+    awarded: [],
+    now: getNow,
+  });
+  assert.ok(!partialRes.newlyAwarded.some((a) => a.badgeId === 'perfect_month'));
 });
 
 test('createMemoryRepo integration: badge award persists like other records', async (t) => {
@@ -259,8 +374,6 @@ test('createMemoryRepo integration: badge award persists like other records', as
     awarded: [],
     now: getNow,
   });
-  assert.equal(res.newlyAwarded.length, 1);
-  const award = res.newlyAwarded[0];
-  assert.equal(award.badgeId, 'streak_3');
-  assert.equal(award.streakAt, 3);
+  assert.deepEqual(res.newlyAwarded.map((a) => a.badgeId), ['streak_1', 'streak_3']);
+  assert.equal(res.newlyAwarded.find((a) => a.badgeId === 'streak_3')?.streakAt, 3);
 });

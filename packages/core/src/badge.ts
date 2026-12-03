@@ -1,10 +1,10 @@
 // Badge / streak-milestone engine. Pure: same (habits, logs, today, awarded, now) => same result.
 // Reverse engineered from Streaks, HabitStreak, Loop Habit Tracker, Everyday, Way of Life.
-// Milestones at 3 / 7 / 21 / 30 / 100 / 365 days + total check-in badges.
+// Milestones at 1 / 3 / 7 / 21 / 30 / 100 / 365 days + total check-in + perfect week/month badges.
 // No UI, no I/O, no browser globals. Safe under `node --experimental-strip-types`.
 
-import { type LogicalDate } from './logical-date.ts';
-import { evaluateStreak, type HabitRule, type LogRow, type Schedule } from './streak.ts';
+import { addDays, type LogicalDate } from './logical-date.ts';
+import { evaluateStreak, isDue, type HabitRule, type LogRow, type Schedule } from './streak.ts';
 import type { HabitRecord } from './repo.ts';
 import { uuidv7 } from './ids.ts';
 
@@ -51,6 +51,20 @@ export interface BadgeResult {
 
 /** Catalog of milestone badges. Static, shared by every user. */
 export const BADGE_CATALOG: BadgeDefinition[] = [
+  {
+    id: 'streak_1',
+    kind: 'streak',
+    nameTh: 'วันแรก',
+    nameEn: 'First Day',
+    descriptionTh: 'เช็คอินนิสัยนี้วันแรกสำเร็จ',
+    descriptionEn: 'Complete your first day on this habit',
+    threshold: 1,
+    icon: '✨',
+    color: '#00BCD4',
+    xpBonus: 10,
+    goldBonus: 2,
+    oneTime: true,
+  },
   {
     id: 'streak_3',
     kind: 'streak',
@@ -163,6 +177,34 @@ export const BADGE_CATALOG: BadgeDefinition[] = [
     goldBonus: 25,
     oneTime: true,
   },
+  {
+    id: 'perfect_week',
+    kind: 'perfect_week',
+    nameTh: 'สัปดาห์สมบูรณ์แบบ',
+    nameEn: 'Perfect Week',
+    descriptionTh: 'ทำนิสัยครบทุกวันที่ถึงกำหนดตลอด 7 วันติดกันโดยไม่พลาด',
+    descriptionEn: 'Complete every due day across a full 7-day window without missing',
+    threshold: 7,
+    icon: '🌟',
+    color: '#FFC107',
+    xpBonus: 75,
+    goldBonus: 15,
+    oneTime: true,
+  },
+  {
+    id: 'perfect_month',
+    kind: 'perfect_month',
+    nameTh: 'เดือนสมบูรณ์แบบ',
+    nameEn: 'Perfect Month',
+    descriptionTh: 'ทำนิสัยครบทุกวันที่ถึงกำหนดตลอด 30 วันเต็มโดยไม่พลาด',
+    descriptionEn: 'Complete every due day across a full 30-day window without missing',
+    threshold: 30,
+    icon: '💎',
+    color: '#3F51B5',
+    xpBonus: 300,
+    goldBonus: 75,
+    oneTime: true,
+  },
 ];
 
 /** Badge lookup by id. */
@@ -222,6 +264,63 @@ function nextStreakBadge(
   return next;
 }
 
+/** Check whether every due day/period across the trailing `windowDays` (ending on `today`) was strictly completed. */
+function isPerfectWindow(rule: HabitRule, logs: LogRow[], windowDays: number, today: LogicalDate): boolean {
+  if (windowDays <= 0) return false;
+  const windowStart = addDays(today, -(windowDays - 1));
+  if (rule.startDate > windowStart) return false;
+
+  const totals = new Map<LogicalDate, { value: number; relapsed: boolean }>();
+  for (const log of logs) {
+    if (log.deletedAt || log.logicalDate < windowStart || log.logicalDate > today) continue;
+    const entry = totals.get(log.logicalDate) ?? { value: 0, relapsed: false };
+    if (log.kind === 'complete') entry.value += log.value;
+    else if (log.kind === 'relapse') entry.relapsed = true;
+    totals.set(log.logicalDate, entry);
+  }
+
+  const isCompletedDay = (date: LogicalDate): boolean => {
+    const entry = totals.get(date);
+    if (rule.quit) return !entry?.relapsed;
+    return (entry?.value ?? 0) >= rule.target;
+  };
+
+  const countCompleted = (from: LogicalDate, to: LogicalDate): number => {
+    let count = 0;
+    for (let d = from; d <= to; d = addDays(d, 1)) {
+      if (isCompletedDay(d)) count++;
+    }
+    return count;
+  };
+
+  const { schedule } = rule;
+  if (schedule.type === 'times_per_week') {
+    const weeks = Math.max(1, Math.floor(windowDays / 7));
+    for (let w = 0; w < weeks; w++) {
+      const end = addDays(today, -w * 7);
+      const start = addDays(end, -6);
+      if (countCompleted(start, end) < schedule.count) return false;
+    }
+    return true;
+  }
+  if (schedule.type === 'times_per_month') {
+    const required = windowDays >= 30 ? schedule.count : Math.max(1, Math.ceil((windowDays / 30) * schedule.count));
+    return countCompleted(windowStart, today) >= required;
+  }
+  if (schedule.type === 'times_per_year') {
+    const required = Math.max(1, Math.ceil((windowDays / 365) * schedule.count));
+    return countCompleted(windowStart, today) >= required;
+  }
+
+  let dueDays = 0;
+  for (let d = windowStart; d <= today; d = addDays(d, 1)) {
+    if (!isDue(schedule, d)) continue;
+    dueDays++;
+    if (!isCompletedDay(d)) return false;
+  }
+  return dueDays > 0;
+}
+
 /**
  * Evaluate which badges a user has newly earned.
  *
@@ -246,8 +345,9 @@ export function evaluateBadges({
   const progress: BadgeProgress[] = [];
 
   for (const habit of habits) {
+    const rule = ruleOf(habit);
     const logs = getLogs(habit.id);
-    const streak = evaluateStreak(ruleOf(habit), logs, today).current;
+    const streak = evaluateStreak(rule, logs, today).current;
     const total = totalCheckinsBefore(logs, today);
     const awardedIds = awardedIdsFor(awarded, habit.id);
 
@@ -270,6 +370,21 @@ export function evaluateBadges({
       if (badge.kind !== 'total_checkins') continue;
       if (awardedIds.has(badge.id)) continue;
       if (total < badge.threshold) continue;
+      newlyAwarded.push({
+        id: uuidv7(now().getTime()),
+        habitId: habit.id,
+        badgeId: badge.id,
+        earnedAt: now().toISOString(),
+        streakAt: streak,
+      });
+      awardedIds.add(badge.id);
+    }
+
+    // Perfect week / perfect month milestones
+    for (const badge of BADGE_CATALOG) {
+      if (badge.kind !== 'perfect_week' && badge.kind !== 'perfect_month') continue;
+      if (awardedIds.has(badge.id)) continue;
+      if (!isPerfectWindow(rule, logs, badge.threshold, today)) continue;
       newlyAwarded.push({
         id: uuidv7(now().getTime()),
         habitId: habit.id,
