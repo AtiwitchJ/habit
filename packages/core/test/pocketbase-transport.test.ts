@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createMemoryRepo, type NewHabit } from '../src/repo.ts';
+import { checkInWithReward, freezeDay, skipDay } from '../src/checkin.ts';
 import { createPocketBaseTransport, quote, type PbCollection, type PbLike, type PbRecord } from '../src/pocketbase-transport.ts';
 import { createSyncEngine, emptySyncState } from '../src/sync.ts';
 
@@ -293,4 +294,50 @@ test('two devices converge through the PocketBase transport', async () => {
   await b.engine.sync();
   await a.engine.sync();
   assert.equal((await a.repo.listHabits())[0].name, 'From B');
+});
+
+test('check-in, skip, and freeze notes survive cross-device PocketBase sync and tombstones', async () => {
+  const pb = new FakePb();
+  let clockMs = Date.parse('2026-12-05T08:00:00.000Z');
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => new Date(clockMs) });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+
+  const h = await a.repo.addHabit({ ...water, name: 'วิ่งเช้า', kind: 'boolean', target: 1, unit: undefined, startDate: '2026-12-01' });
+  await checkInWithReward(a.repo, h, '2026-12-03', '2026-12-05', new Date(clockMs), 'วิ่ง 30 นาที · รู้สึกเหนื่อยน้อยลง');
+  clockMs += 1000;
+  await skipDay(a.repo, h, '2026-12-04', '2026-12-05', 'ข้ามเพราะไม่สบาย', new Date(clockMs));
+  clockMs += 1000;
+  await freezeDay(a.repo, h, '2026-12-05', '2026-12-05', 'เดินทางต่างจังหวัด', new Date(clockMs));
+
+  await a.engine.sync();
+  await b.engine.sync();
+
+  const bLogs = await b.repo.listLogs(h.id);
+  assert.equal(bLogs.length, 3);
+  assert.deepEqual(
+    bLogs.map((l) => ({ date: l.logicalDate, kind: l.kind, note: l.note })),
+    [
+      { date: '2026-12-03', kind: 'complete', note: 'วิ่ง 30 นาที · รู้สึกเหนื่อยน้อยลง' },
+      { date: '2026-12-04', kind: 'skip', note: 'ข้ามเพราะไม่สบาย' },
+      { date: '2026-12-05', kind: 'freeze', note: 'เดินทางต่างจังหวัด' },
+    ],
+  );
+
+  // Removing a noted log on B propagates tombstone to A and does not resurrect on subsequent syncs
+  clockMs += 1000;
+  await b.repo.removeLog(bLogs[1].id);
+  await b.engine.sync();
+  await a.engine.sync();
+  assert.deepEqual(
+    (await a.repo.listLogs(h.id)).map((l) => ({ date: l.logicalDate, note: l.note })),
+    [
+      { date: '2026-12-03', note: 'วิ่ง 30 นาที · รู้สึกเหนื่อยน้อยลง' },
+      { date: '2026-12-05', note: 'เดินทางต่างจังหวัด' },
+    ],
+  );
 });

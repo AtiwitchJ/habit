@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createMemoryRepo, type NewHabit } from '../src/repo.ts';
-import { canLog, checkIn, checkInWithReward, clearDay, freezeDay, removeExcusedDay, skipDay, stepFor, undoCheckIn } from '../src/checkin.ts';
+import { canLog, checkIn, checkInWithReward, clearDay, freezeDay, relapse, removeExcusedDay, skipDay, stepFor, undoCheckIn } from '../src/checkin.ts';
 import { summarize } from '../src/summary.ts';
 
 const NOW = new Date('2026-10-30T10:00:00Z');
@@ -137,5 +137,23 @@ test('skipDay adds a skip log and freezeDay adds a freeze log', async () => {
   logs = await repo.listLogs(habit.id);
   assert.equal(logs.length, 1);
   assert.equal(logs[0].kind, 'freeze');
+});
+
+test('checkInWithReward and relapse preserve Thai/long optional notes', async () => {
+  const { repo, habit } = await setup(meditate);
+  const longNote = 'วิ่ง 30 นาที · รู้สึกเหนื่อยน้อยลง ' + 'รายละเอียดเพิ่มเติม '.repeat(20);
+  const reward = await checkInWithReward(repo, habit, TODAY, TODAY, NOW, longNote);
+  assert.deepEqual(reward, { xp: 10, gold: 3 });
+
+  const logs = await repo.listLogs(habit.id);
+  assert.equal(logs.length, 1);
+  assert.equal(logs[0].note, longNote);
+
+  const quitHabit = await repo.addHabit({ ...meditate, name: 'No sugary drinks', quit: true });
+  await relapse(repo, quitHabit, TODAY, TODAY, 'ดื่มชานมตอนบ่ายเพราะง่วง', NOW);
+  const quitLogs = await repo.listLogs(quitHabit.id);
+  assert.equal(quitLogs.length, 1);
+  assert.equal(quitLogs[0].kind, 'relapse');
+  assert.equal(quitLogs[0].note, 'ดื่มชานมตอนบ่ายเพราะง่วง');
 });
 
