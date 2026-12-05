@@ -341,3 +341,73 @@ test('check-in, skip, and freeze notes survive cross-device PocketBase sync and 
     ],
   );
 });
+
+test('onboarding state syncs across devices through PocketBase with LWW and tombstone safety', async () => {
+  const pb = new FakePb();
+  let clockMs = Date.parse('2026-12-05T10:00:00.000Z');
+  const mk = () => {
+    const repo = createMemoryRepo({ now: () => new Date(clockMs) });
+    const engine = createSyncEngine({ store: repo, transport: createPocketBaseTransport(pb, 'user1'), state: emptySyncState(), save: () => {} });
+    return { repo, engine };
+  };
+  const a = mk();
+  const b = mk();
+
+  await a.repo.saveOnboardingState({
+    userId: 'user1',
+    step: 'vow',
+    archetype: 'burnout_rebuilding',
+    primaryGoal: 'energy',
+    chronotype: 'wolf_evening',
+    journeyId: 'journey_circadian_reset',
+    selectedPackId: 'pack-morning-routine',
+    firstHabitId: 'h-water',
+    firstReminderTime: '08:15',
+    vowSignatureDataUri: 'data:image/png;base64,AAAA',
+  });
+  await a.engine.sync();
+  assert.equal(pb.rows.some((r) => r.entity === 'onboarding' && r.cid === 'default'), true);
+
+  await b.engine.sync();
+  const onB = await b.repo.getOnboardingState();
+  assert.ok(onB);
+  assert.equal(onB.step, 'vow');
+  assert.equal(onB.archetype, 'burnout_rebuilding');
+  assert.equal(onB.firstReminderTime, '08:15');
+  assert.equal(onB.vowSignatureDataUri, 'data:image/png;base64,AAAA');
+
+  // Device B completes onboarding at a newer timestamp -> converges on A
+  clockMs += 2000;
+  await b.repo.saveOnboardingState({ step: 'done', completedAt: new Date(clockMs).toISOString() });
+  await b.engine.sync();
+  await a.engine.sync();
+  const onA = await a.repo.getOnboardingState();
+  assert.equal(onA?.step, 'done');
+  assert.ok(onA?.completedAt);
+
+  // Tombstone reset on A propagates to B and does not resurrect
+  clockMs += 2000;
+  await a.repo.resetOnboardingState();
+  await a.engine.sync();
+  await b.engine.sync();
+  assert.equal(await b.repo.getOnboardingState(), null);
+  await b.engine.sync();
+  await a.engine.sync();
+  assert.equal(await a.repo.getOnboardingState(), null);
+
+  // Malformed remote onboarding record is ignored by merge()
+  const applied = b.repo.merge([
+    {
+      entity: 'onboarding',
+      record: {
+        id: 'default',
+        step: 'invalid-step' as never,
+        startedAt: '2026-12-05T10:00:00.000Z',
+        createdAt: '2026-12-05T10:00:00.000Z',
+        updatedAt: '2026-12-05T11:00:00.000Z',
+        deletedAt: null,
+      },
+    },
+  ]);
+  assert.equal(applied, 0);
+});

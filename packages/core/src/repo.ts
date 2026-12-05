@@ -2,6 +2,13 @@ import { uuidv7 } from './ids.ts';
 import type { LogicalDate } from './logical-date.ts';
 import type { Schedule } from './streak.ts';
 import type { BadgeAward } from './badge.ts';
+import {
+  DEFAULT_ONBOARDING_ID,
+  isValidOnboardingState,
+  validateOnboardingPatch,
+  type OnboardingState,
+  type OnboardingStatePatch,
+} from './onboarding.ts';
 
 // Fixed palette so every color has light and dark variants in the web styles.
 export const HUES = ['green', 'teal', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow'] as const;
@@ -181,6 +188,9 @@ export interface HabitRepo {
   removeBadge(id: string): Promise<void>;
   getPlayerProfile(): Promise<PlayerProfileRecord | null>;
   savePlayerProfile(patch: PlayerProfilePatch): Promise<PlayerProfileRecord>;
+  getOnboardingState(): Promise<OnboardingState | null>;
+  saveOnboardingState(patch: OnboardingStatePatch): Promise<OnboardingState>;
+  resetOnboardingState(): Promise<void>;
   listTasks(): Promise<TaskRecord[]>;
   addTask(input: NewTask): Promise<TaskRecord>;
   updateTask(id: string, patch: TaskPatch): Promise<TaskRecord>;
@@ -194,12 +204,13 @@ export interface RepoState {
   rewards?: RewardRecord[];
   badges?: BadgeRecord[]; // absent in state saved before milestone badges existed
   playerProfiles?: PlayerProfileRecord[]; // absent in state saved before freeze profile sync existed
+  onboardingStates?: OnboardingState[]; // absent in state saved before onboarding sync existed
 }
 
-export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards' | 'badges' | 'player_profiles';
+export type SyncEntity = 'habits' | 'habit_logs' | 'tasks' | 'rewards' | 'badges' | 'player_profiles' | 'onboarding';
 export interface SyncItem {
   entity: SyncEntity;
-  record: HabitRecord | LogRecord | TaskRecord | RewardRecord | BadgeRecord | PlayerProfileRecord;
+  record: HabitRecord | LogRecord | TaskRecord | RewardRecord | BadgeRecord | PlayerProfileRecord | OnboardingState;
 }
 
 // Last-write-wins version of a record. A tombstone later than the last update is the version.
@@ -244,6 +255,9 @@ function isValidItem(item: SyncItem): boolean {
       (record.lastFreezeUsedAt === null || record.lastFreezeUsedAt === undefined || typeof record.lastFreezeUsedAt === 'string')
     );
   }
+  if (item.entity === 'onboarding') {
+    return isValidOnboardingState(record);
+  }
   return false;
 }
 
@@ -263,12 +277,19 @@ export interface MemoryRepoOptions {
 export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
   const now = options.now ?? (() => new Date());
   const seed = options.seed ? structuredClone(options.seed) : { habits: [], logs: [] };
-  const state: RepoState & { tasks: TaskRecord[]; rewards: RewardRecord[]; badges: BadgeRecord[]; playerProfiles: PlayerProfileRecord[] } = {
+  const state: RepoState & {
+    tasks: TaskRecord[];
+    rewards: RewardRecord[];
+    badges: BadgeRecord[];
+    playerProfiles: PlayerProfileRecord[];
+    onboardingStates: OnboardingState[];
+  } = {
     ...seed,
     tasks: seed.tasks ?? [],
     rewards: seed.rewards ?? [],
     badges: seed.badges ?? [],
     playerProfiles: seed.playerProfiles ?? [],
+    onboardingStates: seed.onboardingStates ?? [],
   };
   const listeners = new Set<() => void>();
   const save = () => {
@@ -479,6 +500,39 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
       save();
       return { ...profile };
     },
+    async getOnboardingState() {
+      const onboarding = state.onboardingStates.find((item) => item.id === DEFAULT_ONBOARDING_ID && !item.deletedAt);
+      return onboarding ? { ...onboarding } : null;
+    },
+    async saveOnboardingState(patch) {
+      validateOnboardingPatch(patch);
+      const existing = state.onboardingStates.find((item) => item.id === DEFAULT_ONBOARDING_ID);
+      const live = existing && !existing.deletedAt ? existing : undefined;
+      const at = now().toISOString();
+      const next: OnboardingState = {
+        ...(live ?? {}),
+        ...patch,
+        id: DEFAULT_ONBOARDING_ID,
+        step: patch.step ?? live?.step ?? 'welcome',
+        startedAt: patch.startedAt ?? live?.startedAt ?? at,
+        completedAt: patch.completedAt !== undefined ? patch.completedAt : (live?.completedAt ?? null),
+        createdAt: existing?.createdAt ?? at,
+        updatedAt: at,
+        deletedAt: null,
+      };
+      if (existing) Object.assign(existing, next);
+      else state.onboardingStates.push(next);
+      save();
+      return { ...next };
+    },
+    async resetOnboardingState() {
+      const existing = state.onboardingStates.find((item) => item.id === DEFAULT_ONBOARDING_ID && !item.deletedAt);
+      if (!existing) return;
+      const at = now().toISOString();
+      existing.deletedAt = at;
+      existing.updatedAt = at;
+      save();
+    },
     async listTasks() {
       return state.tasks.filter((t) => !t.deletedAt).map((t) => ({ ...t }));
     },
@@ -508,6 +562,7 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
         ...state.rewards.map((record) => ({ entity: 'rewards' as const, record: structuredClone(record) })),
         ...state.badges.map((record) => ({ entity: 'badges' as const, record: structuredClone(record) })),
         ...state.playerProfiles.map((record) => ({ entity: 'player_profiles' as const, record: structuredClone(record) })),
+        ...state.onboardingStates.map((record) => ({ entity: 'onboarding' as const, record: structuredClone(record) })),
       ];
     },
     merge(items) {
@@ -525,7 +580,9 @@ export function createMemoryRepo(options: MemoryRepoOptions = {}): LocalRepo {
                   ? state.badges
                   : item.entity === 'player_profiles'
                     ? state.playerProfiles
-                    : state.logs
+                    : item.entity === 'onboarding'
+                      ? state.onboardingStates
+                      : state.logs
         ) as SyncItem['record'][];
         const index = list.findIndex((r) => r.id === item.record.id);
         if (index === -1) {
