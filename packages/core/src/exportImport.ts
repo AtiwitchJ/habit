@@ -2,6 +2,7 @@
 // Zero I/O, zero browser globals, safe under `node --experimental-strip-types`.
 
 import { uuidv7 } from './ids.ts';
+import { isAppLanguage, type AppLanguage } from './localization.ts';
 import { HUES, versionOf, type HabitRecord, type Hue, type LogRecord } from './repo.ts';
 import type { LogRow, Schedule } from './streak.ts';
 
@@ -11,6 +12,7 @@ export interface ExportUserSettings {
   timezone: string;
   rollover_minutes: number;
   reminders_enabled: number; // 0 | 1 (matches packages/db/schema.sql)
+  language?: AppLanguage; // optional, backwards-compatible device UI language
 }
 
 export interface ExportBundle {
@@ -100,6 +102,9 @@ function validateUserSettings(value: unknown, errors: string[]): void {
   }
   if (value.reminders_enabled !== 0 && value.reminders_enabled !== 1) {
     errors.push('userSettings.reminders_enabled must be 0 or 1');
+  }
+  if (value.language !== undefined && !isAppLanguage(value.language)) {
+    errors.push("userSettings.language must be 'th' or 'en'");
   }
 }
 
@@ -370,7 +375,10 @@ export function mergeImportedBundle(
   const isFreshDevice = current.habits.length === 0 && current.logs.length === 0;
   const settings: ExportUserSettings =
     options.preferImportedSettings || isFreshDevice
-      ? structuredClone(imported.userSettings)
+      ? {
+          ...(current.settings.language !== undefined ? { language: current.settings.language } : {}),
+          ...structuredClone(imported.userSettings),
+        }
       : structuredClone(current.settings);
 
   return {

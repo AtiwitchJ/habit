@@ -268,3 +268,40 @@ test('logsToCsv exports expected columns, escapes notes, and supports both LogRe
   assert.ok(lines[1].includes('"Felt ""great"", after 5km"'));
   assert.equal(lines[2], ',,2026-11-02,freeze,0,,,,,,');
 });
+
+test('exportImport supports optional backwards-compatible userSettings.language', () => {
+  const withLang: ExportUserSettings = { ...baseSettings, language: 'en' };
+  const bundle = serializeBundle({ habits: [], logs: [], settings: withLang, exportedAt: T2 });
+  const parsed = parseBundle(JSON.stringify(bundle));
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.data?.userSettings.language, 'en');
+
+  // Invalid language is rejected
+  const badLang = parseBundle(
+    JSON.stringify({
+      version: EXPORT_BUNDLE_VERSION,
+      exportedAt: T2,
+      userSettings: { ...baseSettings, language: 'fr' },
+      habits: [],
+      habitLogs: [],
+    }),
+  );
+  assert.equal(badLang.ok, false);
+  assert.ok(badLang.errors.some((e) => /language/i.test(e)));
+
+  // Legacy bundle without language still parses and preserves current device language on fresh merge
+  const legacyBundle = serializeBundle({ habits: [mkHabit()], logs: [], settings: baseSettings, exportedAt: T2 });
+  const mergedLegacy = mergeImportedBundle(
+    { habits: [], logs: [], settings: { timezone: 'UTC', rollover_minutes: 0, reminders_enabled: 0, language: 'th' } },
+    legacyBundle,
+  );
+  assert.equal(mergedLegacy.settings.language, 'th');
+  assert.equal(mergedLegacy.settings.timezone, 'Asia/Bangkok');
+
+  // Imported bundle with explicit language overrides on fresh device
+  const mergedExplicit = mergeImportedBundle(
+    { habits: [], logs: [], settings: { timezone: 'UTC', rollover_minutes: 0, reminders_enabled: 0, language: 'th' } },
+    serializeBundle({ habits: [mkHabit()], logs: [], settings: withLang, exportedAt: T2 }),
+  );
+  assert.equal(mergedExplicit.settings.language, 'en');
+});
