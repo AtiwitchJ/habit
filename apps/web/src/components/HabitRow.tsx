@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { HabitRecord } from '@habit/core/repo';
 import type { HabitSummary } from '@habit/core/summary';
 import { streakUnit } from '@habit/core/streak';
@@ -7,6 +8,7 @@ import type { ProgressRingResult, TwoDayRuleState } from '@habit/core/streakVisu
 import { ProgressRing } from './ProgressRing.tsx';
 import { TwoDayRuleBanner } from './TwoDayRuleBanner.tsx';
 import { HabitOverflowMenu } from './HabitOverflowMenu.tsx';
+import { CheckInNoteInput } from './CheckInNoteInput.tsx';
 
 interface Props {
   habit: HabitRecord;
@@ -23,10 +25,13 @@ interface Props {
   onArchive?(): void;
   onDelete?(): void;
   floatingReward?: { id: number; xp: number; gold: number };
+  noteForDate?: string;
+  language?: 'th' | 'en';
+  onOpenReminderSettings?(): void;
   onSelect(): void;
   onOpenDetail(): void;
-  onToggle(): void;
-  onPlus(): void;
+  onToggle(note?: string): void;
+  onPlus(note?: string): void;
   onMinus(): void;
   onProtect?(): void;
 }
@@ -46,6 +51,9 @@ export function HabitRow({
   onArchive,
   onDelete,
   floatingReward,
+  noteForDate,
+  language = 'th',
+  onOpenReminderSettings,
   onSelect,
   onOpenDetail,
   onToggle,
@@ -53,6 +61,7 @@ export function HabitRow({
   onMinus,
   onProtect,
 }: Props) {
+  const [noteDraft, setNoteDraft] = useState('');
   const unit = streakUnit(habit.schedule);
   const isQuantitative = habit.kind === 'quantitative';
   const progressPct = isQuantitative
@@ -128,6 +137,7 @@ export function HabitRow({
       </button>
 
       {onTogglePin && <button type="button" aria-pressed={!!habit.pinnedAt} aria-label={habit.pinnedAt ? `เลิกปักหมุด ${habit.name}` : `ปักหมุด ${habit.name}`} title={habit.pinnedAt ? 'เลิกปักหมุด' : 'ปักหมุดไว้ด้านบน'} onClick={onTogglePin} style={{ width: 42, height: 42, padding: 0, flex: 'none', borderColor: habit.pinnedAt ? 'var(--accent)' : 'var(--border)', background: habit.pinnedAt ? 'var(--accent-soft)' : 'var(--surface)', color: habit.pinnedAt ? 'var(--accent-text)' : 'var(--muted)' }}>{habit.pinnedAt ? '📌' : '📍'}</button>}
+      {onOpenReminderSettings && <button type="button" className="reminder-settings-trigger" onClick={onOpenReminderSettings} aria-label={`Reminder settings for ${habit.name}`} title="Reminder settings">⏰</button>}
 
       {onEdit && onArchive && onDelete && <HabitOverflowMenu habit={habit} onEdit={onEdit} onArchive={onArchive} onDelete={onDelete} />}
 
@@ -163,7 +173,7 @@ export function HabitRow({
               : 'Mark done'
           }
           disabled={!canEdit}
-          onClick={onToggle}
+          onClick={() => onToggle(noteDraft.trim() || undefined)}
         />
       ) : (
         <div className="stepper">
@@ -180,10 +190,20 @@ export function HabitRow({
           <button
             aria-label={`Add one step to ${habit.name}`}
             disabled={!canEdit || summary.done}
-            onClick={onPlus}
+            onClick={() => onPlus(noteDraft.trim() || undefined)}
           >
             +
           </button>
+        </div>
+      )}
+      {noteForDate && (
+        <button type="button" className="habit-note-chip" onClick={onOpenDetail} title={noteForDate} aria-label={`View note for ${habit.name}`}>
+          📝 {noteForDate.length > 42 ? `${noteForDate.slice(0, 42)}…` : noteForDate}
+        </button>
+      )}
+      {!isSkipped && !isFrozen && !summary.done && canEdit && (
+        <div style={{ gridColumn: '1 / -1', margin: '0 4px 8px' }}>
+          <CheckInNoteInput value={noteDraft} onChange={setNoteDraft} language={language} disabled={!canEdit} />
         </div>
       )}
       {badgeProgress?.nextBadge && <div className={`hue-${habit.color ?? 'green'}`} style={{ gridColumn: '1 / -1', margin: '0 4px 8px' }}><MilestoneBanner progress={badgeProgress} habitColor={habit.color} /></div>}

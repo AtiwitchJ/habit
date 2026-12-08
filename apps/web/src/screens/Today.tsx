@@ -93,11 +93,17 @@ import { computeProgressRing, evaluateTwoDayRule } from '@habit/core/streakVisua
 import { HabitRingList } from '../components/HabitRingList.tsx';
 import { HapticToast } from '../components/HapticToast.tsx';
 import { useHaptic } from '../hooks/useHaptic.ts';
+import type { AppLanguage } from '../settings.ts';
 import { HabitReorderDialog } from '../components/HabitReorderDialog.tsx';
 import { HabitManageScreen } from '../components/HabitManageScreen.tsx';
 import { UndoToast } from '../components/UndoToast.tsx';
 import { BossBattleCard } from '../components/BossBattleCard.tsx';
 import { LevelUpModal } from '../components/LevelUpModal.tsx';
+import { CheckInCelebrationToast, PerfectDayBanner } from '../components/CheckInCelebration.tsx';
+import { CheckInNoteInput } from '../components/CheckInNoteInput.tsx';
+import { NotificationPermissionBanner } from '../components/NotificationPermissionBanner.tsx';
+import { ReminderSettingsDialog } from '../components/ReminderSettingsDialog.tsx';
+import { initializeSendTimeDistribution, recordCheckinTimestamp, computeOptimalSendTime } from '@habit/core/banditNudge';
 import type { DominoCascadeResult } from '@habit/core/habitStacking';
 import { repo } from '../repo-local.ts';
 
@@ -178,6 +184,15 @@ function saveStoredFamiliar(familiar: AnimaFamiliar) {
   } catch {}
 }
 
+function suggestedReminderTime(logs: LogRecord[], fallback?: string): string {
+  let distribution = initializeSendTimeDistribution();
+  const completed = logs.filter((log) => !log.deletedAt && log.kind === 'complete' && Number.isFinite(Date.parse(log.occurredAt)));
+  for (const log of completed) distribution = recordCheckinTimestamp(distribution, new Date(log.occurredAt).getHours());
+  if (distribution.totalCheckins < 3) return fallback ?? '09:00';
+  const result = computeOptimalSendTime(distribution);
+  return `${String(result.optimalHour).padStart(2, '0')}:${String(result.optimalMinute).padStart(2, '0')}`;
+}
+
 type DiurnalSlot = 'all' | 'morning' | 'afternoon' | 'evening' | 'supplements';
 
 function getHabitSlot(habit: HabitRecord): 'morning' | 'afternoon' | 'evening' | 'anytime' {
@@ -205,11 +220,13 @@ function getHabitSlot(habit: HabitRecord): 'morning' | 'afternoon' | 'evening' |
 export function Today({
   today,
   boundary,
+  language = 'th',
   onAdd,
   onEdit,
 }: {
   today: LogicalDate;
   boundary: DayBoundary;
+  language?: AppLanguage;
   onAdd(): void;
   onEdit?(habit: HabitRecord): void;
 }) {
@@ -229,16 +246,21 @@ export function Today({
   const [freezeToast, setFreezeToast] = useState('');
   const [freezeToastTitle, setFreezeToastTitle] = useState('❄️ สตรีคได้รับการคุ้มครอง');
   const [rewardMessage, setRewardMessage] = useState('');
+  const [checkInCelebration, setCheckInCelebration] = useState<{ id: number; message: string } | null>(null);
+  const [perfectDayCelebration, setPerfectDayCelebration] = useState<LogicalDate | null>(null);
+  const checkInCelebrationId = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [offset, setOffset] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailHabit, setDetailHabit] = useState<HabitRecord | null>(null);
+  const [reminderHabit, setReminderHabit] = useState<HabitRecord | null>(null);
   const [deletePromptHabitId, setDeletePromptHabitId] = useState<string | null>(null);
   const [undoHabit, setUndoHabit] = useState<{ id: string; name: string } | null>(null);
   const [viewArchived, setViewArchived] = useState(false);
   const [reorderOpen, setReorderOpen] = useState(false);
   const [view, setView] = useState<'habits' | 'manage_habits' | 'badges' | 'statistics' | 'stack_dag' | 'autonomic_governor' | 'cognitive_reframing' | 'future_thinking' | 'somato_regulation' | 'spaced_maintenance' | 'implementation_intentions' | 'virtual_body_doubling' | 'dopamine_baseline' | 'friction_inversion' | 'ultradian_rhythm' | 'psychological_flexibility' | 'allostatic_load' | 'ofc_reward_value' | 'striatal_chunking' | 'memory_reconsolidation' | 'phasic_dopamine' | 'somatic_marker' | 'self_determination' | 'everyday' | 'ecology' | 'circuit_breaker' | 'identity' | 'woop' | 'temptation' | 'automaticity' | 'skill_tree' | 'barometer' | 'flow' | 'shield' | 'ambient' | 'journey' | 'duo' | 'telemetry' | 'chrono' | 'prosthesis' | 'arboretum' | 'sanctuary' | 'journal' | 'calendar' | 'tasks'>('habits');
   const [journalHabit, setJournalHabit] = useState('');
+  const [dashboardNoteDraft, setDashboardNoteDraft] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [diurnalFilter, setDiurnalFilter] = useState<DiurnalSlot>('all');
   const [familiar, setFamiliar] = useState<AnimaFamiliar>(loadStoredFamiliar);
@@ -336,6 +358,22 @@ export function Today({
     if (result.newlyAwarded.length > 0) setFreshBadges(result.newlyAwarded);
   };
 
+  const celebratePerfectDayIfComplete = async (logicalDate: LogicalDate) => {
+    if (logicalDate !== today) return;
+    const currentHabits = await repo.listHabits();
+    if (currentHabits.length === 0) return;
+    const entries = await Promise.all(currentHabits.map(async (habit) => [habit.id, await repo.listLogs(habit.id)] as const));
+    const currentLogs = Object.fromEntries(entries);
+    const due = currentHabits
+      .map((habit) => summarize(habit, currentLogs[habit.id] ?? [], logicalDate, today))
+      .filter((summary) => summary.due);
+    if (due.length > 0 && due.every((summary) => summary.done)) setPerfectDayCelebration(logicalDate);
+  };
+
+  const dismissFreshBadges = useCallback(() => setFreshBadges([]), []);
+  const dismissCheckInCelebration = useCallback(() => setCheckInCelebration(null), []);
+  const dismissPerfectDayCelebration = useCallback(() => setPerfectDayCelebration(null), []);
+
   const completeWithShieldTracking = async (habit: HabitRecord, logicalDate: LogicalDate, note?: string, amount?: number) => {
     const beforeLogs = await repo.listLogs(habit.id);
     const streakBefore = evaluateStreak(ruleOf(habit), beforeLogs, today).current;
@@ -369,7 +407,11 @@ export function Today({
     const reward = await completeWithShieldTracking(habit, date, note, amount);
     if (reward) {
       triggerHaptic();
-      setRewardMessage(`✨ ได้รับ ${reward.xp} XP และ 🪙 ${reward.gold} Gold!`);
+      checkInCelebrationId.current += 1;
+      setCheckInCelebration({
+        id: checkInCelebrationId.current,
+        message: rpgEnabled ? `เช็คอินสำเร็จ · +${reward.xp} XP · +${reward.gold} Gold` : 'เช็คอินสำเร็จแล้ว! 🌱',
+      });
       if (rpgEnabled) {
         setFloatingReward({ id: Date.now(), habitId: habit.id, xp: reward.xp, gold: reward.gold });
         const levelResult = applyXp(player, reward.xp).levelUpResult;
@@ -400,6 +442,7 @@ export function Today({
         return next;
       });
       await evaluateAndSaveBadges();
+      await celebratePerfectDayIfComplete(date);
     }
   };
 
@@ -589,6 +632,7 @@ export function Today({
   const totalDueCount = dueRows.length + supplementRows.length;
   const completedDueCount = dueRows.filter((r) => r.summary.done).length + supplementRows.filter((r) => r.summary.done).length;
   const completionPct = totalDueCount > 0 ? Math.round((completedDueCount / totalDueCount) * 100) : 0;
+  const perfectDayComplete = totalDueCount > 0 && completedDueCount === totalDueCount;
 
   const selected = habits.find((habit) => habit.id === selectedId) ?? displayedHabits[0];
   const cells = selected
@@ -639,13 +683,16 @@ export function Today({
           setDetailHabit(habit);
         }}
         floatingReward={rpgEnabled && floatingReward?.habitId === habit.id ? floatingReward : undefined}
+        noteForDate={habitLogs.find((log) => !log.deletedAt && log.logicalDate === date && log.note?.trim())?.note}
+        language={language}
+        onOpenReminderSettings={() => setReminderHabit(habit)}
         onProtect={canProtect ? () => handleProtectHabit(habit) : undefined}
         onSelect={() => setSelectedId(habit.id)}
         onOpenDetail={() => setDetailHabit(habit)}
-        onToggle={() => run(() => (habit.quit
-          ? (summary.done ? relapse(repo, habit, date, today) : clearRelapse(repo, habit, date))
-          : summary.done ? clearDay(repo, habit, date) : rewardedCheckIn(habit)))}
-        onPlus={() => run(() => rewardedCheckIn(habit))}
+        onToggle={(note) => run(() => (habit.quit
+          ? (summary.done ? relapse(repo, habit, date, today, note) : clearRelapse(repo, habit, date))
+          : summary.done ? clearDay(repo, habit, date) : rewardedCheckIn(habit, note)))}
+        onPlus={(note) => run(() => rewardedCheckIn(habit, note))}
         onMinus={() => run(() => undoCheckIn(repo, habit, date))}
       />
     );
@@ -657,22 +704,24 @@ export function Today({
       {rpgEnabled && <BossBattleCard boss={rpgBossState.boss} damage={rpgBossState.damageDate === today ? rpgBossState.damageToday : 0} />}
 
       <ShieldIndicator player={player} config={freezeConfig} today={today} />
+      <NotificationPermissionBanner language={language} />
       <div className="card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', margin: '12px 0' }}>
-        <span style={{ fontWeight: 600 }}>การดูแลสตรีค</span>
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '.9rem', cursor: 'pointer' }}><input type="checkbox" checked={soundEnabled} onChange={(event) => setSoundEnabled(event.target.checked)} />เสียงตอบรับ</label>
+        <span style={{ fontWeight: 600 }}>{language === 'th' ? 'การดูแลสตรีค' : 'Streak care'}</span>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '.9rem', cursor: 'pointer' }}><input type="checkbox" checked={soundEnabled} onChange={(event) => setSoundEnabled(event.target.checked)} />{language === 'th' ? 'เสียงตอบรับ' : 'Sound feedback'}</label>
         <label className="rpg-mode-toggle"><input type="checkbox" checked={rpgEnabled} onChange={(event) => {
           const enabled = event.target.checked;
           setRpgEnabled(enabled);
           try { localStorage.setItem(RPG_MODE_KEY, String(enabled)); } catch { /* Keep the current preference for this session. */ }
           if (!enabled) { setLevelUpResult(null); setFloatingReward(null); setRewardMessage(''); }
-        }} /> แสดงองค์ประกอบเกม RPG</label>
+        }} /> {language === 'th' ? 'แสดงองค์ประกอบเกม RPG' : 'Show RPG game elements'}</label>
         <SkipToggle enabled={skipDaysEnabled} onChange={handleSkipSetting} />
       </div>
       {hasGraceCandidate && <GraceBanner onCheckIn={() => { setOffset(1); setView('habits'); }} />}
 
       {view === 'habits' && !viewArchived && <HabitRingList habits={habits} logs={logs} today={today} onSelect={(habit) => { setSelectedId(habit.id); setDetailHabit(habit); }} />}
 
-      {rpgEnabled && freshBadges.length > 0 && <BadgeToast awards={freshBadges} onDismiss={() => setFreshBadges([])} />}
+      {checkInCelebration && <CheckInCelebrationToast key={checkInCelebration.id} message={checkInCelebration.message} onDismiss={dismissCheckInCelebration} />}
+      {freshBadges.length > 0 && <BadgeToast awards={freshBadges} soundEnabled={soundEnabled} onDismiss={dismissFreshBadges} />}
       {undoHabit && <UndoToast habitName={undoHabit.name} onDismiss={() => setUndoHabit(null)} onUndo={() => void run(async () => { await repo.restoreHabit(undoHabit.id); setUndoHabit(null); })} />}
       {reorderOpen && <HabitReorderDialog habits={activeHabits} onClose={() => setReorderOpen(false)} onSave={async (orderedIds) => { await repo.reorderHabits(orderedIds); await reload(); }} />}
       {freezeToast && <FreezeToast message={freezeToast} title={freezeToastTitle} onDismiss={() => setFreezeToast('')} />}
@@ -681,14 +730,14 @@ export function Today({
       {rpgEnabled && levelUpResult && <LevelUpModal result={levelUpResult} soundEnabled={soundEnabled} onClose={() => setLevelUpResult(null)} />}
 
       {/* Main Tab Navigation */}
-      <nav className="view-toggle" aria-label="Habit views" style={{ marginTop: '14px', marginBottom: '14px' }}>
+      <nav className="view-toggle" aria-label={language === 'th' ? 'มุมมองนิสัย' : 'Habit views'} style={{ marginTop: '14px', marginBottom: '14px' }}>
         <button
           type="button"
           className={view === 'habits' ? 'active' : ''}
           aria-pressed={view === 'habits'}
           onClick={() => setView('habits')}
         >
-          ⚡ นิสัย (Habits)
+          ⚡ {language === 'th' ? 'นิสัย' : 'Habits'}
         </button>
         <button
           type="button"
@@ -696,7 +745,7 @@ export function Today({
           aria-pressed={view === 'badges'}
           onClick={() => setView('badges')}
         >
-          🏅 ตราสะสม ({badgeResult.allAwarded.length})
+          🏅 {language === 'th' ? 'ตราสะสม' : 'Badges'} ({badgeResult.allAwarded.length})
         </button>
         <button
           type="button"
@@ -704,7 +753,7 @@ export function Today({
           aria-pressed={view === 'statistics'}
           onClick={() => setView('statistics')}
         >
-          📊 สถิติ
+          📊 {language === 'th' ? 'สถิติ' : 'Statistics'}
         </button>
         <button
           type="button"
@@ -712,7 +761,7 @@ export function Today({
           aria-pressed={view === 'manage_habits'}
           onClick={() => setView('manage_habits')}
         >
-          ⚙️ จัดการนิสัย
+          ⚙️ {language === 'th' ? 'จัดการนิสัย' : 'Manage habits'}
         </button>
         <button
           type="button"
@@ -1044,6 +1093,12 @@ export function Today({
         </button>
       </nav>
 
+      {['woop', 'temptation', 'skill_tree', 'shield'].includes(view) && (
+        <section className="card" style={{ margin: '12px 0' }}>
+          <CheckInNoteInput value={dashboardNoteDraft} onChange={setDashboardNoteDraft} language={language} />
+        </section>
+      )}
+
       {view === 'manage_habits' ? (
         <HabitManageScreen
           habits={archivedHabits}
@@ -1093,7 +1148,7 @@ export function Today({
           onCheckInHabit={async (habitId, _amount) => {
             const h = habits.find((item) => item.id === habitId);
             if (h) {
-              await run(() => rewardedCheckIn(h));
+              await run(() => rewardedCheckIn(h, dashboardNoteDraft.trim() || undefined));
             }
           }}
           onAwardPrana={(amount) => {
@@ -1111,7 +1166,7 @@ export function Today({
           onCheckInHabit={async (habitId, _amount) => {
             const h = habits.find((item) => item.id === habitId);
             if (h) {
-              await run(() => rewardedCheckIn(h));
+              await run(() => rewardedCheckIn(h, dashboardNoteDraft.trim() || undefined));
             }
           }}
           onAwardPrana={(amount) => {
@@ -1141,7 +1196,7 @@ export function Today({
           onCheckInHabit={async (habitId, _amount) => {
             const h = habits.find((item) => item.id === habitId);
             if (h) {
-              await run(() => rewardedCheckIn(h));
+              await run(() => rewardedCheckIn(h, dashboardNoteDraft.trim() || undefined));
             }
           }}
           onAwardPrana={(amount) => {
@@ -1183,7 +1238,7 @@ export function Today({
           onCheckInHabit={async (habitId, _amount) => {
             const h = habits.find((item) => item.id === habitId);
             if (h) {
-              await run(() => rewardedCheckIn(h));
+              await run(() => rewardedCheckIn(h, dashboardNoteDraft.trim() || undefined));
             }
           }}
         />
@@ -1579,7 +1634,7 @@ export function Today({
             </select>
           </label>
           {journal.length === 0 ? (
-            <p>No notes yet. Add a note in a habit's details when checking in.</p>
+            <p>{language === 'th' ? 'ยังไม่มีโน้ต · ใส่โน้ตได้เมื่อเช็คอินแต่ละนิสัย' : 'No notes yet · add a note when checking in a habit.'}</p>
           ) : (
             <ul className="history-list">
               {journal.map(({ habit, log }) => (
@@ -1601,15 +1656,15 @@ export function Today({
         <>
           {/* Date Selector Bar */}
           <div className="datebar">
-            <button aria-label="Previous day" disabled={offset >= RETRO_DAYS} onClick={() => setOffset(offset + 1)}>
+            <button aria-label={language === 'th' ? 'วันก่อนหน้า' : 'Previous day'} disabled={offset >= RETRO_DAYS} onClick={() => setOffset(offset + 1)}>
               ‹
             </button>
-            <strong>{offset === 0 ? `วันนี้ · ${date}` : date}</strong>
-            <button aria-label="Next day" disabled={offset === 0} onClick={() => setOffset(offset - 1)}>
+            <strong>{offset === 0 ? `${language === 'th' ? 'วันนี้' : 'Today'} · ${date}` : date}</strong>
+            <button aria-label={language === 'th' ? 'วันถัดไป' : 'Next day'} disabled={offset === 0} onClick={() => setOffset(offset - 1)}>
               ›
             </button>
             <button className="primary" onClick={onAdd}>
-              + เพิ่มนิสัย
+              {language === 'th' ? '+ เพิ่มนิสัย' : '+ Add habit'}
             </button>
           </div>
 
@@ -1644,22 +1699,22 @@ export function Today({
             <div className="momentum-info">
               <div className="momentum-title">
                 {completionPct === 100
-                  ? '🎉 ครบถ้วนทุกเป้าหมาย!'
+                  ? (language === 'th' ? '🎉 ครบถ้วนทุกเป้าหมาย!' : '🎉 Every goal is complete!')
                   : completionPct >= 50
-                  ? '🔥 โมเมนตัมกำลังพุ่งแรง!'
+                  ? (language === 'th' ? '🔥 โมเมนตัมกำลังพุ่งแรง!' : '🔥 Your momentum is growing!')
                   : completionPct > 0
-                  ? '🌱 เริ่มต้นวันได้อย่างยอดเยี่ยม'
-                  : '☀️ พร้อมพิชิตเป้าหมายวันนี้หรือยัง?'}
+                  ? (language === 'th' ? '🌱 เริ่มต้นวันได้อย่างยอดเยี่ยม' : '🌱 A lovely start to the day')
+                  : (language === 'th' ? '☀️ พร้อมพิชิตเป้าหมายวันนี้หรือยัง?' : '☀️ Ready for a small win today?')}
               </div>
               <div className="momentum-desc">
-                ทำสำเร็จไปแล้ว {completedDueCount} จาก {totalDueCount} นิสัย
+                {language === 'th' ? 'ทำสำเร็จไปแล้ว' : 'Completed'} {completedDueCount} {language === 'th' ? 'จาก' : 'of'} {totalDueCount} {language === 'th' ? 'นิสัย' : 'habits'}
               </div>
               <div className="momentum-badges">
                 <span className="momentum-badge">
-                  {completedDueCount === totalDueCount && totalDueCount > 0 ? '✨ สมบูรณ์แบบ 100%' : `🎯 เหลืออีก ${totalDueCount - completedDueCount} ข้อ`}
+                  {completedDueCount === totalDueCount && totalDueCount > 0 ? (language === 'th' ? '✨ สมบูรณ์แบบ 100%' : '✨ Perfect 100%') : language === 'th' ? `🎯 เหลืออีก ${totalDueCount - completedDueCount} ข้อ` : `🎯 ${totalDueCount - completedDueCount} remaining`}
                 </span>
                 <span className="momentum-badge" style={{ background: 'var(--sun-soft)', color: 'var(--warn-text)' }}>
-                  🔮 ปราณสหาย +{completedDueCount * 15}
+                🔮 {language === 'th' ? 'ปราณสหาย' : 'Companion Prana'} +{completedDueCount * 15}
                 </span>
               </div>
             </div>
@@ -1691,8 +1746,8 @@ export function Today({
                   </span>
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '2px' }}>
-                  🔮 พลังปราณ: <strong style={{ color: 'var(--accent)' }}>{familiar.prana}/{familiar.maxPrana}</strong> •{' '}
-                  {familiar.state === 'idle' ? '💖 สดใสพร้อมเคียงข้าง' : '🗺️ กำลังออกสำรวจ'}
+                🔮 {language === 'th' ? 'พลังปราณ' : 'Prana'}: <strong style={{ color: 'var(--accent)' }}>{familiar.prana}/{familiar.maxPrana}</strong> •{' '}
+                  {familiar.state === 'idle' ? (language === 'th' ? '💖 สดใสพร้อมเคียงข้าง' : '💖 Here by your side') : (language === 'th' ? '🗺️ กำลังออกสำรวจ' : '🗺️ Exploring')}
                 </div>
               </div>
             </div>
@@ -1701,9 +1756,9 @@ export function Today({
                 type="button"
                 onClick={handlePet}
                 style={{ padding: '6px 14px', fontSize: '0.82rem' }}
-                title="ลูบหัวเพื่อมอบความอบอุ่นและฟื้นฟูปราณ"
+                title={language === 'th' ? 'ลูบหัวเพื่อมอบความอบอุ่นและฟื้นฟูปราณ' : 'Pet your companion to restore Prana'}
               >
-                💖 ลูบหัว
+                💖 {language === 'th' ? 'ลูบหัว' : 'Pet'}
               </button>
               <button
                 type="button"
@@ -1739,34 +1794,34 @@ export function Today({
 
           {/* Diurnal Time-of-Day Segment Filter Tabs */}
           {!viewArchived && (
-            <div className="diurnal-tabs" role="tablist" aria-label="กรองช่วงเวลาของวัน">
+            <div className="diurnal-tabs" role="tablist" aria-label={language === 'th' ? 'กรองช่วงเวลาของวัน' : 'Filter by time of day'}>
               <button
                 type="button"
                 className={`diurnal-tab ${diurnalFilter === 'all' ? 'active' : ''}`}
                 onClick={() => setDiurnalFilter('all')}
               >
-                🌟 ทั้งหมด ({dueRows.length})
+                🌟 {language === 'th' ? 'ทั้งหมด' : 'All'} ({dueRows.length})
               </button>
               <button
                 type="button"
                 className={`diurnal-tab ${diurnalFilter === 'morning' ? 'active' : ''}`}
                 onClick={() => setDiurnalFilter('morning')}
               >
-                🌅 ตอนเช้า ({morningCount})
+                🌅 {language === 'th' ? 'ตอนเช้า' : 'Morning'} ({morningCount})
               </button>
               <button
                 type="button"
                 className={`diurnal-tab ${diurnalFilter === 'afternoon' ? 'active' : ''}`}
                 onClick={() => setDiurnalFilter('afternoon')}
               >
-                ☀️ ตอนบ่าย ({afternoonCount})
+                ☀️ {language === 'th' ? 'ตอนบ่าย' : 'Afternoon'} ({afternoonCount})
               </button>
               <button
                 type="button"
                 className={`diurnal-tab ${diurnalFilter === 'evening' ? 'active' : ''}`}
                 onClick={() => setDiurnalFilter('evening')}
               >
-                🌙 ตอนค่ำ ({eveningCount})
+                🌙 {language === 'th' ? 'ตอนค่ำ' : 'Evening'} ({eveningCount})
               </button>
               {supplementRows.length > 0 && (
                 <button
@@ -1774,7 +1829,7 @@ export function Today({
                   className={`diurnal-tab ${diurnalFilter === 'supplements' ? 'active' : ''}`}
                   onClick={() => setDiurnalFilter('supplements')}
                 >
-                  💊 อาหารเสริม ({supplementRows.length})
+                  💊 {language === 'th' ? 'อาหารเสริม' : 'Supplements'} ({supplementRows.length})
                 </button>
               )}
             </div>
@@ -1787,29 +1842,29 @@ export function Today({
                 className={!viewArchived ? 'active' : ''}
                 onClick={() => setViewArchived(false)}
               >
-                Active habits ({activeHabits.length})
+                {language === 'th' ? 'นิสัยที่ใช้อยู่' : 'Active habits'} ({activeHabits.length})
               </button>
               <button
                 type="button"
                 className={viewArchived ? 'active' : ''}
                 onClick={() => setViewArchived(true)}
               >
-                Archived ({archivedHabits.length})
+                {language === 'th' ? 'เก็บถาวร' : 'Archived'} ({archivedHabits.length})
               </button>
             </div>
           )}
           {!viewArchived && activeHabits.length > 1 && <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '8px 0' }}>
-            <button type="button" onClick={() => setReorderOpen(true)} aria-haspopup="dialog">↕️ จัดเรียงนิสัย</button>
+            <button type="button" onClick={() => setReorderOpen(true)} aria-haspopup="dialog">↕️ {language === 'th' ? 'จัดเรียงนิสัย' : 'Reorder habits'}</button>
           </div>}
 
           {error && <p className="error">{error}</p>}
 
           {loaded && displayedHabits.length === 0 ? (
             <div className="card empty">
-              <p>{viewArchived ? 'No archived habits.' : 'ยังไม่มีนิสัยที่คุณติดตาม'}</p>
+              <p>{viewArchived ? (language === 'th' ? 'ยังไม่มีนิสัยที่เก็บถาวร' : 'No archived habits yet.') : (language === 'th' ? 'ยังไม่มีนิสัยที่คุณติดตาม' : 'You are not tracking any habits yet.')}</p>
               {!viewArchived && (
                 <button className="primary" onClick={onAdd}>
-                  + เพิ่มนิสัยข้อแรกของคุณ
+                  {language === 'th' ? '+ เพิ่มนิสัยข้อแรกของคุณ' : '+ Add your first habit'}
                 </button>
               )}
             </div>
@@ -1826,12 +1881,7 @@ export function Today({
                 </details>
               )}
 
-              {/* All Done celebration banner */}
-              {dueRows.length > 0 &&
-                dueRows.every((row) => row.summary.done) &&
-                supplementRows.every((row) => row.summary.done) && (
-                  <p className="all-done">🎉 ยอดเยี่ยมมาก! คุณทำนิสัยของวันนี้ครบถ้วนทุกข้อแล้ว</p>
-                )}
+              {date === today && perfectDayComplete && perfectDayCelebration === today && <PerfectDayBanner onDismiss={dismissPerfectDayCelebration} />}
 
               {/* Habit Rows */}
               {diurnalFilter !== 'supplements' && (
@@ -1919,6 +1969,21 @@ export function Today({
                 })
               }
               confirmDeleteOnOpen={deletePromptHabitId === detailHabit.id}
+            />
+          )}
+          {reminderHabit && (
+            <ReminderSettingsDialog
+              habit={reminderHabit}
+              language={language}
+              suggestedTime={suggestedReminderTime(logs[reminderHabit.id] ?? [], reminderHabit.reminderTime)}
+              onClose={() => setReminderHabit(null)}
+              onSave={(times) => void run(async () => {
+                await repo.updateHabit(reminderHabit.id, {
+                  reminderTimes: times,
+                  reminderTime: times[0] ?? undefined,
+                });
+                setReminderHabit(null);
+              })}
             />
           )}
         </>

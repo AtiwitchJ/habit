@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BADGE_CATALOG, type BadgeAward, type BadgeProgress } from '@habit/core/badge';
 import type { HabitRecord } from '@habit/core/repo';
+import { playShortChime } from '../hooks/useHaptic.ts';
 
 type Props = {
   progress: BadgeProgress[];
@@ -68,17 +69,26 @@ export function BadgeShelf({ progress, awards, habits }: Props) {
 export function MilestoneBanner({ progress, habitColor }: { progress: BadgeProgress; habitColor?: HabitRecord['color'] }) {
   if (!progress.nextBadge) return <p style={{ margin: '10px 0 0', color: 'var(--accent, #0f766e)', fontWeight: 700 }}>ครบทุกเป้าหมายแล้ว เก่งมาก! 👑</p>;
   const badge = progress.nextBadge;
-  return <div className={`hue-${habitColor ?? 'green'}`} style={{ marginTop: 14 }}>
+  return <div className={`milestone-banner hue-${habitColor ?? 'green'}`} style={{ marginTop: 14 }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: '.9rem', marginBottom: 7 }}>
-      <span>เป้าหมายถัดไป: {badge.icon} {badge.nameTh}</span><strong>อีก {progress.daysToNext} วัน</strong>
+      <span>เป้าหมายถัดไป: {badge.icon} {badge.nameTh}</span><strong>{progress.percent}% · อีก {progress.daysToNext} วัน</strong>
     </div>
-    <div role="progressbar" aria-label={`ความคืบหน้าสู่ ${badge.nameTh}`} aria-valuenow={progress.percent} aria-valuemin={0} aria-valuemax={100} style={{ height: 9, borderRadius: 99, background: 'var(--border, #e7e5e4)', overflow: 'hidden' }}>
-      <div style={{ width: `${progress.percent}%`, height: '100%', borderRadius: 99, background: 'var(--accent)', transition: 'width 240ms ease' }} />
+    <div className="milestone-progress-track" role="progressbar" aria-label={`ความคืบหน้าสู่ ${badge.nameTh}`} aria-valuenow={progress.percent} aria-valuemin={0} aria-valuemax={100}>
+      <div className="milestone-progress-fill" style={{ width: `${progress.percent}%` }} />
     </div>
+    <small>{progress.currentStreak} / {badge.threshold} วันต่อเนื่อง</small>
   </div>;
 }
 
-export function BadgeToast({ awards, onDismiss }: { awards: BadgeAward[]; onDismiss(): void }) {
+export function BadgeToast({ awards, soundEnabled = false, onDismiss }: { awards: BadgeAward[]; soundEnabled?: boolean; onDismiss(): void }) {
+  const playedAwardSet = useRef('');
+  useEffect(() => {
+    if (awards.length === 0 || !soundEnabled) return;
+    const awardSet = awards.map((award) => award.id).join('|');
+    if (!awardSet || awardSet === playedAwardSet.current) return;
+    playedAwardSet.current = awardSet;
+    playShortChime(soundEnabled, 880);
+  }, [awards, soundEnabled]);
   useEffect(() => {
     if (awards.length === 0) return;
     const timeout = window.setTimeout(onDismiss, 5000);

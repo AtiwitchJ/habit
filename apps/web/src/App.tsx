@@ -6,6 +6,8 @@ import { AccountBar } from './components/AccountBar.tsx';
 import { SyncStatusBadge } from './components/SyncStatusBadge.tsx';
 import { SyncConflictDialog } from './components/SyncConflictDialog.tsx';
 import { PwaInstallButton } from './components/PwaInstallButton.tsx';
+import { DataBackupScreen } from './components/DataBackupScreen.tsx';
+import { SettingsScreen } from './components/SettingsScreen.tsx';
 import { claimDevice, isGuest, pb, setGuest } from './cloud.ts';
 import { persistent, storage } from './repo-local.ts';
 import { AddHabit } from './screens/AddHabit.tsx';
@@ -13,7 +15,17 @@ import { EditHabit } from './screens/EditHabit.tsx';
 import { Login } from './screens/Login.tsx';
 import { Today } from './screens/Today.tsx';
 import { startReminders } from './reminders.ts';
-import { browserTimeZone, loadRolloverMinutes, saveRolloverMinutes } from './settings.ts';
+import {
+  loadRemindersEnabled,
+  loadRolloverMinutes,
+  loadTimeZone,
+  saveRemindersEnabled,
+  saveRolloverMinutes,
+  saveTimeZone,
+  loadLanguage,
+  saveLanguage,
+  type AppLanguage,
+} from './settings.ts';
 import { startSync, type SyncConflict, type SyncStatus } from './sync-runner.ts';
 
 function greeting(hour: number): { text: string; icon: string } {
@@ -23,14 +35,17 @@ function greeting(hour: number): { text: string; icon: string } {
 }
 
 export function App() {
-  const [screen, setScreen] = useState<'today' | 'add' | 'edit'>('today');
+  const [screen, setScreen] = useState<'today' | 'add' | 'edit' | 'settings'>('today');
   const [editingHabit, setEditingHabit] = useState<HabitRecord | null>(null);
   const [rolloverMinutes, setRolloverMinutes] = useState(() => loadRolloverMinutes(storage));
+  const [timezone, setTimezone] = useState(() => loadTimeZone(storage));
+  const [language, setLanguage] = useState<AppLanguage>(() => loadLanguage(storage));
   const [user, setUser] = useState(() => (pb?.authStore.isValid ? pb.authStore.record : null));
   const [guest, setGuestState] = useState(isGuest);
   const [status, setStatus] = useState<SyncStatus>({ state: 'syncing' });
   const [syncConflicts, setSyncConflicts] = useState<SyncConflict[]>([]);
   const [notificationPermission, setNotificationPermission] = useState(() => 'Notification' in window ? Notification.permission : 'unsupported');
+  const [remindersEnabled, setRemindersEnabled] = useState(() => loadRemindersEnabled(storage, 'Notification' in window && Notification.permission === 'granted'));
   const [, tick] = useState(0);
 
   // Re-evaluate the logical date every minute so the day flips while the app stays open.
@@ -55,14 +70,14 @@ export function App() {
     }));
   }, [userId]);
 
-  const { boundary, warning } = useMemo(() => safeBoundary(browserTimeZone(), rolloverMinutes), [rolloverMinutes]);
+  const { boundary, warning } = useMemo(() => safeBoundary(timezone, rolloverMinutes), [timezone, rolloverMinutes]);
   const today = currentLogicalDate(boundary);
   const needsLogin = !user && !guest;
 
   useEffect(() => {
-    if ((pb && needsLogin) || notificationPermission !== 'granted') return;
+    if ((pb && needsLogin) || notificationPermission !== 'granted' || !remindersEnabled) return;
     return startReminders(boundary);
-  }, [boundary, needsLogin, notificationPermission]);
+  }, [boundary, needsLogin, notificationPermission, remindersEnabled]);
 
   const chooseGuest = (value: boolean) => {
     setGuest(value);
@@ -98,7 +113,7 @@ export function App() {
   };
 
   return (
-    <main>
+    <main lang={language}>
       <div className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ fontSize: '1.6rem' }}>✨</span>
@@ -107,26 +122,14 @@ export function App() {
           </h1>
         </div>
         <PwaInstallButton />
-        <label>
-          เริ่มวันใหม่
-          <select
-            value={String(rolloverMinutes / 60)}
-            onChange={(e) => {
-              const minutes = Number(e.target.value) * 60;
-              setRolloverMinutes(minutes);
-              saveRolloverMinutes(storage, minutes);
-            }}
-          >
-            {Array.from({ length: 9 }, (_, hour) => (
-              <option key={hour} value={hour}>
-                {String(hour).padStart(2, '0')}:00
-              </option>
-            ))}
-          </select>
-        </label>
+        <button type="button" className="data-backup-nav" onClick={() => setScreen('settings')}>{language === 'th' ? 'ตั้งค่าและสำรองข้อมูล' : 'Settings & backup'}</button>
       </div>
       {(() => {
-        const greet = greeting(new Date().getHours());
+        const hour = new Date().getHours();
+        const greet = language === 'th' ? greeting(hour) : hour < 12
+          ? { text: 'Good morning! Small, steady steps add up.', icon: '🌅' }
+          : hour < 18 ? { text: 'Good afternoon! Keep your momentum going.', icon: '☀️' }
+            : { text: 'Good evening! There is still time for one small step.', icon: '🌙' };
         return (
           <p className="greeting" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <span>{greet.icon}</span>
@@ -137,11 +140,17 @@ export function App() {
       <SyncStatusBadge status={status} syncEnabled={Boolean(pb && user)} />
       {(!pb || !needsLogin) && (
         <p className="banner">
-          Reminders work while this app is open. Set a reminder time when editing a habit.{' '}
-          {notificationPermission === 'default' && <button onClick={() => void Notification.requestPermission().then(setNotificationPermission)}>Enable reminders</button>}
-          {notificationPermission === 'denied' && 'Notifications are blocked in your browser settings.'}
-          {notificationPermission === 'unsupported' && 'Notifications are unavailable in this browser.'}
-          {notificationPermission === 'granted' && 'Notifications are enabled.'}
+          {language === 'th' ? 'การเตือนทำงานขณะที่เปิดแอป ตั้งเวลาเตือนได้เมื่อแก้ไขนิสัย ' : 'Reminders work while this app is open. Set a reminder time when editing a habit. '}
+          {notificationPermission === 'default' && <button onClick={() => void Notification.requestPermission().then((permission) => {
+            setNotificationPermission(permission);
+            if (permission === 'granted') {
+              setRemindersEnabled(true);
+              saveRemindersEnabled(storage, true);
+            }
+          })}>{language === 'th' ? 'เปิดการแจ้งเตือน' : 'Enable reminders'}</button>}
+          {notificationPermission === 'denied' && (language === 'th' ? 'เบราว์เซอร์ปิดกั้นการแจ้งเตือนไว้' : 'Notifications are blocked in browser settings.')}
+          {notificationPermission === 'unsupported' && (language === 'th' ? 'เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน' : 'Notifications are unavailable in this browser.')}
+          {notificationPermission === 'granted' && (remindersEnabled ? (language === 'th' ? 'เปิดการแจ้งเตือนแล้ว' : 'Notifications are enabled.') : (language === 'th' ? 'หยุดการเตือนไว้ในการตั้งค่า' : 'Reminders are paused in settings.'))}
         </p>
       )}
       {!persistent && <p className="banner">Storage is unavailable. Your data will not persist after you close this tab.</p>}
@@ -160,6 +169,7 @@ export function App() {
         <Today
           today={today}
           boundary={boundary}
+          language={language}
           onAdd={() => setScreen('add')}
           onEdit={(habit) => {
             setEditingHabit(habit);
@@ -179,8 +189,49 @@ export function App() {
             setScreen('today');
           }}
         />
+      ) : screen === 'settings' ? (
+        <SettingsScreen language={language} timezone={timezone} onTimezoneChange={(nextTimezone) => {
+          setTimezone(nextTimezone);
+          saveTimeZone(storage, nextTimezone);
+        }} rolloverMinutes={rolloverMinutes} onRolloverChange={(minutes) => {
+          setRolloverMinutes(minutes);
+          saveRolloverMinutes(storage, minutes);
+        }} onLanguageChange={(nextLanguage) => {
+          setLanguage(nextLanguage);
+          saveLanguage(storage, nextLanguage);
+        }} onBack={() => setScreen('today')}>
+        <DataBackupScreen
+          userId={userId}
+          language={language}
+          showBackButton={false}
+          settings={{
+            timezone,
+            rollover_minutes: rolloverMinutes,
+            reminders_enabled: remindersEnabled ? 1 : 0,
+            language,
+          }}
+          lastSyncedAt={status.lastSyncedAt}
+          onBack={() => setScreen('today')}
+          onSettingsImported={(settings) => {
+            setTimezone(settings.timezone);
+            setRolloverMinutes(settings.rollover_minutes);
+            setRemindersEnabled(settings.reminders_enabled === 1);
+            if (settings.language) {
+              setLanguage(settings.language);
+              saveLanguage(storage, settings.language);
+            }
+            saveTimeZone(storage, settings.timezone);
+            saveRolloverMinutes(storage, settings.rollover_minutes);
+            saveRemindersEnabled(storage, settings.reminders_enabled === 1);
+          }}
+          onRemindersEnabledChange={(enabled) => {
+            setRemindersEnabled(enabled);
+            saveRemindersEnabled(storage, enabled);
+          }}
+        />
+        </SettingsScreen>
       ) : (
-        <AddHabit today={today} onDone={() => setScreen('today')} onCancel={() => setScreen('today')} />
+        <AddHabit today={today} language={language} onDone={() => setScreen('today')} onCancel={() => setScreen('today')} />
       )}
     </main>
   );

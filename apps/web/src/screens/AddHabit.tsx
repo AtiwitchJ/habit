@@ -3,6 +3,7 @@ import { RETRO_DAYS, stepFor } from '@habit/core/checkin';
 import { addDays, assertLogicalDate, type LogicalDate } from '@habit/core/logical-date';
 import { HUES, type Hue } from '@habit/core/repo';
 import type { Schedule } from '@habit/core/streak';
+import { resolveStarterPackHabits } from '@habit/core/localization';
 import {
   CATEGORY_INFO,
   THAI_HABIT_PRESETS,
@@ -10,15 +11,20 @@ import {
   type PresetCategory,
 } from '../presets-th.ts';
 import { repo } from '../repo-local.ts';
+import type { AppLanguage } from '../settings.ts';
+import { StarterPackPicker } from '../components/StarterPackPicker.tsx';
+import { presetsForPack, type StarterPack } from '../starter-packs.ts';
 
 const firstEmoji = (text: string): string =>
   new Intl.Segmenter().segment(text.trim())[Symbol.iterator]().next().value?.segment ?? '';
 
-function describeSchedule(schedule: Schedule): string {
-  if (schedule.type === 'daily') return 'ทุกวัน';
-  if (schedule.type === 'weekdays') return `วันธรรมดา (${schedule.days.length} วัน)`;
-  return `${schedule.count} วัน / สัปดาห์`;
+function describeSchedule(schedule: Schedule, language: AppLanguage): string {
+  if (schedule.type === 'daily') return language === 'th' ? 'ทุกวัน' : 'Daily';
+  if (schedule.type === 'weekdays') return language === 'th' ? `วันธรรมดา (${schedule.days.length} วัน)` : `Weekdays (${schedule.days.length} days)`;
+  return language === 'th' ? `${schedule.count} วัน / สัปดาห์` : `${schedule.count} days / week`;
 }
+
+const categoryEnglish: Record<PresetCategory, string> = { popular: 'Popular', health: 'Health', fitness: 'Fitness', mind: 'Mind & rest', learning: 'Learning', productivity: 'Productivity', finance: 'Finance', home: 'Home' };
 
 interface CustomDraft {
   name: string;
@@ -34,10 +40,12 @@ interface CustomDraft {
 
 export function AddHabit({
   today,
+  language = 'th',
   onDone,
   onCancel,
 }: {
   today: LogicalDate;
+  language?: AppLanguage;
   onDone(): void;
   onCancel(): void;
 }) {
@@ -45,9 +53,11 @@ export function AddHabit({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [presetVariants, setPresetVariants] = useState<Record<string, number>>({});
   const [existingNames, setExistingNames] = useState<Set<string>>(new Set());
+  const [existingPresetIds, setExistingPresetIds] = useState<Set<string>>(new Set());
   const [showCustomForm, setShowCustomForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [inSupplements, setInSupplements] = useState(false);
 
   // Custom fallback form state
@@ -64,8 +74,9 @@ export function AddHabit({
   });
 
   useEffect(() => {
-    void repo.listHabits().then((list) => {
+    void repo.listHabits({ includeArchived: true }).then((list) => {
       setExistingNames(new Set(list.map((h) => h.name.toLowerCase().trim())));
+      setExistingPresetIds(new Set(list.map((habit) => habit.templateId).filter((id): id is string => Boolean(id))));
     });
   }, []);
 
@@ -106,7 +117,7 @@ export function AddHabit({
       setError(null);
       const cfg = getActivePresetConfig(preset);
       await repo.addHabit({
-        name: preset.name,
+        name: language === 'en' ? preset.nameEn ?? preset.name : preset.name,
         icon: preset.icon,
         color: preset.color,
         kind: preset.kind,
@@ -132,12 +143,12 @@ export function AddHabit({
     try {
       setSaving(true);
       setError(null);
-      const toAdd = THAI_HABIT_PRESETS.filter((p) => selectedIds.has(p.id));
+      const toAdd = THAI_HABIT_PRESETS.filter((p) => selectedIds.has(p.id) && !existingPresetIds.has(p.id) && !existingNames.has(p.name.toLowerCase().trim()) && !existingNames.has((p.nameEn ?? '').toLowerCase().trim()));
       await Promise.all(
         toAdd.map((preset) => {
           const cfg = getActivePresetConfig(preset);
           return repo.addHabit({
-            name: preset.name,
+            name: language === 'en' ? preset.nameEn ?? preset.name : preset.name,
             icon: preset.icon,
             color: preset.color,
             kind: preset.kind,
@@ -155,6 +166,33 @@ export function AddHabit({
       onDone();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
+      setSaving(false);
+    }
+  };
+
+  const handleImportPack = async (pack: StarterPack) => {
+    setSaving(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const currentHabits = await repo.listHabits({ includeArchived: true });
+      const resolved = resolveStarterPackHabits({
+        pack,
+        presets: THAI_HABIT_PRESETS,
+        existingHabits: currentHabits,
+        lang: language,
+        startDate: today,
+        includeArchivedAsExisting: true,
+      });
+      if (resolved.toCreate.length === 0) {
+        setNotice(language === 'th' ? 'นิสัยในชุดนี้มีอยู่แล้ว จึงไม่ได้สร้างรายการซ้ำ' : 'These habits are already in your list. Nothing was duplicated.');
+        setSaving(false);
+        return;
+      }
+      for (const newHabit of resolved.toCreate) await repo.addHabit(newHabit);
+      onDone();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
       setSaving(false);
     }
   };
@@ -209,16 +247,16 @@ export function AddHabit({
         }}
       >
         <div className="datebar">
-          <h2>✍️ กำหนดนิสัยด้วยตัวเอง</h2>
+          <h2>✍️ {language === 'th' ? 'กำหนดนิสัยด้วยตัวเอง' : 'Create a custom habit'}</h2>
           <button type="button" onClick={() => setShowCustomForm(false)}>
-            กลับไปเลือกกิจกรรม
+            {language === 'th' ? 'กลับไปเลือกกิจกรรม' : 'Back to habits'}
           </button>
         </div>
 
-        <label className="field"><input type="checkbox" checked={inSupplements} onChange={(e) => setInSupplements(e.target.checked)} /> Add to Supplements group</label>
+        <label className="field"><input type="checkbox" checked={inSupplements} onChange={(e) => setInSupplements(e.target.checked)} /> {language === 'th' ? 'เพิ่มในกลุ่มอาหารเสริม' : 'Add to Supplements group'}</label>
 
         <label className="field">
-          <span>ชื่อนิสัย</span>
+          <span>{language === 'th' ? 'ชื่อนิสัย' : 'Habit name'}</span>
           <input
             value={customDraft.name}
             onChange={(e) => setCustomDraft({ ...customDraft, name: e.target.value })}
@@ -228,7 +266,7 @@ export function AddHabit({
         </label>
 
         <label className="field">
-          <span>ไอคอน (อิโมจิ)</span>
+          <span>{language === 'th' ? 'ไอคอน (อิโมจิ)' : 'Icon (emoji)'}</span>
           <input
             value={customDraft.icon}
             onChange={(e) =>
@@ -254,7 +292,7 @@ export function AddHabit({
         </div>
 
         <label className="field">
-          <span>ประเภทการนับ</span>
+          <span>{language === 'th' ? 'ประเภทการนับ' : 'Tracking type'}</span>
           <select
             value={customDraft.kind}
             onChange={(e) =>
@@ -265,15 +303,15 @@ export function AddHabit({
               })
             }
           >
-            <option value="boolean">ทำ / ไม่ทำ (Yes/No)</option>
-            <option value="quantitative">นับจำนวน / วัดค่า (Amount)</option>
+            <option value="boolean">{language === 'th' ? 'ทำ / ไม่ทำ' : 'Done / not done'}</option>
+            <option value="quantitative">{language === 'th' ? 'นับจำนวน / วัดค่า' : 'Count / measure'}</option>
           </select>
         </label>
 
         {customDraft.kind === 'quantitative' && (
           <>
             <label className="field">
-              <span>เป้าหมายต่อวัน</span>
+              <span>{language === 'th' ? 'เป้าหมายต่อวัน' : 'Daily target'}</span>
               <input
                 type="number"
                 min="1"
@@ -284,7 +322,7 @@ export function AddHabit({
               />
             </label>
             <label className="field">
-              <span>หน่วย</span>
+              <span>{language === 'th' ? 'หน่วย' : 'Unit'}</span>
               <input
                 value={customDraft.unit}
                 onChange={(e) => setCustomDraft({ ...customDraft, unit: e.target.value })}
@@ -298,10 +336,10 @@ export function AddHabit({
 
         <div className="actions">
           <button type="submit" className="primary" disabled={saving}>
-            {saving ? 'กำลังบันทึก...' : 'บันทึกนิสัย'}
+            {saving ? (language === 'th' ? 'กำลังบันทึก...' : 'Saving…') : (language === 'th' ? 'บันทึกนิสัย' : 'Save habit')}
           </button>
           <button type="button" onClick={() => setShowCustomForm(false)}>
-            ยกเลิก
+            {language === 'th' ? 'ยกเลิก' : 'Cancel'}
           </button>
         </div>
       </form>
@@ -315,17 +353,20 @@ export function AddHabit({
       {/* Header */}
       <div className="preset-header">
         <div>
-          <h2>เลือกกิจกรรมที่อยากทำ ✨</h2>
-          <p className="subtitle">แตะการ์ดเพื่อเลือกหลายอัน หรือแตะปุ่มเพื่อเพิ่มทันที</p>
+          <h2>{language === 'th' ? 'เลือกกิจกรรมที่อยากทำ ✨' : 'Choose habits to build ✨'}</h2>
+          <p className="subtitle">{language === 'th' ? 'แตะการ์ดเพื่อเลือกหลายอัน หรือแตะปุ่มเพื่อเพิ่มทันที' : 'Select several cards or add one habit right away.'}</p>
         </div>
         <button className="cancel-btn" onClick={onCancel}>
-          ปิด
+          {language === 'th' ? 'ปิด' : 'Close'}
         </button>
       </div>
 
-      <label className="field"><input type="checkbox" checked={inSupplements} onChange={(e) => setInSupplements(e.target.checked)} /> Add to Supplements group</label>
+      <label className="field"><input type="checkbox" checked={inSupplements} onChange={(e) => setInSupplements(e.target.checked)} /> {language === 'th' ? 'เพิ่มในกลุ่มอาหารเสริม' : 'Add to Supplements group'}</label>
 
       {error && <p className="banner">{error}</p>}
+      {notice && <p className="banner" role="status">{notice}</p>}
+
+      <StarterPackPicker language={language} onImport={(pack) => void handleImportPack(pack)} />
 
       {/* Category Scroll Tabs */}
       <div className="category-scroll-bar">
@@ -340,7 +381,7 @@ export function AddHabit({
               onClick={() => setActiveCategory(catKey)}
             >
               <span>{info.icon}</span>
-              <span>{info.label}</span>
+              <span>{language === 'th' ? info.label : categoryEnglish[catKey]}</span>
             </button>
           );
         })}
@@ -350,7 +391,7 @@ export function AddHabit({
       <div className="presets-grid">
         {filteredPresets.map((preset) => {
           const isSelected = selectedIds.has(preset.id);
-          const isAlreadyAdded = existingNames.has(preset.name.toLowerCase().trim());
+          const isAlreadyAdded = existingPresetIds.has(preset.id) || existingNames.has(preset.name.toLowerCase().trim()) || existingNames.has((preset.nameEn ?? '').toLowerCase().trim());
           const cfg = getActivePresetConfig(preset);
           const currentVariant = presetVariants[preset.id] ?? 0;
 
@@ -367,12 +408,12 @@ export function AddHabit({
               <div className="box-top">
                 <span className="box-icon">{preset.icon}</span>
                 <div className="box-title-group">
-                  <h4>{preset.name}</h4>
+                  <h4>{language === 'en' ? preset.nameEn ?? preset.name : preset.name}</h4>
                   <span className="box-schedule-badge">
                     {cfg.target > 1 && preset.kind === 'quantitative'
                       ? `${cfg.target} ${cfg.unit} · `
                       : ''}
-                    {describeSchedule(preset.schedule)}
+                    {describeSchedule(preset.schedule, language)}
                   </span>
                 </div>
                 {!isAlreadyAdded && (
@@ -403,7 +444,7 @@ export function AddHabit({
               {/* Action row on card */}
               <div className="box-actions" onClick={(e) => e.stopPropagation()}>
                 {isAlreadyAdded ? (
-                  <span className="added-badge">มีในลิสต์แล้ว ✓</span>
+                  <span className="added-badge">{language === 'th' ? 'มีในลิสต์แล้ว ✓' : 'Already added ✓'}</span>
                 ) : (
                   <button
                     type="button"
@@ -411,7 +452,7 @@ export function AddHabit({
                     disabled={saving}
                     onClick={() => handleInstantAdd(preset)}
                   >
-                    + เพิ่มเลยทันที
+                    {language === 'th' ? '+ เพิ่มเลยทันที' : '+ Add now'}
                   </button>
                 )}
               </div>
@@ -424,7 +465,7 @@ export function AddHabit({
       {selectedIds.size > 0 && (
         <div className="floating-batch-bar">
           <div className="batch-info">
-            <span>เลือกไว้ <strong>{selectedIds.size}</strong> กิจกรรม</span>
+            <span>{language === 'th' ? 'เลือกไว้' : 'Selected'} <strong>{selectedIds.size}</strong> {language === 'th' ? 'กิจกรรม' : 'habits'}</span>
           </div>
           <button
             type="button"
@@ -432,20 +473,20 @@ export function AddHabit({
             disabled={saving}
             onClick={handleBatchAdd}
           >
-            {saving ? 'กำลังเพิ่ม...' : `เพิ่ม ${selectedIds.size} นิสัยที่เลือกลงวันนี้ →`}
+            {saving ? (language === 'th' ? 'กำลังเพิ่ม...' : 'Adding…') : language === 'th' ? `เพิ่ม ${selectedIds.size} นิสัยที่เลือกลงวันนี้ →` : `Add ${selectedIds.size} selected habits →`}
           </button>
         </div>
       )}
 
       {/* Last Resort: Custom Manual Form */}
       <div className="custom-fallback-section">
-        <p>ไม่เจอกิจกรรมที่ต้องการ?</p>
+        <p>{language === 'th' ? 'ไม่เจอกิจกรรมที่ต้องการ?' : 'Can’t find the right habit?'}</p>
         <button
           type="button"
           className="custom-form-trigger"
           onClick={() => setShowCustomForm(true)}
         >
-          ✍️ พิมพ์กำหนดนิสัยเอง
+          ✍️ {language === 'th' ? 'กำหนดนิสัยเอง' : 'Create your own habit'}
         </button>
       </div>
     </div>
